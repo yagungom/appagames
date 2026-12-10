@@ -1,0 +1,38 @@
+{
+ "_설명": "게임 목소리 설정. provider 를 elevenlabs 또는 openai 로. 목소리는 --sample 로 들어 보고 고르기. 자세한 건 docs/VOICE.md",
+ "provider": "elevenlabs",
+ "elevenlabs": {
+  "model": "eleven_multilingual_v2",
+  "format": "mp3_44100_128",
+  "voices": { "ko": "cgSgspJ2msm6clMCkdW9", "en": "cgSgspJ2msm6clMCkdW9" },
+  "styleVoices": {},
+  "settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true, "speed": 0.95 },
+  "styleSettings": { "cheer": { "style": 0.6 }, "friend": { "style": 0.6, "stability": 0.35 }, "sleepy": { "stability": 0.3, "speed": 0.85 } },
+  "languageCode": false,
+  "delayMs": 150,
+  "sampleVoices": [
+   { "name": "Jessica", "id": "cgSgspJ2msm6clMCkdW9" },
+   { "name": "Lily", "id": "pFZP5JQG7iQjIQuC4Bku" },
+   { "name": "Sarah", "id": "EXAVITQu4vr4xnSDxMaL" },
+   { "name": "Matilda", "id": "XrExE9yKIg1WjnnlVkGX" }
+  ]
+ },
+ "openai": {
+  "model": "gpt-4o-mini-tts",
+  "voices": { "ko": "coral", "en": "coral" },
+  "styleVoices": {},
+  "sampleVoices": ["coral", "nova", "shimmer", "marin"],
+  "styles": {
+   "teacher": "Bright, warm, gentle kindergarten teacher talking to a 5-year-old. Clear and slightly slow, smiling voice, friendly and encouraging.",
+   "coach": "Cheerful, energetic kids' gym teacher giving a fun command. Clear, upbeat, playful.",
+   "friend": "Cute, playful cartoon animal friend. High, bubbly and happy, like a children's TV show.",
+   "cheer": "Very happy and excited, celebrating a child's success. Warm and bright.",
+   "sleepy": "A sleepy, yawning little animal. Slow, soft and cute."
+  },
+  "languageNotes": {
+   "ko": "Speak in natural, native standard Korean (Seoul accent) with no foreign accent.",
+   "en": "Speak in clear, natural American English."
+  },
+  "delayMs": 0
+ }
+}
