@@ -62,8 +62,24 @@ body {
 }
 @media (orientation: portrait) and (max-width: 360px) { :root { --cols: 2; } }
 
-.grid > li { container-type: inline-size; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+.grid > li {
+  container-type: inline-size; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  perspective: 700px;
+  /* 통통 튀며 등장 (Bounce): 위에서 떨어져 두세 번 튐 */
+  animation: bounce-in .9s linear both;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+@keyframes bounce-in {
+  0%   { transform: translateY(-60vh) scale(.7, 1.2); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  30%  { transform: translateY(0) scale(1.15, .82); opacity: 1; animation-timing-function: cubic-bezier(0, .5, .5, 1); }
+  48%  { transform: translateY(-9%) scale(.96, 1.05); animation-timing-function: cubic-bezier(.5, 0, 1, .5); }
+  64%  { transform: translateY(0) scale(1.06, .93); animation-timing-function: cubic-bezier(0, .5, .5, 1); }
+  76%  { transform: translateY(-3%) scale(.99, 1.01); animation-timing-function: cubic-bezier(.5, 0, 1, .5); }
+  88%  { transform: translateY(0) scale(1.02, .98); }
+  100% { transform: none; opacity: 1; }
+}
 .tile {
+  --rx: 0deg; --ry: 0deg; --lift: 0px; --gx: 50%; --gy: 0%; --go: 0;
   position: relative; display: flex; flex-direction: column; align-items: center;
   width: 100%; aspect-ratio: 0.86;
   padding: 9% 6% 8%;
@@ -71,14 +87,32 @@ body {
   font: inherit; color: inherit; text-decoration: none;
   background: #fff;
   box-shadow: 0 6px 0 var(--edge, #c9b6d8), 0 10px 20px rgba(40, 10, 60, .22);
-  transition: transform .12s ease, box-shadow .12s ease;
-  animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  transform-style: preserve-3d;
+  transform: translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .45s cubic-bezier(.2, 1.4, .4, 1), box-shadow .15s ease;
+  touch-action: pan-y;
 }
-@keyframes pop { from { transform: scale(.6) translateY(20px); opacity: 0; } }
-.tile:hover { transform: translateY(-4px); }
+.tile.tilting { transition: transform .08s linear, box-shadow .15s ease; }
+/* 기울어지면 아이콘이 카드 위로 살짝 떠오름 */
+.icon { transform: translateZ(28px); transition: transform .3s ease; }
+/* 반짝임 (Glare): 손가락·마우스 쪽이 밝아짐 */
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .75), rgba(255, 255, 255, .15) 35%, rgba(255, 255, 255, 0) 60%);
+  opacity: var(--go); transition: opacity .3s ease; mix-blend-mode: soft-light;
+  transform: translateZ(1px);
+}
+.glare::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .7) 48%, transparent 60%);
+  background-size: 260% 100%; background-position: 120% 0; opacity: 0;
+}
+/* TV처럼 손을 안 대는 화면에서도 가끔 한 장씩 반짝 */
+.tile.shine .glare { opacity: 1; }
+.tile.shine .glare::after { animation: sweep 1.1s ease-in-out; }
+@keyframes sweep { 0% { background-position: 120% 0; opacity: 1; } 100% { background-position: -40% 0; opacity: 1; } }
 .tile:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
-.tile.press, .tile:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--edge, #c9b6d8), 0 4px 8px rgba(40, 10, 60, .2); }
+.tile.press, .tile:active { --lift: 5px; box-shadow: 0 1px 0 var(--edge, #c9b6d8), 0 4px 8px rgba(40, 10, 60, .2); }
 
 .icon { width: 72%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .12)); }
 .name { margin-top: 7%; font-weight: 900; font-size: clamp(11px, 9.5cqw, 26px); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
@@ -91,7 +125,6 @@ body {
 .tile.soon { background: #f3eef7; cursor: default; }
 .tile.soon .icon { filter: grayscale(.4) opacity(.8); }
 .tile.soon .name, .tile.soon .desc { opacity: .5; }
-.tile.soon:hover { transform: none; }
 .badge {
   position: absolute; top: 6px; left: 6px; transform: rotate(-6deg);
   padding: .25em .7em; border-radius: 999px; white-space: nowrap;
@@ -145,5 +178,6 @@ body {
 .info p { margin: 6px 0; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .tile { animation: none; }
+  .star, .grid > li, .glare::after { animation: none; }
+  .tile { transform: none; }
 }
