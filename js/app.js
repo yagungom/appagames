@@ -1,7 +1,15 @@
 // 아빠표 게임 포털: 게임 목록을 그리고, 누르면 게임으로 이동
 import { GAMES } from './games.js';
+import { HandPicker } from './hand.js';
 
 const list = document.getElementById('games');
+let hand = null;
+
+// 게임으로 이동 (별가루를 잠깐 보여 준 뒤). 손 고르기 카메라는 먼저 끔
+function goTo(url) {
+  hand?.stop();
+  setTimeout(() => { window.location.href = url; }, 320);
+}
 const note = document.getElementById('note');
 let noteTimer = 0;
 
@@ -25,7 +33,7 @@ GAMES.forEach((g, i) => {
       // 새 탭·가운데 클릭은 그대로. 보통 누르기는 별가루를 보여 주고 살짝 뒤에 이동
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      setTimeout(() => { window.location.href = g.url; }, 320);
+      goTo(g.url);
     });
   } else {
     el.type = 'button';
@@ -35,7 +43,7 @@ GAMES.forEach((g, i) => {
 
   const icon = document.createElement('img');
   icon.className = 'icon';
-  icon.src = '/icons/' + g.id + '.svg';
+  icon.src = '/icons/' + g.id + '.webp';
   icon.alt = '';
   icon.width = 120;
   icon.height = 120;
@@ -275,3 +283,49 @@ if (rot) {
     }, 2200);
   }
 }
+
+// ── 손으로 고르기 ──
+const handBtn = document.getElementById('hand-btn');
+const FAKE = /[?&]fakecam/.test(location.search);
+const HAND_KEY = 'appa.hand';
+
+function setHandBtn(on) {
+  handBtn.classList.toggle('on', on);
+  handBtn.setAttribute('aria-pressed', String(on));
+  handBtn.textContent = on ? '✋ 손 끄기' : '✋ 손으로 고르기';
+}
+
+hand = new HandPicker({
+  hover(tile, x, y) { if (!reduceMotion) { tile.classList.add('tilting'); tiltTo(tile, { clientX: x, clientY: y }); } },
+  leave(tile) { untilt(tile); },
+  select(tile, x, y) {
+    burst(x, y);
+    if (tile.href) goTo(tile.href); else { tile.click(); setTimeout(() => { hand.locked = false; }, 900); }
+  },
+}, { fake: FAKE });
+
+async function startHand() {
+  setHandBtn(true);
+  try { await hand.start(); localStorage.setItem(HAND_KEY, 'on'); }
+  catch { setHandBtn(false); }
+}
+handBtn.addEventListener('click', () => {
+  if (hand.on) { hand.stop(); setHandBtn(false); localStorage.removeItem(HAND_KEY); }
+  else startHand();
+});
+
+// 지난번에 손으로 골랐고 카메라 허락도 받아 두었으면 바로 켬 (TV 앞에서 폰을 안 만져도 되게)
+(async () => {
+  if (FAKE) { startHand(); return; }
+  if (localStorage.getItem(HAND_KEY) !== 'on') return;
+  try {
+    const st = await navigator.permissions?.query({ name: 'camera' });
+    if (st?.state === 'granted') startHand();
+  } catch { /* 권한 조회를 못 하는 브라우저는 버튼으로 켬 */ }
+})();
+
+// 게임에서 뒤로가기로 돌아오면 다시 켜기
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && localStorage.getItem(HAND_KEY) === 'on' && !hand.on) startHand();
+});
+window.addEventListener('pagehide', () => hand.stop());
