@@ -6,10 +6,13 @@ const CFG = {
   bundleUrl: abs('/vendor/mediapipe/vision_bundle.mjs'),
   wasmBase: abs('/vendor/mediapipe/wasm'),
   model: abs('/models/pose_landmarker_lite.task'),
+  handModel: abs('/models/hand_landmarker.task'),
   maxPeople: 3,
 };
 const FW = 480, FH = 270;          // 인식에 보내는 프레임 크기 (16:9)
-export const DWELL_MS = 1300;      // 아이콘 위에 이만큼 멈추면 선택
+export const DWELL_MS = 1100;      // 아이콘 위에 이만큼 멈추면 선택
+const CROP = 224;                  // 주먹 인식용으로 손 근처만 잘라 낸 그림 크기
+const FIST_FRAMES = 2;             // 주먹이 이만큼 연속으로 보이면 바로 선택
 // 손이 움직이는 범위(어깨 폭 단위) → 화면 전체. 팔을 크게 안 뻗어도 화면 끝까지 닿게
 export const BOX = { w: 3.0, h: 1.7, dx: 0.75, dy: -0.35 };
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -34,7 +37,7 @@ export function pickHand(lm, aspect) {
     const cx = scx + side * BOX.dx * sw, cy = scy + BOX.dy * sw;
     const u = clamp((hx - (cx - bw / 2)) / bw, 0, 1);
     const v = clamp((hy - (cy - bh / 2)) / bh, 0, 1);
-    if (!best || lift > best.lift) best = { x: u, y: v, lift, side, hx, hy: hy * aspect };
+    if (!best || lift > best.lift) best = { x: u, y: v, lift, side, hx, hy: hy * aspect, sw };
   }
   return best;
 }
@@ -47,6 +50,9 @@ export class HandPicker {
     this.on = false;
     this.cursor = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, seen: 0, shown: false };
     this.target = null; this.dwellStart = 0; this.locked = false;
+    this.hist = [];                         // 최근 커서 아래 아이콘 (주먹 쥐는 동안 손이 움직여도 쥐기 전 것을 고르게)
+    this.grip = { n: 0, armed: true, at: 0, fist: false };
+    this.lastHand = null; this.fno = 0; this.hasHands = false;
     this.facing = localStorage.getItem('appa.hand.facing') || 'environment';
     this._buildDom();
   }
@@ -73,6 +79,9 @@ export class HandPicker {
 
     this.frameCv = document.createElement('canvas'); this.frameCv.width = FW; this.frameCv.height = FH;
     this.fctx = this.frameCv.getContext('2d');
+    this.cropCv = document.createElement('canvas'); this.cropCv.width = CROP; this.cropCv.height = CROP;
+    this.cctx = this.cropCv.getContext('2d');
+    this.iconEl = c.querySelector('.hand-icon');
   }
 
   _status(t) { this.statusEl.textContent = t; this.hooks.status?.(t); }
@@ -136,6 +145,7 @@ export class HandPicker {
     const viaPage = async () => {
       const { createEngine } = await import('./pose-engine.js');
       this.engine = await createEngine(CFG, (m) => this._status(m));
+      try { const { createHandEngine } = await import('./pose-engine.js'); this.hands = await createHandEngine(CFG); this.hasHands = true; } catch (e) { this.hands = null; }
       this.engineReady = true;
     };
     if (!useWorker) return viaPage();
@@ -145,7 +155,7 @@ export class HandPicker {
       w.onmessage = (e) => {
         const m = e.data;
         if (m.type === 'progress') this._status(m.msg);
-        else if (m.type === 'ready') { clearTimeout(timer); this.worker = w; this.engineReady = true; w.onmessage = (ev) => this._onResult(ev.data.people); resolve(); }
+        else if (m.type === 'ready') { clearTimeout(timer); this.worker = w; this.engineReady = true; this.hasHands = m.hands; w.onmessage = (ev) => this._onResult(ev.data.people, ev.data.shape, ev.data.hadCrop); resolve(); }
         else if (m.type === 'error') { clearTimeout(timer); w.terminate(); viaPage().then(resolve, reject); }
       };
       w.onerror = (ev) => { ev.preventDefault?.(); clearTimeout(timer); w.terminate(); viaPage().then(resolve, reject); };
@@ -171,22 +181,36 @@ export class HandPicker {
     if (vr > tr) { sw = sh * tr; sx = (v.videoWidth - sw) / 2; } else { sh = sw / tr; sy = (v.videoHeight - sh) / 2; }
     const c = this.fctx;
     c.save(); c.translate(FW, 0); c.scale(-1, 1); c.drawImage(v, sx, sy, sw, sh, 0, 0, FW, FH); c.restore();
+    // 손을 들고 있으면 손 근처만 원본 해상도로 잘라 주먹인지 봄 (멀리 있어도 손이 크게 보이게)
+    const hand = this.cursor.shown && this.hasHands ? this.lastHand : null;
+    let crop = false;
+    if (hand) {
+      const kx = sw / FW, ky = sh / FH;               // 프레임 → 원본 영상 배율
+      const half = 1.1 * hand.sw * FW;                 // 손 둘레 (어깨 폭 기준)
+      const cx = (FW - hand.hx * FW) * kx + sx;        // 프레임은 좌우반전이라 되돌림
+      const cy = hand.hy * FH * ky + sy;
+      const vs = half * 2 * kx;
+      this.cctx.drawImage(v, cx - vs / 2, cy - vs / 2, vs, vs, 0, 0, CROP, CROP);
+      crop = true;
+    }
     this.busy = true; this.busySince = performance.now();
     if (this.worker) {
-      createImageBitmap(this.frameCv).then((bmp) => {
-        if (!this.on || !this.worker) { bmp.close(); this.busy = false; return; }
-        this.worker.postMessage({ type: 'frame', bitmap: bmp }, [bmp]);
+      Promise.all([createImageBitmap(this.frameCv), crop ? createImageBitmap(this.cropCv) : null]).then(([bmp, cb]) => {
+        if (!this.on || !this.worker) { bmp.close(); cb?.close(); this.busy = false; return; }
+        this.worker.postMessage({ type: 'frame', bitmap: bmp, crop: cb }, cb ? [bmp, cb] : [bmp]);
       }, () => { this.busy = false; });
     } else {
-      let people = [];
+      let people = [], shape = null;
       try { people = this.engine.detect(this.frameCv); } catch (e) { /* noop */ }
-      this._onResult(people);
+      if (crop && this.hands) { try { shape = this.hands.detect(this.cropCv); } catch (e) { /* noop */ } }
+      this._onResult(people, shape, crop);
     }
   }
 
-  _onResult(people) {
+  _onResult(people, shape = null, hadCrop = false) {
     this.busy = false;
     if (!this.on) return;
+    if (hadCrop) this._grip(shape);
     const aspect = FW / FH;
     let best = null;
     for (const lm of people || []) {
@@ -198,6 +222,7 @@ export class HandPicker {
       if (!best || score > best.score) best = { ...h, score };
     }
     this._drawDots(people, best);
+    this.lastHand = best || null;
     if (best) {
       this.cursor.tx = best.x; this.cursor.ty = best.y; this.cursor.seen = performance.now();
       if (!this.cursor.shown) { this.cursor.x = best.x; this.cursor.y = best.y; }
@@ -231,6 +256,8 @@ export class HandPicker {
     const under = document.elementFromPoint(px, py);
     this.cursorEl.hidden = false;
     const tile = under?.closest?.('.tile') || null;
+    this.hist.push({ t: now, tile, px, py });
+    while (this.hist.length && now - this.hist[0].t > 700) this.hist.shift();
     if (tile !== this.target) { this._setTarget(tile); this.dwellStart = now; }
     if (tile) {
       this.hooks.hover?.(tile, px, py);
@@ -238,6 +265,26 @@ export class HandPicker {
       this.cursorEl.style.setProperty('--p', p.toFixed(3));
       if (p >= 1) { this.locked = true; this.cursorEl.classList.add('done'); this.hooks.select?.(tile, px, py); }
     }
+  }
+
+  // 주먹 쥐기 = 바로 선택. 한 번 쥐면 손을 다시 펴야 다음 선택
+  _grip(shape) {
+    const g = this.grip, now = performance.now();
+    const fist = Boolean(shape?.fist);
+    if (fist) g.n++; else g.n = 0;
+    if (shape?.open || (!fist && now - g.at > 1500)) g.armed = true;
+    if (fist !== g.fist) { g.fist = fist; this.iconEl.textContent = fist ? '✊' : '✋'; }
+    if (this.locked || !g.armed || g.n < FIST_FRAMES) return;
+    // 주먹을 쥐는 동안 손이 살짝 움직이므로, 쥐기 직전(0.3초 전)에 가리키던 아이콘을 고름
+    const before = this.hist.find((h) => now - h.t <= 450 && now - h.t >= 200) || this.hist[this.hist.length - 1];
+    const pick = before?.tile || this.target;
+    if (!pick) return;
+    g.armed = false; g.at = now;
+    this.locked = true;
+    this._setTarget(pick);
+    this.cursorEl.style.setProperty('--p', '1');
+    this.cursorEl.classList.add('done');
+    this.hooks.select?.(pick, before?.px ?? 0, before?.py ?? 0);
   }
 
   _setTarget(el) {
@@ -252,8 +299,9 @@ export class HandPicker {
   async _startFake() {
     this.engineReady = true;
     const aspect = FW / FH;
-    let target = null;
-    window.__hand = { to: (x, y) => { target = x == null ? null : [x, y]; } };
+    let target = null, fist = false;
+    this.hasHands = true;
+    window.__hand = { to: (x, y) => { target = x == null ? null : [x, y]; }, fist: (on) => { fist = on; } };
     clearInterval(this._fakeTimer);
     this._fakeTimer = setInterval(() => {
       // 어깨 가운데 (0.5, 0.42), 어깨 폭 0.1 인 사람이 오른손을 들어 target 을 가리키는 자세를 만듦
@@ -264,11 +312,13 @@ export class HandPicker {
       set(15, scx - sw * 0.6, (scy + sw * 1.2) * aspect); set(19, scx - sw * 0.6, (scy + sw * 1.3) * aspect);
       if (target) {
         const bw = BOX.w * sw, bh = BOX.h * sw;
-        const cx = scx + BOX.dx * sw, cy = scy + BOX.dy * sw;
+        const side = target[0] < 0.5 ? -1 : 1;     // 화면 왼쪽은 왼손으로 가리킨다고 봄
+        const cx = scx + side * BOX.dx * sw, cy = scy + BOX.dy * sw;
         const hx = cx - bw / 2 + target[0] * bw, hy = (cy - bh / 2 + target[1] * bh) * aspect;
         set(16, hx, hy); set(20, hx, hy);
       } else { set(16, scx + sw * 0.6, (scy + sw * 1.2) * aspect); set(20, scx + sw * 0.6, (scy + sw * 1.3) * aspect); }
-      this._onResult([lm]);
+      const crop = this.cursor.shown;
+      this._onResult([lm], crop ? (fist ? { fist: true, open: false } : { fist: false, open: true }) : null, crop);
     }, 66);
   }
 }

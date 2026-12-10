@@ -28,3 +28,40 @@ export async function createEngine(cfg, progress) {
     },
   };
 }
+
+// 손 모양 인식 (MediaPipe Hand Landmarker) — 주먹 쥐기 판정용. 손 근처만 잘라 낸 작은 그림에서 찾음
+export async function createHandEngine(cfg) {
+  const mod = await import(cfg.bundleUrl);
+  const fileset = await mod.FilesetResolver.forVisionTasks(cfg.wasmBase);
+  const make = (delegate) => mod.HandLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: cfg.handModel, delegate },
+    runningMode: 'VIDEO', numHands: 1,
+    minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5,
+  });
+  let hander;
+  try { hander = await make('GPU'); } catch (e) { hander = await make('CPU'); }
+  let lastTs = -1;
+  return {
+    // 반환: { fist, open, curl } 또는 null(손을 못 찾음)
+    detect(src) {
+      let ts = performance.now(); if (ts <= lastTs) ts = lastTs + 1; lastTs = ts;
+      const r = hander.detectForVideo(src, ts);
+      const lm = r.landmarks?.[0];
+      return lm ? handShape(lm) : null;
+    },
+  };
+}
+
+// 손가락 4개(검지~새끼)가 접혔는지: 손끝이 손바닥 가운데에 가까우면 접힘
+export function handShape(lm) {
+  const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+  const palm = d(0, 9) || 1e-6;                    // 손목~가운뎃손가락 뿌리 = 손바닥 크기
+  let folded = 0, curl = 0;
+  for (const [tip, mcp] of [[8, 5], [12, 9], [16, 13], [20, 17]]) {
+    const r = d(tip, 0) / (d(mcp, 0) || 1e-6);    // 펴면 약 1.8~2.1, 주먹이면 1.1 아래
+    curl += r;
+    if (r < 1.3) folded++;
+  }
+  curl /= 4;
+  return { fist: folded >= 3 && curl < 1.35, open: folded === 0 && curl > 1.6, curl: +curl.toFixed(2), palm };
+}

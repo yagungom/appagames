@@ -300,7 +300,7 @@ hand = new HandPicker({
   leave(tile) { untilt(tile); },
   select(tile, x, y) {
     burst(x, y);
-    if (tile.href) goTo(tile.href); else { tile.click(); setTimeout(() => hand.locked = false, 900); }
+    if (tile.href) goTo(tile.href); else { tile.click(); setTimeout(() => { hand.locked = false; }, 900); }
   },
 }, { fake: FAKE });
 
