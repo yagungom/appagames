@@ -35,7 +35,7 @@ GAMES.forEach((g, i) => {
 
   const icon = document.createElement('img');
   icon.className = 'icon';
-  icon.src = '/icons/' + g.id + '.svg';
+  icon.src = '/icons/' + g.id + '.webp';
   icon.alt = '';
   icon.width = 120;
   icon.height = 120;

@@ -114,7 +114,7 @@ body {
 .tile:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 .tile.press, .tile:active { --lift: 5px; box-shadow: 0 1px 0 var(--edge, #c9b6d8), 0 4px 8px rgba(40, 10, 60, .2); }
 
-.icon { width: 72%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .12)); }
+.icon { width: 72%; height: auto; aspect-ratio: 1; display: block; border-radius: 23%; box-shadow: 0 4px 0 rgba(0, 0, 0, .12), inset 0 0 0 2px rgba(255, 255, 255, .35); }
 .name { margin-top: 7%; font-weight: 900; font-size: clamp(11px, 9.5cqw, 26px); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
 .desc { margin-top: 2%; font-size: clamp(10px, 7cqw, 17px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; opacity: .65; white-space: nowrap; }
 @media (orientation: portrait) {
