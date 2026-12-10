@@ -21,6 +21,12 @@ GAMES.forEach((g, i) => {
   if (ready) {
     el.href = g.url;
     el.rel = 'noopener';
+    el.addEventListener('click', (e) => {
+      // 새 탭·가운데 클릭은 그대로. 보통 누르기는 별가루를 보여 주고 살짝 뒤에 이동
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setTimeout(() => { window.location.href = g.url; }, 320);
+    });
   } else {
     el.type = 'button';
     el.setAttribute('aria-disabled', 'true');
@@ -143,4 +149,129 @@ if (!reduceMotion) {
     t.classList.add('shine');
     setTimeout(() => t.classList.remove('shine'), 1200);
   }, 2600);
+}
+
+// ── 누를 때 별가루 (Click Spark) ──
+const canvas = document.getElementById('sparks');
+const ctx = canvas.getContext('2d');
+const SPARK_COLORS = ['#ffe066', '#ffffff', '#ff8fab', '#8ce99a', '#74c0fc'];
+let sparks = [];
+let sparkFrame = 0;
+
+function fitCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+fitCanvas();
+window.addEventListener('resize', fitCanvas);
+
+function drawStar(x, y, r, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = rot + (i * Math.PI) / 5;
+    const rr = i % 2 === 0 ? r : r * 0.45;
+    ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+function burst(x, y) {
+  const now = performance.now();
+  const n = 18;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+    sparks.push({
+      x, y, a, t0: now,
+      v: 320 + Math.random() * 260,         // px/초
+      life: 520 + Math.random() * 200,      // ms
+      r: 8 + Math.random() * 8,
+      rot: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 10,
+      line: i % 2 === 0,                    // 반은 선(불꽃), 반은 별
+      c: SPARK_COLORS[i % SPARK_COLORS.length],
+    });
+  }
+  if (!sparkFrame) sparkFrame = requestAnimationFrame(drawSparks);
+}
+
+function drawSparks(now) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sparks = sparks.filter((s) => now - s.t0 < s.life);
+  for (const s of sparks) {
+    const p = (now - s.t0) / s.life;            // 0 → 1
+    const ease = 1 - Math.pow(1 - p, 3);        // 처음 빠르고 끝에 느리게
+    const d = ease * s.v * (s.life / 1000);
+    const x = s.x + Math.cos(s.a) * d;
+    const y = s.y + Math.sin(s.a) * d + p * p * 40; // 살짝 아래로 떨어짐
+    ctx.globalAlpha = 1 - p;
+    ctx.fillStyle = s.c;
+    ctx.strokeStyle = s.c;
+    if (s.line) {
+      const len = 22 * (1 - p);
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x - Math.cos(s.a) * len, y - Math.sin(s.a) * len);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      drawStar(x, y, s.r * (1 - p * 0.5), s.rot + p * s.spin);
+    }
+  }
+  ctx.globalAlpha = 1;
+  sparkFrame = sparks.length ? requestAnimationFrame(drawSparks) : 0;
+  if (!sparks.length) ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (reduceMotion) return;
+  if (e.target.closest('.info')) return;
+  burst(e.clientX, e.clientY);
+});
+
+// ── 돌아가는 글자 (Rotating Text) ──
+const ROT_WORDS = ['몸으로', '가족이랑', '손가락으로', '한글이랑', '숫자랑', '영어랑'];
+const rot = document.getElementById('rot');
+
+function makeWord(text) {
+  const w = document.createElement('span');
+  w.className = 'rot-word';
+  [...text].forEach((ch, i) => {
+    const c = document.createElement('span');
+    c.className = 'rot-ch';
+    c.textContent = ch;
+    c.style.setProperty('--d', i * 45 + 'ms');
+    w.append(c);
+  });
+  return w;
+}
+function setRotWidth(word) {
+  const pad = parseFloat(getComputedStyle(rot).paddingLeft) * 2;
+  rot.style.setProperty('width', word.getBoundingClientRect().width + pad + 'px');
+}
+
+if (rot) {
+  let idx = 0;
+  let cur = makeWord(ROT_WORDS[0]);
+  cur.classList.add('still');
+  rot.replaceChildren(cur);
+  setRotWidth(cur);
+  window.addEventListener('resize', () => setRotWidth(cur));
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (document.hidden) return;
+      idx = (idx + 1) % ROT_WORDS.length;
+      const old = cur;
+      old.classList.remove('still', 'in');
+      old.classList.add('out');
+      setTimeout(() => old.remove(), 700);
+      cur = makeWord(ROT_WORDS[idx]);
+      cur.classList.add('in');
+      rot.append(cur);
+      setRotWidth(cur);
+    }, 2200);
+  }
 }

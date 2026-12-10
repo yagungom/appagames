@@ -22,12 +22,14 @@
   <main class="portal">
     <header class="top">
       <h1 class="title"><span class="t1">아빠표</span> <span class="t2">게임</span></h1>
-      <p class="sub">하고 싶은 게임을 눌러요</p>
+      <p class="sub" aria-label="오늘은 뭐 하고 놀까? 게임을 눌러요">오늘은 <span class="rot" id="rot" aria-hidden="true"><span class="rot-word">몸으로</span></span> 놀자!</p>
     </header>
 
     <section class="shelf" aria-label="게임 목록">
       <ul class="grid" id="games"></ul>
     </section>
+
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 
     <p class="note" id="note" role="status" aria-live="polite"></p>
   </main>
