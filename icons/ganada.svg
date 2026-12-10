@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6a5"/><stop offset="1" stop-color="#f77f00"/></linearGradient></defs>
-<rect width="120" height="120" rx="28" fill="url(#g)"/>
-<ellipse cx="60" cy="22" rx="44" ry="12" fill="#fff" opacity=".25"/>
-<g transform="rotate(-8 40 62)"><rect x="16" y="38" width="48" height="48" rx="10" fill="#fff" stroke="#7a3d00" stroke-width="3"/><text x="40" y="76" font-family="sans-serif" font-size="34" font-weight="900" text-anchor="middle" fill="#e85d04">가</text></g>
-<g transform="rotate(10 82 54)"><rect x="60" y="28" width="44" height="44" rx="10" fill="#fff" stroke="#7a3d00" stroke-width="3"/><text x="82" y="62" font-family="sans-serif" font-size="30" font-weight="900" text-anchor="middle" fill="#3a86ff">나</text></g>
-<path d="M76 90 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 Z" fill="#ffee32" stroke="#7a3d00" stroke-width="2" stroke-linejoin="round"/>
+<defs>
+<radialGradient id="bg" cx="28%" cy="18%" r="100%"><stop offset="0" stop-color="#fff4e6"/><stop offset=".55" stop-color="#ffa94d"/><stop offset="1" stop-color="#d9480f"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#7a2a00" flood-opacity=".38"/></filter>
+<clipPath id="card"><rect width="120" height="120" rx="28"/></clipPath>
+
+</defs>
+<rect width="120" height="120" rx="28" fill="url(#bg)"/>
+<g clip-path="url(#card)"><path d="M100 16 Q101.08 20.92 106 22 Q101.08 23.08 100 28 Q98.92 23.08 94 22 Q98.92 20.92 100 16 Z" fill="#fff" opacity="1"/><path d="M18 20 Q18.72 23.28 22 24 Q18.72 24.72 18 28 Q17.28 24.72 14 24 Q17.28 23.28 18 20 Z" fill="#fff" opacity="1"/><path d="M106 100.5 Q106.63 103.37 109.5 104 Q106.63 104.63 106 107.5 Q105.37 104.63 102.5 104 Q105.37 103.37 106 100.5 Z" fill="#fff" opacity="0.8"/></g>
+<g filter="url(#sh)"><g transform="rotate(-4 36.0 84.0)"><path d="M16 64 L24.8 55.2 H64.8 L56 64 Z" fill="#ffa8a8"/><path d="M56 64 L64.8 55.2 V95.2 L56 104 Z" fill="#c92a2a"/><rect x="16" y="64" width="40" height="40" rx="5" fill="#ff6b6b"/><rect x="19" y="67" width="34" height="34" rx="4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/><text x="36.0" y="92.8" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="25" font-weight="900" text-anchor="middle" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.2" paint-order="stroke">가</text></g><g transform="rotate(5 79.0 85.0)"><path d="M60 66 L68.36 57.64 H106.36 L98 66 Z" fill="#a5d8ff"/><path d="M98 66 L106.36 57.64 V95.64 L98 104 Z" fill="#1971c2"/><rect x="60" y="66" width="38" height="38" rx="5" fill="#4dabf7"/><rect x="63" y="69" width="32" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/><text x="79.0" y="93.36" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="24" font-weight="900" text-anchor="middle" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.2" paint-order="stroke">나</text></g><g transform="rotate(-2 57.0 43.0)"><path d="M38 24 L46.36 15.64 H84.36 L76 24 Z" fill="#b2f2bb"/><path d="M76 24 L84.36 15.64 V53.64 L76 62 Z" fill="#2b8a3e"/><rect x="38" y="24" width="38" height="38" rx="5" fill="#51cf66"/><rect x="41" y="27" width="32" height="32" rx="4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/><text x="57.0" y="51.36" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="24" font-weight="900" text-anchor="middle" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.2" paint-order="stroke">다</text></g></g>
+<path d="M10 30 Q10 8 32 8 H88 Q110 8 110 30 Q60 44 10 30 Z" fill="url(#gloss)" opacity=".7"/>
+<rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
 </svg>

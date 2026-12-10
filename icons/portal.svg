@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ef476f"/></linearGradient></defs>
-<rect width="120" height="120" rx="28" fill="url(#g)"/>
-<ellipse cx="60" cy="22" rx="44" ry="12" fill="#fff" opacity=".25"/>
-<rect x="16" y="38" width="88" height="50" rx="25" fill="#fff" stroke="#3d1a4a" stroke-width="4"/>
-<path d="M36 54 V72 M27 63 H45" stroke="#3d1a4a" stroke-width="7" stroke-linecap="round"/>
-<circle cx="80" cy="56" r="6" fill="#ef476f"/><circle cx="92" cy="68" r="6" fill="#06d6a0"/>
-<path d="M52 18 Q60 26 68 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<circle cx="60" cy="102" r="6" fill="#fff"/>
+<defs>
+<radialGradient id="bg" cx="28%" cy="18%" r="100%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ff9eb5"/><stop offset="1" stop-color="#7b3fb0"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#3d1a4a" flood-opacity=".38"/></filter>
+<clipPath id="card"><rect width="120" height="120" rx="28"/></clipPath>
+
+</defs>
+<rect width="120" height="120" rx="28" fill="url(#bg)"/>
+<g clip-path="url(#card)"><path d="M24 17 Q24.9 21.1 29 22 Q24.9 22.9 24 27 Q23.1 22.9 19 22 Q23.1 21.1 24 17 Z" fill="#fff" opacity="1"/><path d="M98 100 Q98.72 103.28 102 104 Q98.72 104.72 98 108 Q97.28 104.72 94 104 Q97.28 103.28 98 100 Z" fill="#fff" opacity="1"/></g>
+<g filter="url(#sh)"><rect x="14" y="38" width="92" height="52" rx="26" fill="#fff"/><path d="M34 54 V74 M24 64 H44" stroke="#3d1a4a" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="56" r="6.5" fill="#ff5c8a"/><circle cx="93" cy="68" r="6.5" fill="#20c997"/><circle cx="67" cy="68" r="6.5" fill="#4dabf7"/><circle cx="80" cy="80" r="6.5" fill="#ffd43b"/></g>
+<path d="M10 30 Q10 8 32 8 H88 Q110 8 110 30 Q60 44 10 30 Z" fill="url(#gloss)" opacity=".7"/>
+<rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
 </svg>

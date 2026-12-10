@@ -90,7 +90,7 @@ body {
 
 /* 준비 중 */
 .tile.soon { background: #f3eef7; cursor: default; }
-.tile.soon .icon { filter: grayscale(.75) opacity(.6); }
+.tile.soon .icon { filter: grayscale(.4) opacity(.8); }
 .tile.soon .name, .tile.soon .desc { opacity: .5; }
 .tile.soon:hover { transform: none; }
 .badge {

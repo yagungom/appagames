@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dadc"/><stop offset="1" stop-color="#2a9d8f"/></linearGradient></defs>
-<rect width="120" height="120" rx="28" fill="url(#g)"/>
-<ellipse cx="60" cy="22" rx="44" ry="12" fill="#fff" opacity=".25"/>
-<path d="M60 8 L84 34 H36 Z" fill="#e76f51" stroke="#264653" stroke-width="3" stroke-linejoin="round"/>
-<rect x="36" y="34" width="48" height="76" fill="#f4e3c1" stroke="#264653" stroke-width="3"/>
-<circle cx="60" cy="58" r="18" fill="#fff" stroke="#264653" stroke-width="3"/>
-<g fill="#264653"><circle cx="60" cy="44" r="2"/><circle cx="74" cy="58" r="2"/><circle cx="60" cy="72" r="2"/><circle cx="46" cy="58" r="2"/></g>
-<path d="M60 58 V46 M60 58 L69 63" stroke="#e63946" stroke-width="3.5" stroke-linecap="round"/>
-<circle cx="60" cy="58" r="2.5" fill="#264653"/>
-<path d="M50 110 V94 Q60 84 70 94 V110" fill="#8d5524" stroke="#264653" stroke-width="3"/>
+<defs>
+<radialGradient id="bg" cx="28%" cy="18%" r="100%"><stop offset="0" stop-color="#e6fff6"/><stop offset=".55" stop-color="#5fd9b0"/><stop offset="1" stop-color="#0b7a5c"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#063d2e" flood-opacity=".38"/></filter>
+<clipPath id="card"><rect width="120" height="120" rx="28"/></clipPath>
+<linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4d6"/><stop offset=".7" stop-color="#f3d9a4"/><stop offset="1" stop-color="#d9b26f"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>
+<radialGradient id="cf" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e7f5ff"/></radialGradient>
+</defs>
+<rect width="120" height="120" rx="28" fill="url(#bg)"/>
+<g clip-path="url(#card)"><path d="M100 14 Q101.08 18.92 106 20 Q101.08 21.08 100 26 Q98.92 21.08 94 20 Q98.92 18.92 100 14 Z" fill="#fff" opacity="1"/><path d="M88 29 Q88.54 31.46 91 32 Q88.54 32.54 88 35 Q87.46 32.54 85 32 Q87.46 31.46 88 29 Z" fill="#fff" opacity="0.8"/><path d="M16 18 Q16.72 21.28 20 22 Q16.72 22.72 16 26 Q15.28 22.72 12 22 Q15.28 21.28 16 18 Z" fill="#fff" opacity="1"/><path d="M22 101 Q22.54 103.46 25 104 Q22.54 104.54 22 107 Q21.46 104.54 19 104 Q21.46 103.46 22 101 Z" fill="#fff" opacity="0.8"/></g>
+<g filter="url(#sh)"><path d="M60 4 V14" stroke="#5c3d2e" stroke-width="2"/><path d="M60 5 L72 8 L60 11 Z" fill="#ffd43b"/><path d="M60 12 L88 40 H32 Z" fill="url(#rf)" stroke="#8a1c1c" stroke-width="2" stroke-linejoin="round"/><rect x="34" y="40" width="52" height="74" rx="3" fill="url(#tw)" stroke="#8a6230" stroke-width="2"/><g stroke="#c9a06a" stroke-width="1.2" opacity=".7"><path d="M34 90 H86 M34 100 H86 M48 90 V100 M72 90 V100 M60 100 V114"/></g><circle cx="60" cy="64" r="19" fill="#8a6230"/><circle cx="60" cy="64" r="16.5" fill="url(#cf)"/><g font-family="sans-serif" font-size="6.5" font-weight="900" fill="#264653" text-anchor="middle"><text x="60" y="53.5">12</text><text x="72" y="66.3">3</text><text x="60" y="78.5">6</text><text x="48" y="66.3">9</text></g><path d="M60 64 L53 57" stroke="#264653" stroke-width="2.8" stroke-linecap="round"/><path d="M60 64 L69 55" stroke="#e63946" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="64" r="2.3" fill="#264653"/><path d="M51 114 V100 Q60 90 69 100 V114 Z" fill="#7f4f24" stroke="#5c3d2e" stroke-width="1.6"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M24 54 Q20 64 24 74"/><path d="M17 50 Q11 64 17 78"/><path d="M96 54 Q100 64 96 74"/><path d="M103 50 Q109 64 103 78"/></g></g>
+<path d="M10 30 Q10 8 32 8 H88 Q110 8 110 30 Q60 44 10 30 Z" fill="url(#gloss)" opacity=".7"/>
+<rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
 </svg>

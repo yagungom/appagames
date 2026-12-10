@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90e0ef"/><stop offset="1" stop-color="#0077b6"/></linearGradient></defs>
-<rect width="120" height="120" rx="28" fill="url(#g)"/>
-<ellipse cx="60" cy="22" rx="44" ry="12" fill="#fff" opacity=".25"/>
-<path d="M14 34 H106 V96" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-<path d="M14 34 V96" fill="none" stroke="#fff" stroke-width="6"/>
-<g stroke="#fff" stroke-width="1.5" opacity=".55"><path d="M26 34 V96 M38 34 V96 M50 34 V96 M62 34 V96 M74 34 V96 M86 34 V96 M98 34 V96 M14 46 H106 M14 58 H106 M14 70 H106 M14 82 H106"/></g>
-<rect x="0" y="96" width="120" height="24" fill="#52b788"/>
-<circle cx="66" cy="78" r="18" fill="#fff" stroke="#023e8a" stroke-width="3"/>
-<path d="M66 69 L74 75 L71 85 L61 85 L58 75 Z" fill="#023e8a"/>
-<path d="M66 60 V69 M74 75 L83 72 M71 85 L76 93 M61 85 L56 93 M58 75 L49 72" stroke="#023e8a" stroke-width="2.5"/>
-<path d="M28 64 L40 70 M24 76 L38 78 M28 88 L40 84" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<defs>
+<radialGradient id="bg" cx="28%" cy="18%" r="100%"><stop offset="0" stop-color="#e2f8ff"/><stop offset=".55" stop-color="#4cc3f0"/><stop offset="1" stop-color="#0565a8"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#02335a" flood-opacity=".38"/></filter>
+<clipPath id="card"><rect width="120" height="120" rx="28"/></clipPath>
+<radialGradient id="ball" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd8e3"/></radialGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ce99a"/><stop offset="1" stop-color="#2f9e44"/></linearGradient>
+</defs>
+<rect width="120" height="120" rx="28" fill="url(#bg)"/>
+<g clip-path="url(#card)"><rect x="0" y="88" width="120" height="32" fill="url(#grass)"/><g fill="#fff" opacity=".18"><rect x="0" y="88" width="20" height="32"/><rect x="40" y="88" width="20" height="32"/><rect x="80" y="88" width="20" height="32"/></g><path d="M98 10 Q98.72 13.28 102 14 Q98.72 14.72 98 18 Q97.28 14.72 94 14 Q97.28 13.28 98 10 Z" fill="#fff" opacity="1"/></g>
+<g filter="url(#sh)"><path d="M16 30 H104" stroke="#e9ecef" stroke-width="2"/><g stroke="#fff" stroke-width="1.1" opacity=".75" fill="none"><path d="M26.5 30 Q24.8 62 26.5 90"/><path d="M37.0 30 Q35.9 62 37.0 90"/><path d="M47.5 30 Q46.9 62 47.5 90"/><path d="M58.0 30 Q57.9 62 58.0 90"/><path d="M68.5 30 Q68.9 62 68.5 90"/><path d="M79.0 30 Q80.0 62 79.0 90"/><path d="M89.5 30 Q91.0 62 89.5 90"/><path d="M100.0 30 Q102.0 62 100.0 90"/><path d="M16 40 Q60 46 104 40"/><path d="M16 50 Q60 56 104 50"/><path d="M16 60 Q60 66 104 60"/><path d="M16 70 Q60 76 104 70"/><path d="M16 80 Q60 86 104 80"/></g><path d="M14 92 V28 H106 V92" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 92 V28 H106 V92" fill="none" stroke="#adb5bd" stroke-width="1.4" stroke-dasharray="0 6 4 2" opacity=".6"/><g transform="translate(80 52)"><circle r="16" fill="url(#ball)" stroke="#1d3557" stroke-width="2.2"/><path d="M0 -6 L5.7 -1.9 L3.5 4.9 L-3.5 4.9 L-5.7 -1.9 Z" fill="#1d3557"/><g stroke="#1d3557" stroke-width="2" stroke-linecap="round"><path d="M0 -6 V-15 M5.7 -1.9 L14 -5 M3.5 4.9 L9 12.5 M-3.5 4.9 L-9 12.5 M-5.7 -1.9 L-14 -5"/></g><path d="M-10 -11 Q-6 -14 -2 -14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g stroke-linecap="round"><g stroke="#0565a8" stroke-width="6.5"><path d="M30 70 L56 60"/><path d="M26 56 L52 52"/><path d="M34 82 L58 68"/></g><g stroke="#fff" stroke-width="3.5"><path d="M30 70 L56 60"/><path d="M26 56 L52 52"/><path d="M34 82 L58 68"/></g></g></g>
+<path d="M10 30 Q10 8 32 8 H88 Q110 8 110 30 Q60 44 10 30 Z" fill="url(#gloss)" opacity=".7"/>
+<rect x="1.5" y="1.5" width="117" height="117" rx="26.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
 </svg>
