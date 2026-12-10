@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#95d5b2"/><stop offset="1" stop-color="#2d6a4f"/></linearGradient></defs>
+<rect width="120" height="120" rx="28" fill="url(#g)"/>
+<ellipse cx="60" cy="22" rx="44" ry="12" fill="#fff" opacity=".25"/>
+<g transform="rotate(-35 52 58)">
+<ellipse cx="52" cy="46" rx="22" ry="28" fill="none" stroke="#fff" stroke-width="7"/>
+<g stroke="#fff" stroke-width="2" opacity=".8"><line x1="38" y1="32" x2="66" y2="32"/><line x1="32" y1="44" x2="72" y2="44"/><line x1="32" y1="56" x2="72" y2="56"/><line x1="40" y1="68" x2="64" y2="68"/><line x1="44" y1="22" x2="44" y2="72"/><line x1="52" y1="19" x2="52" y2="74"/><line x1="60" y1="22" x2="60" y2="72"/></g>
+<rect x="47" y="74" width="10" height="30" rx="4" fill="#ffb703" stroke="#7a4b00" stroke-width="2"/>
+</g>
+<circle cx="88" cy="80" r="13" fill="#e9ff70" stroke="#5a6b00" stroke-width="3"/>
+<path d="M77 74 Q88 82 99 74 M77 87 Q88 79 99 87" fill="none" stroke="#fff" stroke-width="2.5"/>
+</svg>
