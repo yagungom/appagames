@@ -12,7 +12,10 @@
 | 뻥! 승부차기 | https://ppeong.vercel.app/ |
 | 딱! 홈런 | https://ttakhomerun.vercel.app/ |
 | 꼼짝! 무궁화 | https://kkomjjak.vercel.app/ |
-| 새가 되어 · 글자 잡기 · 영어 몸짚기 · 시계탑 | 준비 중 |
+| 푸덕! 새가 되어 | https://pudeok.vercel.app/ |
+| 가나다 글자 잡기 | https://ganada-tau.vercel.app/ |
+| 틱탁! 시계탑 | https://tiktaktower.vercel.app/ |
+| 콕콕! 영어 몸짚기 | 준비 중 |
 
 ## 게임 추가·공개하기
 
