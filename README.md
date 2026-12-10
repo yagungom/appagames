@@ -15,7 +15,7 @@
 | 푸덕! 새가 되어 | https://pudeok.vercel.app/ |
 | 가나다 글자 잡기 | https://ganada-tau.vercel.app/ |
 | 틱탁! 시계탑 | https://tiktaktower.vercel.app/ |
-| 콕콕! 영어 몸짚기 | 준비 중 |
+| 콕콕! 영어 몸짚기 | https://kokkok-yagom.vercel.app/ |
 
 ## 게임 추가·공개하기
 

@@ -8,6 +8,6 @@ export const GAMES = [
   { id: 'kkomjjak', name: '꼼짝! 무궁화', desc: '돌아보면 멈춰요', color: 'pink', url: 'https://kkomjjak.vercel.app/' },
   { id: 'pudeok', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', url: 'https://pudeok.vercel.app/' },
   { id: 'ganada', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', url: 'https://ganada-tau.vercel.app/', tag: '한글' },
-  { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', url: '', tag: '영어' },
+  { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', url: 'https://kokkok-yagom.vercel.app/', tag: '영어' },
   { id: 'tiktak', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', url: 'https://tiktaktower.vercel.app/', tag: '숫자' },
 ];
