@@ -1,0 +1,5 @@
+pose_landmarker_lite.task
+출처: MediaPipe Pose Landmarker — Apache License 2.0 (Google). 변경 없이 사용.
+(꼼짝! 무궁화 저장소의 파일과 같음)
+
+라이선스 전문: 같은 폴더의 LICENSE.txt (Apache License 2.0)
