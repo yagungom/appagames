@@ -12,6 +12,8 @@ export const GAMES = [
   { id: 'ganada', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글' },
   { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-yagom.vercel.app/', tag: '영어' },
   { id: 'tiktak', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자' },
+  // 숨은 게임: 목록에 안 보이고, 제목 '아빠표 게임'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
+  { id: 'mukrok', name: '묵록', desc: '아빠들을 위한 수묵 액션 RPG', color: 'ink', site: 'https://mukrok.vercel.app/', hidden: true },
 ];
 // '/play/<id>/' 처럼 슬래시로 끝나는 주소는 Vercel 에서 404 → index.html 까지 적음
 for (const g of GAMES) g.url = g.site ? `/play/${g.id}/index.html` : '';

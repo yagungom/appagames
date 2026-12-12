@@ -245,6 +245,25 @@ body {
   font: inherit; font-size: 11px; background: rgba(255, 255, 255, .85); color: var(--ink); cursor: pointer;
 }
 
+/* 숨은 입구 */
+.title { -webkit-touch-callout: none; }
+.secret { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(20, 16, 24, .6); }
+.secret[hidden] { display: none; }
+.secret-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 18px 22px 16px; border-radius: 20px; min-width: min(320px, 86vw);
+  background: #f5ecd9; color: #222724; box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+.secret-head { margin: 0; font-weight: 900; letter-spacing: .1em; color: #8a3b2b; }
+.secret-game {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%;
+  padding: 12px; border: 2px solid #222724; border-radius: 16px; background: #fffaf0; cursor: pointer; font: inherit; color: inherit;
+}
+.secret-game img { width: 96px; height: 96px; border-radius: 22%; object-fit: cover; }
+.secret-name { font-size: 22px; font-weight: 900; }
+.secret-desc { font-size: 13px; opacity: .7; }
+.secret-close { border: 0; background: none; font: inherit; color: #555; cursor: pointer; padding: 4px 10px; }
+
 @media (prefers-reduced-motion: reduce) {
   .star, .grid > li, .glare::after { animation: none; }
   .tile { transform: none; }

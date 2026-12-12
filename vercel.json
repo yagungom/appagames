@@ -118,6 +118,18 @@
     {
       "source": "/play/tiktak/:path+",
       "destination": "https://tiktaktower.vercel.app/:path+"
+    },
+    {
+      "source": "/play/mukrok/",
+      "destination": "https://mukrok.vercel.app/"
+    },
+    {
+      "source": "/play/mukrok/:path+",
+      "destination": "https://mukrok.vercel.app/:path+"
+    },
+    {
+      "source": "/api/game",
+      "destination": "https://mukrok.vercel.app/api/game"
     }
   ]
 }

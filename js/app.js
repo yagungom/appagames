@@ -1,6 +1,7 @@
 // 아빠표 게임 포털: 게임 목록을 그리고, 누르면 게임으로 이동
 import { GAMES } from './games.js';
 import { HandPicker } from './hand.js';
+import { setupSecret } from './secret.js';
 
 const list = document.getElementById('games');
 let hand = null;
@@ -37,7 +38,7 @@ function showNote(text) {
   noteTimer = setTimeout(() => note.classList.remove('on'), 2200);
 }
 
-GAMES.forEach((g, i) => {
+GAMES.filter((g) => !g.hidden).forEach((g, i) => {
   const li = document.createElement('li');
   li.style.setProperty('--i', String(i)); // CSSOM 은 CSP 'unsafe-inline' 없이도 됨
   const ready = Boolean(g.url);
@@ -346,3 +347,6 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted && localStorage.getItem(HAND_KEY) === 'on' && !hand.on) startHand();
 });
 window.addEventListener('pagehide', () => hand.stop());
+
+// ── 숨은 입구 (어른용 게임) ──
+setupSecret(GAMES.filter((g) => g.hidden), (g) => { burst(window.innerWidth / 2, window.innerHeight / 2); goTo(g.url); });
