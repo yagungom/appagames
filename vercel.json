@@ -42,46 +42,82 @@
   "redirects": [
     {
       "source": "/play/:game",
-      "destination": "/play/:game/",
+      "destination": "/play/:game/index.html",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/play/wareureu/:path*",
-      "destination": "https://wareureu.vercel.app/:path*"
+      "source": "/play/wareureu/",
+      "destination": "https://wareureu.vercel.app/"
     },
     {
-      "source": "/play/tongtong/:path*",
-      "destination": "https://tongtennis.vercel.app/:path*"
+      "source": "/play/wareureu/:path+",
+      "destination": "https://wareureu.vercel.app/:path+"
     },
     {
-      "source": "/play/ppeong/:path*",
-      "destination": "https://ppeong.vercel.app/:path*"
+      "source": "/play/tongtong/",
+      "destination": "https://tongtennis.vercel.app/"
     },
     {
-      "source": "/play/ttak/:path*",
-      "destination": "https://ttakhomerun.vercel.app/:path*"
+      "source": "/play/tongtong/:path+",
+      "destination": "https://tongtennis.vercel.app/:path+"
     },
     {
-      "source": "/play/kkomjjak/:path*",
-      "destination": "https://kkomjjak.vercel.app/:path*"
+      "source": "/play/ppeong/",
+      "destination": "https://ppeong.vercel.app/"
     },
     {
-      "source": "/play/pudeok/:path*",
-      "destination": "https://pudeok.vercel.app/:path*"
+      "source": "/play/ppeong/:path+",
+      "destination": "https://ppeong.vercel.app/:path+"
     },
     {
-      "source": "/play/ganada/:path*",
-      "destination": "https://ganada-tau.vercel.app/:path*"
+      "source": "/play/ttak/",
+      "destination": "https://ttakhomerun.vercel.app/"
     },
     {
-      "source": "/play/kokkok/:path*",
-      "destination": "https://kokkok-yagom.vercel.app/:path*"
+      "source": "/play/ttak/:path+",
+      "destination": "https://ttakhomerun.vercel.app/:path+"
     },
     {
-      "source": "/play/tiktak/:path*",
-      "destination": "https://tiktaktower.vercel.app/:path*"
+      "source": "/play/kkomjjak/",
+      "destination": "https://kkomjjak.vercel.app/"
+    },
+    {
+      "source": "/play/kkomjjak/:path+",
+      "destination": "https://kkomjjak.vercel.app/:path+"
+    },
+    {
+      "source": "/play/pudeok/",
+      "destination": "https://pudeok.vercel.app/"
+    },
+    {
+      "source": "/play/pudeok/:path+",
+      "destination": "https://pudeok.vercel.app/:path+"
+    },
+    {
+      "source": "/play/ganada/",
+      "destination": "https://ganada-tau.vercel.app/"
+    },
+    {
+      "source": "/play/ganada/:path+",
+      "destination": "https://ganada-tau.vercel.app/:path+"
+    },
+    {
+      "source": "/play/kokkok/",
+      "destination": "https://kokkok-yagom.vercel.app/"
+    },
+    {
+      "source": "/play/kokkok/:path+",
+      "destination": "https://kokkok-yagom.vercel.app/:path+"
+    },
+    {
+      "source": "/play/tiktak/",
+      "destination": "https://tiktaktower.vercel.app/"
+    },
+    {
+      "source": "/play/tiktak/:path+",
+      "destination": "https://tiktaktower.vercel.app/:path+"
     }
   ]
 }

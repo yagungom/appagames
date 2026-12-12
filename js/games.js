@@ -13,4 +13,5 @@ export const GAMES = [
   { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-yagom.vercel.app/', tag: '영어' },
   { id: 'tiktak', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자' },
 ];
-for (const g of GAMES) g.url = g.site ? `/play/${g.id}/` : '';
+// '/play/<id>/' 처럼 슬래시로 끝나는 주소는 Vercel 에서 404 → index.html 까지 적음
+for (const g of GAMES) g.url = g.site ? `/play/${g.id}/index.html` : '';
