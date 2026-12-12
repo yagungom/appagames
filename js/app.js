@@ -6,9 +6,26 @@ const list = document.getElementById('games');
 let hand = null;
 
 // 게임으로 이동 (별가루를 잠깐 보여 준 뒤). 손 고르기 카메라는 먼저 끔
+// 포털 주소 안(/play/)에서 열리는지 먼저 확인하고, 안 되면 게임 주소로 바로 감 (게임이 안 열리는 일이 없게)
+const SITE_OF = new Map(GAMES.filter((g) => g.site).map((g) => [new URL(g.url, location.href).href, g.site]));
+async function playable(url) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 2500);
+  try {
+    const r = await fetch(url, { method: 'GET', cache: 'no-store', signal: ctl.signal });
+    const ok = r.ok && (r.headers.get('content-type') || '').includes('text/html');
+    try { await r.body?.cancel(); } catch { /* noop */ }
+    return ok;
+  } catch { return false; } finally { clearTimeout(timer); }
+}
 function goTo(url) {
   hand?.stop();
-  setTimeout(() => { window.location.href = url; }, 320);
+  const abs = new URL(url, location.href).href;
+  const site = SITE_OF.get(abs);
+  const wait = new Promise((r) => setTimeout(r, 320));
+  Promise.all([site ? playable(abs) : true, wait]).then(([ok]) => {
+    window.location.href = ok ? abs : site;
+  });
 }
 const note = document.getElementById('note');
 let noteTimer = 0;
