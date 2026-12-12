@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!play/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -37,6 +37,51 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/play/:game",
+      "destination": "/play/:game/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/play/wareureu/:path*",
+      "destination": "https://wareureu.vercel.app/:path*"
+    },
+    {
+      "source": "/play/tongtong/:path*",
+      "destination": "https://tongtennis.vercel.app/:path*"
+    },
+    {
+      "source": "/play/ppeong/:path*",
+      "destination": "https://ppeong.vercel.app/:path*"
+    },
+    {
+      "source": "/play/ttak/:path*",
+      "destination": "https://ttakhomerun.vercel.app/:path*"
+    },
+    {
+      "source": "/play/kkomjjak/:path*",
+      "destination": "https://kkomjjak.vercel.app/:path*"
+    },
+    {
+      "source": "/play/pudeok/:path*",
+      "destination": "https://pudeok.vercel.app/:path*"
+    },
+    {
+      "source": "/play/ganada/:path*",
+      "destination": "https://ganada-tau.vercel.app/:path*"
+    },
+    {
+      "source": "/play/kokkok/:path*",
+      "destination": "https://kokkok-yagom.vercel.app/:path*"
+    },
+    {
+      "source": "/play/tiktak/:path*",
+      "destination": "https://tiktaktower.vercel.app/:path*"
     }
   ]
 }
