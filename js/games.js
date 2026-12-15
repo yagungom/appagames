@@ -12,7 +12,7 @@ export const GAMES = [
   { id: 'kkomjjak', name: '꼼짝! 무궁화', desc: '돌아보면 멈춰요', color: 'pink', site: 'https://kkomjjak.vercel.app/' },
   { id: 'pudeok', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', site: 'https://pudeok.vercel.app/' },
   { id: 'ganada', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
-  { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-yagom.vercel.app/', tag: '영어', paid: true },
+  { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
   { id: 'tiktak', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
   // 숨은 게임: 목록에 안 보이고, 제목 '아빠표 게임'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
   { id: 'mukrok', name: '묵록', desc: '아빠들을 위한 수묵 액션 RPG', color: 'ink', site: 'https://mukrok.vercel.app/', hidden: true },
