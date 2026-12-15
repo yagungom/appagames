@@ -17,7 +17,11 @@ const when = (t) => (t ? new Date(t).toLocaleDateString('ko-KR', { month: 'numer
 
 async function load() {
   const r = await call('list');
-  if (r.status === 403) { show(false); $('login-msg').textContent = '비밀 문구가 맞지 않아요.'; return; }
+  if (r.status === 403 || r.status === 429) {
+    show(false); localStorage.removeItem(KEY);
+    $('login-msg').textContent = r.status === 429 ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.' : '비밀 문구가 맞지 않아요.';
+    return;
+  }
   if (!r.ok) { $('login-msg').textContent = '잠시 뒤 다시 해 주세요.'; return; }
   show(true);
   const list = $('list'); list.textContent = '';
