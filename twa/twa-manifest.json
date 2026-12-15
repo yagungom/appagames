@@ -1,8 +1,8 @@
 {
   "packageId": "com.yagungom.appagames",
   "host": "movejam.app",
-  "name": "아빠표 게임",
-  "launcherName": "아빠표 게임",
+  "name": "무브잼 MoveJam",
+  "launcherName": "무브잼",
   "display": "fullscreen",
   "orientation": "default",
   "themeColor": "#2b2d6e",

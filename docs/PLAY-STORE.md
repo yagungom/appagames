@@ -1,4 +1,4 @@
-# 플레이 스토어에 올리기 (아빠표 게임)
+# 플레이 스토어에 올리기 (무브잼)
 
 포털(movejam.app, 예전 주소 appagames.vercel.app)을 안드로이드 앱으로 감싸서(TWA, 신뢰할 수 있는 웹 활동) 9개 게임을 **앱 하나**로 올려요.
 앱 안은 크롬이 그대로 웹을 보여 주는 거라, 사이트를 고치면 앱도 바로 바뀌어요(앱 다시 올릴 필요 없음).
@@ -7,7 +7,7 @@
 
 | 항목 | 값 | 메모 |
 |---|---|---|
-| 앱 이름 | 아빠표 게임 | 30자 이하 |
+| 앱 이름 | 무브잼 MoveJam - 거실 운동회 | 30자 이하 |
 | 패키지 이름 | `com.yagungom.appagames` | **한 번 올리면 못 바꿈** |
 | 주소(도메인) | `movejam.app` (2026-12-15 형이 Vercel에서 삼) | 앱이 이 주소에 묶임. 올린 뒤 바꾸려면 assetlinks·앱 다시 빌드 |
 | 시작 주소 | `https://movejam.app/?app=play` | `?app=play` 로 앱인 걸 알아냄 |
@@ -31,7 +31,7 @@
 <details><summary>참고: PWABuilder (결제 없이 올릴 때만)</summary>
 
 1. https://www.pwabuilder.com 에 `https://movejam.app/?app=play` 넣기 → Package for stores → Android
-2. 옵션: Package ID `com.yagungom.appagames`, App name `아빠표 게임`, Display `fullscreen`, Notification delegation 끔, Signing key `새로 만들기`
+2. 옵션: Package ID `com.yagungom.appagames`, App name `무브잼`, Display `fullscreen`, Notification delegation 끔, Signing key `새로 만들기`
 3. 받은 zip 안의 `.aab`(올릴 파일), `signing.keystore` + `signing-key-info.txt`(**잃어버리면 앱 업데이트 못 함 → 꼭 두 군데 이상 백업, 저장소에 올리지 말기**), `assetlinks.json`
 4. zip 안의 `assetlinks.json` 지문을 이 저장소 `.well-known/assetlinks.json` 첫 줄에 넣기 (Claude에게 붙여 주면 됨)
 
@@ -40,7 +40,7 @@
 ## 플레이 콘솔에서 할 일 (순서대로)
 
 1. 개발자 계정 만들기 (개인, 25달러 한 번, 신분증 확인)
-2. 앱 만들기: 이름 `아빠표 게임`, 게임, 무료
+2. 앱 만들기: 이름 `무브잼 MoveJam - 거실 운동회`, 게임, 무료
 3. **앱 서명**: 플레이 앱 서명 사용(기본값) → 설정 › 앱 무결성 › 앱 서명 키 인증서의 **SHA-256 지문** 복사 → `.well-known/assetlinks.json` 둘째 줄에 넣기 (Claude에게 붙여 주기)
 4. 비공개 테스트 트랙에 `.aab` 올리기 → **테스터 12명 이상이 14일 연속** 참여해야 프로덕션 신청 가능 (가족·친구 구글 계정 이메일 목록)
 5. 아래 '앱 콘텐츠' 항목 다 채우기
@@ -74,7 +74,7 @@
 ### 구글 서비스 계정 만들기 (구매 확인용)
 1. Google Cloud 콘솔에서 프로젝트 만들기 → "Google Play Android Developer API" 사용 설정
 2. IAM › 서비스 계정 만들기 → 키 › JSON 키 만들기 (파일 받기, 저장소에 올리지 말기)
-3. 플레이 콘솔 › 사용자 및 권한 › 새 사용자 초대 → 서비스 계정 이메일, 앱 권한에 `아빠표 게임` + "재무 데이터 보기"·"주문 및 구독 관리"
+3. 플레이 콘솔 › 사용자 및 권한 › 새 사용자 초대 → 서비스 계정 이메일, 앱 권한에 `무브잼` + "재무 데이터 보기"·"주문 및 구독 관리"
 4. JSON 내용을 Vercel `GOOGLE_SERVICE_ACCOUNT` 에 붙여 넣기 (권한이 퍼지는 데 하루쯤 걸릴 수 있음)
 
 ### 플레이 콘솔 결제 준비
@@ -125,7 +125,7 @@
 > 카메라 앞에서 온 가족이 몸으로 같이 노는 게임 모음. 한글·숫자·영어도 놀면서 배워요.
 
 **자세한 설명**
-> 「아빠표 게임」은 아빠가 아이와 같이 놀려고 직접 만든 가족 게임 모음이에요.
+> 「무브잼」은 아빠가 아이와 같이 놀려고 직접 만든 가족 게임 모음이에요.
 > 폰이나 태블릿을 세워 두고 카메라 앞에 서면, 몸이 바로 컨트롤러가 돼요. 따로 살 기기가 없어요.
 >
 > ■ 몸으로 노는 게임

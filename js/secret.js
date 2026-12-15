@@ -1,4 +1,4 @@
-// 숨은 입구: 제목 '아빠표 게임'을 길게(1.5초) 누르거나 3초 안에 5번 누르면 어른용 게임 창이 열림
+// 숨은 입구: 제목 '무브잼'을 길게(1.5초) 누르거나 3초 안에 5번 누르면 어른용 게임 창이 열림
 // 아이들이 실수로 들어가지 않게 창에서 한 번 더 '들어가기'를 눌러야 함
 export function setupSecret(games, open) {
   const title = document.querySelector('.title');
