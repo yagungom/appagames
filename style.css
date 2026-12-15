@@ -45,8 +45,44 @@ body {
   color: #fff;
   text-shadow: 0 4px 0 #3d1a4a, 0 8px 18px rgba(0, 0, 0, .25);
 }
-.title .t1 { color: #ffe066; }
+/* 무브잼 로고: 글자마다 색·기울기, 물결처럼 통통, 왼쪽 속도선 */
+.logo { position: relative; display: inline-flex; align-items: flex-end; justify-content: center; flex-wrap: wrap;
+  font-size: clamp(24px, min(5vw, 6vh), 46px); text-shadow: none; padding: 0 .15em; }
+.logo .ch {
+  display: inline-block; margin: 0 -.02em;
+  -webkit-text-stroke: .09em #3d1a4a; paint-order: stroke fill;
+  filter: drop-shadow(0 .07em 0 #3d1a4a) drop-shadow(0 .14em .12em rgba(0, 0, 0, .25));
+  animation: hop 1.8s ease-in-out infinite;
+}
+.logo .c1 { color: #ff8fb8; --r: -9deg; }
+.logo .c2 { color: #7fd8ff; --r: 7deg; animation-delay: .15s; transform-origin: bottom; }
+.logo .c3 { color: #ffe066; --r: -5deg; font-size: 1.18em; animation-delay: .3s; position: relative; }
+/* 잼 아래로 흘러내리는 방울 */
+.logo .c3::after {
+  content: ""; position: absolute; left: 58%; bottom: .02em; width: .13em; height: .2em;
+  background: #ffe066; border: .035em solid #3d1a4a; border-top: 0; border-radius: 0 0 .1em .1em;
+  animation: drip 2.4s ease-in-out infinite;
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0) rotate(var(--r)); }
+  50% { transform: translateY(-.09em) rotate(calc(var(--r) * -.4)); }
+}
+@keyframes drip { 0%, 100% { height: .14em; } 50% { height: .26em; } }
+.logo .speed { display: inline-flex; flex-direction: column; gap: .07em; margin-right: .12em; align-self: center; }
+.logo .speed i { display: block; height: .08em; border-radius: .05em; background: #fff; opacity: .85; animation: whoosh 1.8s ease-in-out infinite; }
+.logo .speed i:nth-child(1) { width: .42em; }
+.logo .speed i:nth-child(2) { width: .62em; animation-delay: .1s; }
+.logo .speed i:nth-child(3) { width: .34em; animation-delay: .2s; }
+@keyframes whoosh { 50% { transform: translateX(-.12em); opacity: .45; } }
 .sub { margin: 6px 0 0; color: #fff; font-size: clamp(14px, min(2.6vw, 3.2vh), 24px); opacity: .9; }
+/* 큰 제목: 오늘은 [..] 놀자! */
+.sub.headline {
+  margin: .3em 0 0; opacity: 1; font-weight: 900; line-height: 1.15;
+  font-size: clamp(28px, min(6.4vw, 7.6vh), 66px);
+  -webkit-text-stroke: .08em #3d1a4a; paint-order: stroke fill;
+  filter: drop-shadow(0 .06em 0 #3d1a4a) drop-shadow(0 .12em .12em rgba(0, 0, 0, .22));
+}
+.sub.headline .rot { -webkit-text-stroke: 0; box-shadow: 0 .08em 0 #e0a800, 0 0 0 .07em #3d1a4a; }
 
 .shelf { width: 100%; max-width: 1400px; }
 .grid {
@@ -54,7 +90,7 @@ body {
   --gap: clamp(8px, min(1.8vw, 2.4vh), 22px);
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
   /* 가로 화면(TV)에서 두 줄이 한 화면에 들어가게 */
-  width: min(100%, calc((100svh - var(--bar-h) - 150px) / 2 * var(--cols) * 0.86));
+  width: min(100%, calc((100svh - var(--bar-h) - 175px) / 2 * var(--cols) * 0.86));
 }
 @media (orientation: portrait) {
   :root { --cols: 3; }
@@ -266,6 +302,7 @@ body {
 .secret-close { border: 0; background: none; font: inherit; color: #555; cursor: pointer; padding: 4px 10px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo .ch, .logo .c3::after, .logo .speed i { animation: none; }
   .star, .grid > li, .glare::after { animation: none; }
   .tile { transform: none; }
 }
