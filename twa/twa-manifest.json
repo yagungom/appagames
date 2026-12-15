@@ -1,6 +1,6 @@
 {
   "packageId": "com.yagungom.appagames",
-  "host": "appagames.vercel.app",
+  "host": "movejam.app",
   "name": "아빠표 게임",
   "launcherName": "아빠표 게임",
   "display": "fullscreen",
@@ -13,8 +13,8 @@
   "backgroundColor": "#6a4c93",
   "enableNotifications": false,
   "startUrl": "/?app=play",
-  "iconUrl": "https://appagames.vercel.app/icons/icon-512.png",
-  "maskableIconUrl": "https://appagames.vercel.app/icons/icon-maskable-512.png",
+  "iconUrl": "https://movejam.app/icons/icon-512.png",
+  "maskableIconUrl": "https://movejam.app/icons/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
@@ -24,7 +24,7 @@
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://appagames.vercel.app/manifest.webmanifest",
+  "webManifestUrl": "https://movejam.app/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "playBilling": {
@@ -37,7 +37,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://appagames.vercel.app/",
+  "fullScopeUrl": "https://movejam.app/",
   "minSdkVersion": 21,
   "orientationLock": false
 }
