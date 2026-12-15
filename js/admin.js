@@ -29,7 +29,8 @@ async function load() {
     const li = document.createElement('li');
     const who = document.createElement('span'); who.className = 'who'; who.textContent = c.name;
     const sm = document.createElement('small');
-    sm.textContent = `만든 날 ${when(c.created_at)}` + (c.last_used ? ` · 마지막 사용 ${when(c.last_used)}` : ' · 아직 안 씀');
+    const uses = c.uses ?? 0;
+    sm.textContent = `만든 날 ${when(c.created_at)} · ${uses}/3번 씀` + (c.last_used ? ` (마지막 ${when(c.last_used)})` : '');
     who.append(sm);
     const code = document.createElement('span'); code.className = 'code'; code.textContent = c.code;
     const del = document.createElement('button'); del.type = 'button'; del.textContent = '지우기';
@@ -60,7 +61,7 @@ $('make').addEventListener('submit', async (e) => {
 });
 $('unlock').addEventListener('click', async () => {
   const r = await call('unlock');
-  $('unlock').textContent = r.ok ? '열렸어요! (30일)' : '실패했어요';
+  $('unlock').textContent = r.ok ? '열렸어요!' : '실패했어요';
 });
 $('logout').addEventListener('click', () => { localStorage.removeItem(KEY); pw = ''; show(false); });
 

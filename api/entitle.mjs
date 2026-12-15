@@ -1,22 +1,42 @@
 // 유료 게임 통행증 주고받기
-//  GET    /api/entitle            → { paid: true|false }  (지금 통행증이 있는지)
+//  GET    /api/entitle            → { paid, kind }  (지금 통행증이 있는지. kind: buy|code|owner|old)
+//                                   아빠·무료 코드 통행증은 열 때마다 1년으로 다시 늘림(기한 없음). 지운 코드면 여기서 지움
 //  POST   /api/entitle {token}    → 구글 플레이 구매 토큰을 구글에 확인하고, 맞으면 통행증 쿠키를 줌
 //  POST   /api/entitle {code}     → 무료 코드(숫자 6자리, 아빠가 /admin.html 에서 만듦)가 맞으면 통행증.
-//                                   같은 곳에서 15분에 5번 틀리면 잠깐 막힘. 아빠용 OWNER_CODE 도 받음
-//  DELETE /api/entitle            → 통행증 지움 (구매가 취소·환불됐을 때)
+//                                   코드 하나로 3번(기기 3대)까지. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘. 아빠용 OWNER_CODE 도 받음
+//  DELETE /api/entitle            → 결제 통행증만 지움 (구매가 취소·환불됐을 때). 무료 코드·아빠 통행증은 그대로
 // 환경 변수: ENTITLE_SECRET, GOOGLE_SERVICE_ACCOUNT(서비스 계정 JSON 통째로), OWNER_CODE(선택)
 import { PACKAGE, SKU } from '../lib/paid.mjs';
-import { redeem } from '../lib/codes.mjs';
+import { codeAlive, redeem } from '../lib/codes.mjs';
 import { checkPass, clearCookie, makePass, passCookie, readCookie } from '../lib/pass.mjs';
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...extra } });
 
+const KIND_NAME = { b: 'buy', o: 'owner', old: 'old' };
+const kindName = (k) => KIND_NAME[k] || 'code';
+
 export async function GET(request) {
-  return json({ paid: await checkPass(process.env.ENTITLE_SECRET, readCookie(request)) });
+  const secret = process.env.ENTITLE_SECRET;
+  const pass = await checkPass(secret, readCookie(request));
+  if (!pass) return json({ paid: false });
+  const k = pass.kind;
+  if (k === 'o') {
+    if ((process.env.OWNER_CODE || '').length < 8) return json({ paid: false }, 200, { 'set-cookie': clearCookie });
+    return json({ paid: true, kind: 'owner' }, 200, { 'set-cookie': passCookie(await makePass(secret, 'o')) });
+  }
+  if (k.startsWith('c')) {
+    let alive = true;
+    try { alive = await codeAlive(k.slice(1)); } catch (e) { console.error('코드 확인 실패', e?.message); }
+    if (!alive) return json({ paid: false }, 200, { 'set-cookie': clearCookie });
+    return json({ paid: true, kind: 'code' }, 200, { 'set-cookie': passCookie(await makePass(secret, k)) });
+  }
+  return json({ paid: true, kind: kindName(k) });
 }
 
-export async function DELETE() {
+export async function DELETE(request) {
+  const pass = await checkPass(process.env.ENTITLE_SECRET, readCookie(request));
+  if (pass && pass.kind !== 'b') return json({ paid: true, kind: kindName(pass.kind) });
   return json({ paid: false }, 200, { 'set-cookie': clearCookie });
 }
 
@@ -29,18 +49,19 @@ export async function POST(request) {
   if (typeof body.code === 'string') {
     const code = body.code.replace(/\s/g, '');
     const owner = process.env.OWNER_CODE || '';
-    let ok = owner.length >= 8 && await sameText(code, owner);
-    if (!ok && /^[0-9]{6}$/.test(code)) {
+    let kind = owner.length >= 8 && await sameText(code, owner) ? 'o' : '';
+    if (!kind && /^[0-9]{6}$/.test(code)) {
       let who;
       try { who = await redeem(request, code); } catch (e) {
         console.error('코드 확인 실패', e?.message);
         return json({ paid: false, error: 'verify_failed' }, 502);
       }
       if (who === '!locked') return json({ paid: false, error: 'locked' }, 429);
-      ok = Boolean(who);
+      if (who === '!used') return json({ paid: false, error: 'used' }, 409);
+      if (who) kind = 'c' + code;
     }
-    if (!ok) return json({ paid: false, error: 'bad_code' }, 403);
-    return json({ paid: true }, 200, { 'set-cookie': passCookie(await makePass(secret)) });
+    if (!kind) return json({ paid: false, error: 'bad_code' }, 403);
+    return json({ paid: true, kind: kindName(kind) }, 200, { 'set-cookie': passCookie(await makePass(secret, kind)) });
   }
 
   const token = typeof body.token === 'string' ? body.token : '';
@@ -51,7 +72,7 @@ export async function POST(request) {
     return json({ paid: false, error: 'verify_failed' }, 502);
   }
   if (!state.paid) return json({ paid: false, error: 'not_purchased' }, 402, { 'set-cookie': clearCookie });
-  return json({ paid: true }, 200, { 'set-cookie': passCookie(await makePass(secret)) });
+  return json({ paid: true, kind: 'buy' }, 200, { 'set-cookie': passCookie(await makePass(secret, 'b')) });
 }
 
 // 길이 차이 말고는 시간이 같게 비교

@@ -8,8 +8,11 @@ create table if not exists private.ag_codes (
   code text primary key check (code ~ '^[0-9]{6}$'),
   name text not null check (char_length(name) between 1 and 20),
   created_at timestamptz not null default now(),
-  last_used timestamptz
+  last_used timestamptz,
+  uses int not null default 0
 );
+-- 2026-12-15 코드당 3번(기기 3대)까지, 기한 없음
+alter table private.ag_codes add column if not exists uses int not null default 0;
 create table if not exists private.ag_tries (
   id bigserial primary key,
   ip text not null,
@@ -29,7 +32,7 @@ begin
   end if;
 end $$;
 
--- 코드 쓰기: 같은 IP 15분에 틀림 5번, 전체 1시간에 틀림 60번이 넘으면 잠깐 막힘
+-- 코드 쓰기: 같은 IP 15분에 틀림 5번, 전체 1시간에 틀림 60번이 넘으면 잠깐 막힘. 한 코드는 3번까지('!used')
 create or replace function public.ag_redeem(p_secret text, p_code text, p_ip text) returns text
 language plpgsql security definer set search_path = '' as $$
 declare v_name text;
@@ -40,17 +43,21 @@ begin
      or (select count(*) from private.ag_tries where not ok and at > now() - interval '1 hour') >= 60 then
     return '!locked';
   end if;
-  update private.ag_codes set last_used = now() where code = p_code returning name into v_name;
+  if exists (select 1 from private.ag_codes where code = p_code and uses >= 3) then
+    return '!used';
+  end if;
+  update private.ag_codes set last_used = now(), uses = uses + 1 where code = p_code and uses < 3 returning name into v_name;
   insert into private.ag_tries (ip, ok) values (p_ip, v_name is not null);
   return v_name;
 end $$;
 
+drop function if exists public.ag_code_list(text);
 create or replace function public.ag_code_list(p_secret text)
-returns table (code text, name text, created_at timestamptz, last_used timestamptz)
+returns table (code text, name text, created_at timestamptz, last_used timestamptz, uses int)
 language plpgsql security definer set search_path = '' as $$
 begin
   perform private.ag_check(p_secret);
-  return query select c.code, c.name, c.created_at, c.last_used from private.ag_codes c order by c.created_at desc;
+  return query select c.code, c.name, c.created_at, c.last_used, c.uses from private.ag_codes c order by c.created_at desc;
 end $$;
 
 create or replace function public.ag_code_new(p_secret text, p_name text) returns text
@@ -75,3 +82,11 @@ begin
 end $$;
 
 revoke all on function private.ag_check(text) from public, anon, authenticated;
+
+-- 통행증 늘릴 때·유료 게임 열 때: 코드가 아직 있는지
+create or replace function public.ag_code_alive(p_secret text, p_code text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform private.ag_check(p_secret);
+  return exists (select 1 from private.ag_codes where code = p_code);
+end $$;

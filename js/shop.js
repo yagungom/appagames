@@ -41,7 +41,8 @@ export function openShop(game, onUnlock) {
       e.preventDefault(); msg.textContent = '';
       const r = await useCode(input.value.trim());
       if (r === 'ok') { close(); onUnlock(); }
-      else msg.textContent = r === 'locked' ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.' : '코드가 맞지 않아요.';
+      else msg.textContent = r === 'locked' ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.'
+        : r === 'used' ? '이 코드는 3번 다 썼어요. 코드를 준 분께 새 코드를 받아 주세요.' : '코드가 맞지 않아요.';
     });
     card.append(get, hint, more, form);
   }

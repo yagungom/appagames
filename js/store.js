@@ -28,7 +28,8 @@ async function api(method, body) {
 
 // 시작할 때: 통행증 확인 → 앱이면 구글 플레이 구매 목록으로 다시 맞춤(환불되면 잠김, 폰 바꿔도 풀림)
 export async function initStore() {
-  unlocked = (await api('GET')).paid;
+  const now = await api('GET');
+  unlocked = now.paid;
   if (inPlayApp() && 'getDigitalGoodsService' in window) {
     try { service = await window.getDigitalGoodsService(BILLING); } catch { service = null; }
   }
@@ -36,7 +37,7 @@ export async function initStore() {
     try {
       const bought = (await service.listPurchases()).find((p) => p.itemId === SKU);
       if (bought) unlocked = (await api('POST', { token: bought.purchaseToken })).paid || unlocked;
-      else if (unlocked) unlocked = (await api('DELETE')).paid;
+      else if (unlocked && now.kind === 'buy') unlocked = (await api('DELETE')).paid; // 무료 코드로 연 건 그대로
     } catch { /* 구매 목록을 못 읽으면 지금 상태 그대로 */ }
   }
   return unlocked;
@@ -69,9 +70,9 @@ export async function buy() {
   return r.paid ? 'ok' : 'fail';
 }
 
-// 무료 코드 (숫자 6자리, 아빠가 /admin.html 에서 만들어 줌). 'ok' | 'bad' | 'locked'
+// 무료 코드 (숫자 6자리, 아빠가 /admin.html 에서 만들어 줌). 'ok' | 'bad' | 'locked' | 'used'(3번 다 씀)
 export async function useCode(code) {
   const r = await api('POST', { code });
   if (r.paid) unlocked = true;
-  return r.paid ? 'ok' : r.error === 'locked' ? 'locked' : 'bad';
+  return r.paid ? 'ok' : r.error === 'locked' || r.error === 'used' ? r.error : 'bad';
 }
