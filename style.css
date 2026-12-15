@@ -176,6 +176,7 @@ body {
 .info summary::-webkit-details-marker { display: none; }
 .info[open] { background: rgba(43, 26, 61, .9); border-radius: 14px; padding: 6px 14px 10px; }
 .info p { margin: 6px 0; line-height: 1.5; }
+.info a { color: #9ad8ff; }
 
 /* 돌아가는 글자 (Rotating Text) */
 .rot {

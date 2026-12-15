@@ -2,6 +2,7 @@
 import { GAMES } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';
+import { inPlayApp } from './play-app.js';
 
 const list = document.getElementById('games');
 let hand = null;
@@ -349,4 +350,5 @@ window.addEventListener('pageshow', (e) => {
 window.addEventListener('pagehide', () => hand.stop());
 
 // ── 숨은 입구 (어른용 게임) ──
-setupSecret(GAMES.filter((g) => g.hidden), (g) => { burst(window.innerWidth / 2, window.innerHeight / 2); goTo(g.url); });
+// 플레이 스토어 앱에서는 넣지 않음: 앱은 가족·아이용으로 올리고, 숨긴 기능은 스토어 정책에 걸림
+if (!inPlayApp()) setupSecret(GAMES.filter((g) => g.hidden), (g) => { burst(window.innerWidth / 2, window.innerHeight / 2); goTo(g.url); });
