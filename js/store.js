@@ -69,9 +69,9 @@ export async function buy() {
   return r.paid ? 'ok' : 'fail';
 }
 
-// 아빠용 코드 (웹에서 거실 노트북으로 할 때)
+// 무료 코드 (숫자 6자리, 아빠가 /admin.html 에서 만들어 줌). 'ok' | 'bad' | 'locked'
 export async function useCode(code) {
   const r = await api('POST', { code });
   if (r.paid) unlocked = true;
-  return r.paid;
+  return r.paid ? 'ok' : r.error === 'locked' ? 'locked' : 'bad';
 }
