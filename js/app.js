@@ -5,6 +5,7 @@ import { setupSecret } from './secret.js';
 import { inPlayApp } from './play-app.js';
 import { initStore, isUnlocked } from './store.js';
 import { openShop } from './shop.js';
+import { hideAds, showAds } from './ads.js';
 
 const list = document.getElementById('games');
 let hand = null;
@@ -110,10 +111,12 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
 // ── 유료판: 잠금 표시와 사기 ──
 function unlockAll() {
   list.classList.add('unlocked');
+  hideAds();
   showNote('전체 게임이 열렸어요! 고마워요 😊');
 }
 initStore().then((paid) => {
   list.classList.toggle('unlocked', paid);
+  if (paid) hideAds(); else showAds(); // 무료판만 하단 바 광고
   // 잠긴 게임 주소로 들어왔다가 돌아온 경우 (/?locked=<id>)
   const q = new URLSearchParams(location.search);
   const locked = GAMES.find((g) => g.paid && g.id === q.get('locked'));
