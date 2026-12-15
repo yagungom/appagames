@@ -19,6 +19,7 @@ export function showAds() {
   ins.dataset.adSlot = AD_SLOT;
   ins.dataset.adFormat = 'horizontal';
   ins.dataset.fullWidthResponsive = 'false';
+  ins.dataset.tagForAgeTreatment = '1'; // 아이 대상(child-directed) 광고만: 애드센스 화면엔 이 설정이 없어 코드로 붙임
   bar.append(ins);
   bar.hidden = false;
   document.documentElement.style.setProperty('--bar-h', BAR_H);
