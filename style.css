@@ -78,7 +78,7 @@ body {
 /* 큰 제목: 오늘은 [..] 놀자! */
 .sub.headline {
   margin: 0; opacity: 1; font-weight: 900; line-height: 1.15;
-  font-size: clamp(28px, min(6.4vw, 7.6vh), 66px);
+  font-size: clamp(24px, min(5.2vw, 6.2vh), 54px);
   -webkit-text-stroke: .08em #3d1a4a; paint-order: stroke fill;
   filter: drop-shadow(0 .06em 0 #3d1a4a) drop-shadow(0 .12em .12em rgba(0, 0, 0, .22));
 }
@@ -90,7 +90,7 @@ body {
   --gap: clamp(8px, min(1.8vw, 2.4vh), 22px);
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
   /* 가로 화면(TV)에서 두 줄이 한 화면에 들어가게 */
-  width: min(100%, calc((100svh - var(--bar-h) - 175px) / 2 * var(--cols) * 0.86));
+  width: min(100%, calc((100svh - var(--bar-h) - 160px) / 2 * var(--cols) * 0.86));
 }
 @media (orientation: portrait) {
   :root { --cols: 3; }
