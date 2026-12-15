@@ -46,7 +46,7 @@ body {
   text-shadow: 0 4px 0 #3d1a4a, 0 8px 18px rgba(0, 0, 0, .25);
 }
 /* 무브잼 로고: 글자마다 색·기울기, 물결처럼 통통, 왼쪽 속도선 */
-.logo { position: relative; display: inline-flex; align-items: flex-end; justify-content: center; flex-wrap: wrap;
+.logo { margin-top: .28em; position: relative; display: inline-flex; align-items: flex-end; justify-content: center; flex-wrap: wrap;
   font-size: clamp(24px, min(5vw, 6vh), 46px); text-shadow: none; padding: 0 .15em; }
 .logo .ch {
   display: inline-block; margin: 0 -.02em;
@@ -77,7 +77,7 @@ body {
 .sub { margin: 6px 0 0; color: #fff; font-size: clamp(14px, min(2.6vw, 3.2vh), 24px); opacity: .9; }
 /* 큰 제목: 오늘은 [..] 놀자! */
 .sub.headline {
-  margin: .3em 0 0; opacity: 1; font-weight: 900; line-height: 1.15;
+  margin: 0; opacity: 1; font-weight: 900; line-height: 1.15;
   font-size: clamp(28px, min(6.4vw, 7.6vh), 66px);
   -webkit-text-stroke: .08em #3d1a4a; paint-order: stroke fill;
   filter: drop-shadow(0 .06em 0 #3d1a4a) drop-shadow(0 .12em .12em rgba(0, 0, 0, .22));
