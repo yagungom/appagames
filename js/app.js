@@ -2,13 +2,17 @@
 import { GAMES } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';
+import { inPlayApp } from './play-app.js';
+import { initStore, isUnlocked } from './store.js';
+import { openShop } from './shop.js';
 
 const list = document.getElementById('games');
 let hand = null;
 
 // 게임으로 이동 (별가루를 잠깐 보여 준 뒤). 손 고르기 카메라는 먼저 끔
 // 포털 주소 안(/play/)에서 열리는지 먼저 확인하고, 안 되면 게임 주소로 바로 감 (게임이 안 열리는 일이 없게)
-const SITE_OF = new Map(GAMES.filter((g) => g.site).map((g) => [new URL(g.url, location.href).href, g.site]));
+// 유료 게임은 게임 주소로 바로 가면 막혀 있으므로 빼 둠
+const SITE_OF = new Map(GAMES.filter((g) => g.site && !g.paid).map((g) => [new URL(g.url, location.href).href, g.site]));
 async function playable(url) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 2500);
@@ -51,6 +55,7 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
       // 새 탭·가운데 클릭은 그대로. 보통 누르기는 별가루를 보여 주고 살짝 뒤에 이동
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (g.paid && !isUnlocked()) { openShop(g, unlockAll); return; }
       goTo(g.url);
     });
   } else {
@@ -85,6 +90,13 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
     badge.textContent = '준비 중';
     el.append(badge);
   }
+  if (g.paid) {
+    const lock = document.createElement('span');
+    lock.className = 'lock';
+    lock.textContent = '🔒';
+    lock.setAttribute('aria-label', '잠김');
+    el.append(lock);
+  }
   if (g.tag) {
     const tag = document.createElement('span');
     tag.className = 'tag';
@@ -93,6 +105,23 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
   }
   li.append(el);
   list.append(li);
+});
+
+// ── 유료판: 잠금 표시와 사기 ──
+function unlockAll() {
+  list.classList.add('unlocked');
+  showNote('전체 게임이 열렸어요! 고마워요 😊');
+}
+initStore().then((paid) => {
+  list.classList.toggle('unlocked', paid);
+  // 잠긴 게임 주소로 들어왔다가 돌아온 경우 (/?locked=<id>)
+  const q = new URLSearchParams(location.search);
+  const locked = GAMES.find((g) => g.paid && g.id === q.get('locked'));
+  if (locked) {
+    q.delete('locked');
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+    if (!paid) openShop(locked, unlockAll);
+  }
 });
 
 // 누른 느낌: 살짝 눌렸다가 넘어감
@@ -349,4 +378,5 @@ window.addEventListener('pageshow', (e) => {
 window.addEventListener('pagehide', () => hand.stop());
 
 // ── 숨은 입구 (어른용 게임) ──
-setupSecret(GAMES.filter((g) => g.hidden), (g) => { burst(window.innerWidth / 2, window.innerHeight / 2); goTo(g.url); });
+// 플레이 스토어 앱에서는 넣지 않음: 앱은 가족·아이용으로 올리고, 숨긴 기능은 스토어 정책에 걸림
+if (!inPlayApp()) setupSecret(GAMES.filter((g) => g.hidden), (g) => { burst(window.innerWidth / 2, window.innerHeight / 2); goTo(g.url); });

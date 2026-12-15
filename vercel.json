@@ -21,7 +21,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(self), microphone=(), geolocation=(), payment=()"
+          "value": "camera=(self), microphone=(), geolocation=(), payment=(self)"
         },
         {
           "key": "Strict-Transport-Security",
@@ -94,30 +94,6 @@
     {
       "source": "/play/pudeok/:path+",
       "destination": "https://pudeok.vercel.app/:path+"
-    },
-    {
-      "source": "/play/ganada/",
-      "destination": "https://ganada-tau.vercel.app/"
-    },
-    {
-      "source": "/play/ganada/:path+",
-      "destination": "https://ganada-tau.vercel.app/:path+"
-    },
-    {
-      "source": "/play/kokkok/",
-      "destination": "https://kokkok-yagom.vercel.app/"
-    },
-    {
-      "source": "/play/kokkok/:path+",
-      "destination": "https://kokkok-yagom.vercel.app/:path+"
-    },
-    {
-      "source": "/play/tiktak/",
-      "destination": "https://tiktaktower.vercel.app/"
-    },
-    {
-      "source": "/play/tiktak/:path+",
-      "destination": "https://tiktaktower.vercel.app/:path+"
     },
     {
       "source": "/play/mukrok/",
