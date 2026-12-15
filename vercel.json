@@ -30,6 +30,24 @@
       ]
     },
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googletagservices.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com https://*.gstatic.com; worker-src 'self' blob:; font-src 'self'; frame-src https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googletagservices.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com https://*.gstatic.com; worker-src 'self' blob:; font-src 'self'; frame-src https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
       "source": "/(vendor|models)/(.*)",
       "headers": [
         {
