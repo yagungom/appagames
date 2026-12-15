@@ -1,6 +1,6 @@
 # 플레이 스토어에 올리기 (아빠표 게임)
 
-포털(appagames.vercel.app)을 안드로이드 앱으로 감싸서(TWA, 신뢰할 수 있는 웹 활동) 9개 게임을 **앱 하나**로 올려요.
+포털(movejam.app, 예전 주소 appagames.vercel.app)을 안드로이드 앱으로 감싸서(TWA, 신뢰할 수 있는 웹 활동) 9개 게임을 **앱 하나**로 올려요.
 앱 안은 크롬이 그대로 웹을 보여 주는 거라, 사이트를 고치면 앱도 바로 바뀌어요(앱 다시 올릴 필요 없음).
 
 ## 정해 둔 값
@@ -9,12 +9,13 @@
 |---|---|---|
 | 앱 이름 | 아빠표 게임 | 30자 이하 |
 | 패키지 이름 | `com.yagungom.appagames` | **한 번 올리면 못 바꿈** |
-| 시작 주소 | `https://appagames.vercel.app/?app=play` | `?app=play` 로 앱인 걸 알아냄 |
+| 주소(도메인) | `movejam.app` (2026-12-15 형이 Vercel에서 삼) | 앱이 이 주소에 묶임. 올린 뒤 바꾸려면 assetlinks·앱 다시 빌드 |
+| 시작 주소 | `https://movejam.app/?app=play` | `?app=play` 로 앱인 걸 알아냄 |
 | 화면 | 전체 화면(fullscreen), 가로·세로 둘 다 | |
 | 알림 | 안 씀 | |
 | 설정 파일 | `twa/twa-manifest.json` (Bubblewrap용) | |
 | 앱 연결 파일 | `.well-known/assetlinks.json` | 지문 2개를 채워야 주소 바가 사라짐 |
-| 개인정보 처리방침 | https://appagames.vercel.app/privacy.html | 연락처 이메일 채워야 함 |
+| 개인정보 처리방침 | https://movejam.app/privacy.html | 연락처 이메일 채워야 함 |
 
 ### 앱에서는 숨은 게임(묵록)을 뺌
 앱으로 열리면(`js/play-app.js`) 제목을 눌러 여는 어른용 입구를 아예 만들지 않아요.
@@ -29,7 +30,7 @@
 
 <details><summary>참고: PWABuilder (결제 없이 올릴 때만)</summary>
 
-1. https://www.pwabuilder.com 에 `https://appagames.vercel.app/?app=play` 넣기 → Package for stores → Android
+1. https://www.pwabuilder.com 에 `https://movejam.app/?app=play` 넣기 → Package for stores → Android
 2. 옵션: Package ID `com.yagungom.appagames`, App name `아빠표 게임`, Display `fullscreen`, Notification delegation 끔, Signing key `새로 만들기`
 3. 받은 zip 안의 `.aab`(올릴 파일), `signing.keystore` + `signing-key-info.txt`(**잃어버리면 앱 업데이트 못 함 → 꼭 두 군데 이상 백업, 저장소에 올리지 말기**), `assetlinks.json`
 4. zip 안의 `assetlinks.json` 지문을 이 저장소 `.well-known/assetlinks.json` 첫 줄에 넣기 (Claude에게 붙여 주면 됨)
@@ -55,7 +56,7 @@
   - 포털 `/play/<유료 게임>/` 은 `middleware.js` 가 통행증을 보고, 비밀 머리글(GATE_KEY)을 붙여 게임 사이트에서 가져옴
   - 유료 게임 사이트(ganada·kokkok·tiktak)는 각자 `middleware.js` 로 GATE_KEY 머리글이 없으면 "앱에서 할 수 있어요" 화면만 보여 줌 → 웹 주소로 바로 못 함
   - 웹(크롬)에서는 잠긴 게임을 누르면 "앱 받기" 안내. **아빠용 코드**(OWNER_CODE)를 넣으면 그 기기에서 기한 없이 열림 (거실 노트북용. 포털 열 때마다 1년으로 다시 늘림)
-- **고른 사람 무료**: 웹은 https://appagames.vercel.app/admin.html (아빠 비밀 문구 = OWNER_CODE)에서 이름을 넣으면 숫자 6자리 코드가 나옴. 받은 사람은 잠긴 게임 → "코드가 있어요"에 넣으면 그 기기에서 기한 없이 열림. **코드 하나로 3번(기기 3대)까지**(형 결정 2026-12-15), 넘으면 "3번 다 썼어요". 관리 화면에서 코드를 지우면 그 코드로 연 기기도 다음에 포털·게임을 열 때 잠김(통행증에 코드가 들어 있고 열 때마다 확인). 앱에서는 구매가 없어도 무료 코드 통행증을 지우지 않음. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘(전체 1시간 60번). 코드는 Supabase wareureu 프로젝트 `private.ag_codes` (`supabase/free-codes.sql`). 앱은 플레이 콘솔 › 수익 창출 › 프로모션 코드로 `full_unlock` 코드를 만들어 주면 됨(앱 코드 변경 없음)
+- **고른 사람 무료**: 웹은 https://movejam.app/admin.html (아빠 비밀 문구 = OWNER_CODE)에서 이름을 넣으면 숫자 6자리 코드가 나옴. 받은 사람은 잠긴 게임 → "코드가 있어요"에 넣으면 그 기기에서 기한 없이 열림. **코드 하나로 3번(기기 3대)까지**(형 결정 2026-12-15), 넘으면 "3번 다 썼어요". 관리 화면에서 코드를 지우면 그 코드로 연 기기도 다음에 포털·게임을 열 때 잠김(통행증에 코드가 들어 있고 열 때마다 확인). 앱에서는 구매가 없어도 무료 코드 통행증을 지우지 않음. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘(전체 1시간 60번). 코드는 Supabase wareureu 프로젝트 `private.ag_codes` (`supabase/free-codes.sql`). 앱은 플레이 콘솔 › 수익 창출 › 프로모션 코드로 `full_unlock` 코드를 만들어 주면 됨(앱 코드 변경 없음)
 - 새 유료 게임 추가: `js/games.js` 에 `paid: true`, `lib/paid.mjs` 에 주소, `middleware.js` matcher 에 한 줄, 게임 저장소에 `middleware.js` 복사
 
 ### Vercel 환경 변수 (Settings › Environment Variables, Production)
@@ -101,7 +102,7 @@
 
 ## 앱 콘텐츠 답 (그대로 고르면 됨)
 
-- **개인정보 처리방침**: https://appagames.vercel.app/privacy.html
+- **개인정보 처리방침**: https://movejam.app/privacy.html
 - **광고**: 광고 켜기 전엔 '없음', 켜면 '광고 포함'
 - **가격**: 무료 + 인앱 상품 있음
 - **앱 액세스 권한**: 모든 기능 제한 없이 이용 가능 (로그인 없음)
@@ -159,3 +160,14 @@
 
 **스크린샷 목록 (8장)**: ① 포털 첫 화면(게임 9개) ② 손으로 고르기 ③ 와르르 캐치 ④ 푸덕! 새가 되어 ⑤ 통통 테니스(둘이서) ⑥ 가나다 글자 잡기 ⑦ 틱탁! 시계탑 ⑧ 콕콕! 영어 몸짚기.
 실제 사람(아이) 얼굴이 나오는 카메라 장면은 쓰지 않기 → 카메라 없이 그림만 보이는 장면 또는 인형/아빠 실루엣으로.
+
+## 도메인 movejam.app 로 옮기기 (2026-12-15)
+
+앱(TWA)·개인정보 주소는 이미 `movejam.app` 으로 바꿔 둠. 도메인이 실제로 열린 뒤 할 일:
+
+1. Vercel › appagames › Domains 에 `movejam.app` 연결(네임서버 적용 기다리기) → https://movejam.app 이 열리는지 확인
+2. `https://movejam.app/.well-known/assetlinks.json` 이 열리는지 확인 (지문 2개는 앱 빌드 뒤 채움)
+3. 애드센스: 사이트에 `movejam.app` 새로 추가 → ads.txt 로 확인 (ads.txt·메타 태그는 주소 상관없이 이미 올라가 있음)
+4. 관리 화면은 https://movejam.app/admin.html 에서 비밀 문구로 **다시 로그인** (로그인·통행증은 주소마다 따로)
+5. 예전 주소 → 새 주소 넘기기는 맨 마지막에: 쿠키가 주소마다 따로라, appagames.vercel.app 에서 무료 코드로 연 기기는 새 주소에서 다시 넣어야 함(그 1번도 3번 중에 셈). 그전에 코드 준 사람이 많으면 관리 화면에서 새 코드를 주는 게 편함
+6. 게임 3개 저장소(ganada·kokkok·tiktak) `middleware.js` 의 PORTAL 주소를 `https://movejam.app/?locked=...` 로 바꾸기 (도메인 열린 뒤에. 지금 바꾸면 잠긴 게임 안내가 안 열림)
