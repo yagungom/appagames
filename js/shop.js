@@ -30,7 +30,7 @@ export function openShop(game, onUnlock) {
     card.append(btn, hint);
   } else {
     const get = el('a', 'shop-buy', '플레이 스토어에서 앱 받기'); get.href = PLAY_URL; get.rel = 'noopener'; get.target = '_blank';
-    const hint = el('p', 'shop-hint', '이 게임은 「아빠표 게임」 앱에서 할 수 있어요.');
+    const hint = el('p', 'shop-hint', '이 게임은 「무브잼」 앱에서 할 수 있어요.');
     const more = el('button', 'shop-link', '코드가 있어요'); more.type = 'button';
     const form = el('form', 'shop-code'); form.hidden = true;
     const input = el('input'); input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 6; input.autocomplete = 'one-time-code'; input.placeholder = '숫자 6자리'; input.setAttribute('aria-label', '코드 숫자 6자리');

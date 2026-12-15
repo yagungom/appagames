@@ -1,4 +1,4 @@
-// 아빠표 게임 포털: 게임 목록을 그리고, 누르면 게임으로 이동
+// 무브잼 포털: 게임 목록을 그리고, 누르면 게임으로 이동
 import { GAMES } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';

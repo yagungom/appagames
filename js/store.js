@@ -60,7 +60,7 @@ export async function buy() {
   try {
     const req = new PaymentRequest(
       [{ supportedMethods: BILLING, data: { sku: SKU } }],
-      { total: { label: '아빠표 게임 전체', amount: { currency: 'KRW', value: '0' } } },
+      { total: { label: '무브잼 전체', amount: { currency: 'KRW', value: '0' } } },
     );
     res = await req.show();
   } catch { return 'cancel'; }
