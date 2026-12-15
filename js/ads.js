@@ -1,9 +1,9 @@
 // 하단 바 광고 (무료판만). 유료판(전체 게임 열기)이나 무료 코드가 있으면 안 보임.
 // 게임 화면에는 넣지 않고 포털(게임 고르는 화면)에만. 아이도 쓰는 앱이라 맞춤 광고는 끔.
-// AD_CLIENT·AD_SLOT 이 비어 있으면 광고를 아예 안 불러옴 (애드센스 승인 뒤에 채우기).
+// AD_CLIENT·AD_SLOT 중 하나라도 비어 있으면 광고를 아예 안 불러옴 (애드센스 승인 뒤에 채우기).
 // 채울 때 vercel.json CSP 도 같이 열어야 함 → docs/PLAY-STORE.md '광고' 참고
-const AD_CLIENT = ''; // 예: 'ca-pub-1234567890123456'
-const AD_SLOT = '';   // 예: '1234567890'
+const AD_CLIENT = 'ca-pub-3467633173794257'; // 형 애드센스 계정
+const AD_SLOT = '';   // 광고 단위(가로형) 만든 뒤 번호 넣기 → 그때부터 광고가 나옴
 const BAR_H = '60px';
 
 let shown = false;
