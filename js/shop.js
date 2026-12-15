@@ -33,13 +33,15 @@ export function openShop(game, onUnlock) {
     const hint = el('p', 'shop-hint', '이 게임은 「아빠표 게임」 앱에서 할 수 있어요.');
     const more = el('button', 'shop-link', '코드가 있어요'); more.type = 'button';
     const form = el('form', 'shop-code'); form.hidden = true;
-    const input = el('input'); input.type = 'password'; input.autocomplete = 'off'; input.placeholder = '코드'; input.setAttribute('aria-label', '코드');
+    const input = el('input'); input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 6; input.autocomplete = 'one-time-code'; input.placeholder = '숫자 6자리'; input.setAttribute('aria-label', '코드 숫자 6자리');
     const go = el('button', 'shop-go', '열기'); go.type = 'submit';
     form.append(input, go);
     more.addEventListener('click', () => { form.hidden = false; more.hidden = true; input.focus(); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); msg.textContent = '';
-      if (await useCode(input.value.trim())) { close(); onUnlock(); } else msg.textContent = '코드가 맞지 않아요.';
+      const r = await useCode(input.value.trim());
+      if (r === 'ok') { close(); onUnlock(); }
+      else msg.textContent = r === 'locked' ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.' : '코드가 맞지 않아요.';
     });
     card.append(get, hint, more, form);
   }

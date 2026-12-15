@@ -55,6 +55,7 @@
   - 포털 `/play/<유료 게임>/` 은 `middleware.js` 가 통행증을 보고, 비밀 머리글(GATE_KEY)을 붙여 게임 사이트에서 가져옴
   - 유료 게임 사이트(ganada·kokkok·tiktak)는 각자 `middleware.js` 로 GATE_KEY 머리글이 없으면 "앱에서 할 수 있어요" 화면만 보여 줌 → 웹 주소로 바로 못 함
   - 웹(크롬)에서는 잠긴 게임을 누르면 "앱 받기" 안내. **아빠용 코드**(OWNER_CODE)를 넣으면 그 기기에서 30일 열림 (거실 노트북용)
+- **고른 사람 무료**: 웹은 https://appagames.vercel.app/admin.html (아빠 비밀 문구 = OWNER_CODE)에서 이름을 넣으면 숫자 6자리 코드가 나옴. 받은 사람은 잠긴 게임 → "코드가 있어요"에 넣으면 그 기기에서 30일. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘(전체 1시간 60번). 코드는 Supabase wareureu 프로젝트 `private.ag_codes` (`supabase/free-codes.sql`). 앱은 플레이 콘솔 › 수익 창출 › 프로모션 코드로 `full_unlock` 코드를 만들어 주면 됨(앱 코드 변경 없음)
 - 새 유료 게임 추가: `js/games.js` 에 `paid: true`, `lib/paid.mjs` 에 주소, `middleware.js` matcher 에 한 줄, 게임 저장소에 `middleware.js` 복사
 
 ### Vercel 환경 변수 (Settings › Environment Variables, Production)

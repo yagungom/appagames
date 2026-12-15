@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>무료 코드 · 아빠표 게임</title>
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<main class="adm">
+  <h1>무료 코드</h1>
+
+  <form id="login" class="box">
+    <label for="pw">아빠 비밀 문구</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit">들어가기</button>
+    <p class="msg" id="login-msg" role="status"></p>
+  </form>
+
+  <section id="panel" hidden>
+    <form id="make" class="box">
+      <label for="name">누구에게 줄까요?</label>
+      <input id="name" maxlength="20" placeholder="예: 삼촌" required>
+      <button type="submit">코드 만들기</button>
+    </form>
+    <p class="new" id="new" hidden></p>
+    <p class="hint">받은 사람은 웹에서 잠긴 게임을 누르고 "코드가 있어요"에 숫자 6자리를 넣으면 돼요. 한 번 넣으면 그 기기에서 30일 동안 열려요. 지운 코드는 새로 넣을 수 없어요.</p>
+    <ul class="list" id="list"></ul>
+    <button type="button" id="unlock" class="ghost">이 기기에서 유료 게임 열기</button>
+    <button type="button" id="logout" class="ghost">나가기</button>
+  </section>
+</main>
+</body>
+</html>

@@ -1,10 +1,12 @@
 // 유료 게임 통행증 주고받기
 //  GET    /api/entitle            → { paid: true|false }  (지금 통행증이 있는지)
 //  POST   /api/entitle {token}    → 구글 플레이 구매 토큰을 구글에 확인하고, 맞으면 통행증 쿠키를 줌
-//  POST   /api/entitle {code}     → 아빠용 코드(OWNER_CODE)가 맞으면 통행증 (거실 노트북 등 웹에서 하려고)
+//  POST   /api/entitle {code}     → 무료 코드(숫자 6자리, 아빠가 /admin.html 에서 만듦)가 맞으면 통행증.
+//                                   같은 곳에서 15분에 5번 틀리면 잠깐 막힘. 아빠용 OWNER_CODE 도 받음
 //  DELETE /api/entitle            → 통행증 지움 (구매가 취소·환불됐을 때)
 // 환경 변수: ENTITLE_SECRET, GOOGLE_SERVICE_ACCOUNT(서비스 계정 JSON 통째로), OWNER_CODE(선택)
 import { PACKAGE, SKU } from '../lib/paid.mjs';
+import { redeem } from '../lib/codes.mjs';
 import { checkPass, clearCookie, makePass, passCookie, readCookie } from '../lib/pass.mjs';
 
 const json = (body, status = 200, extra = {}) =>
@@ -25,8 +27,18 @@ export async function POST(request) {
   try { body = await request.json(); } catch { /* 빈 몸 */ }
 
   if (typeof body.code === 'string') {
+    const code = body.code.replace(/\s/g, '');
     const owner = process.env.OWNER_CODE || '';
-    const ok = owner.length >= 8 && await sameText(body.code, owner);
+    let ok = owner.length >= 8 && await sameText(code, owner);
+    if (!ok && /^[0-9]{6}$/.test(code)) {
+      let who;
+      try { who = await redeem(request, code); } catch (e) {
+        console.error('코드 확인 실패', e?.message);
+        return json({ paid: false, error: 'verify_failed' }, 502);
+      }
+      if (who === '!locked') return json({ paid: false, error: 'locked' }, 429);
+      ok = Boolean(who);
+    }
     if (!ok) return json({ paid: false, error: 'bad_code' }, 403);
     return json({ paid: true }, 200, { 'set-cookie': passCookie(await makePass(secret)) });
   }
