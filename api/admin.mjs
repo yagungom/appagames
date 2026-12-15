@@ -36,7 +36,7 @@ export async function POST(request) {
       return json({ ok: true });
     }
     if (b.action === 'unlock') {
-      return json({ ok: true }, 200, { 'set-cookie': passCookie(await makePass(process.env.ENTITLE_SECRET)) });
+      return json({ ok: true }, 200, { 'set-cookie': passCookie(await makePass(process.env.ENTITLE_SECRET, 'o')) });
     }
   } catch (e) {
     console.error('관리 실패', e?.message);

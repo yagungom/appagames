@@ -2,7 +2,8 @@
 // 게임 사이트는 GATE_KEY 머리글이 없는 요청을 막으므로(각 게임 저장소 middleware.js), 웹에서 바로 열 수 없음.
 // 환경 변수: ENTITLE_SECRET(통행증 서명), GATE_KEY(게임 사이트와 같은 값)
 import { PAID } from './lib/paid.mjs';
-import { checkPass, readCookie } from './lib/pass.mjs';
+import { codeAlive } from './lib/codes.mjs';
+import { checkPass, clearCookie, readCookie } from './lib/pass.mjs';
 
 export const config = {
   runtime: 'nodejs',
@@ -19,9 +20,17 @@ export default async function middleware(request) {
   const site = id && PAID[id];
   if (!site) return new Response('Not found', { status: 404 });
 
-  const ok = await checkPass(process.env.ENTITLE_SECRET, readCookie(request));
-  if (!ok) {
-    const html = (request.headers.get('accept') || '').includes('text/html');
+  const pass = await checkPass(process.env.ENTITLE_SECRET, readCookie(request));
+  const html = (request.headers.get('accept') || '').includes('text/html');
+  // 무료 코드 통행증은 게임 화면(HTML)을 열 때마다 코드가 아직 있는지 봄 → 아빠가 지우면 바로 잠김
+  if (pass && html && pass.kind.startsWith('c')) {
+    let alive = true;
+    try { alive = await codeAlive(pass.kind.slice(1)); } catch (e) { console.error('코드 확인 실패', e?.message); }
+    if (!alive) {
+      return new Response(null, { status: 302, headers: { location: new URL('/?locked=' + id, url).href, 'set-cookie': clearCookie } });
+    }
+  }
+  if (!pass) {
     if (html) return Response.redirect(new URL('/?locked=' + id, url), 302);
     return new Response('Locked', { status: 403, headers: { 'cache-control': 'no-store' } });
   }
