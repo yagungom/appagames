@@ -300,3 +300,4 @@ body {
 .shop-code[hidden] { display: none; }
 .shop-code input { flex: 1; font-size: 20px; letter-spacing: .2em; text-align: center; min-width: 0; padding: 10px; border: 2px solid #222724; border-radius: 10px; font: inherit; }
 .shop-go { padding: 10px 16px; border: 0; border-radius: 10px; background: #222724; color: #fff; font: inherit; font-weight: 900; cursor: pointer; }
+.bar-ad { display: block; width: 100%; height: 100%; }

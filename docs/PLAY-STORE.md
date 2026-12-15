@@ -85,10 +85,24 @@
 - Vercel 무료(Hobby)는 돈 버는 용도로 못 씀 → **Pro(월 20달러)** 로 바꾸기
 - 구글 수수료 15% (연 100만 달러까지)
 
+## 광고 (무료판만, 하단 바)
+
+- 포털(게임 고르는 화면) 아래 하단 바에만. 게임 화면에는 안 넣음(아이가 눌러서 나가지 않게)
+- 유료판을 샀거나 무료 코드가 있으면 광고가 사라짐 (`js/ads.js`, `initStore` 결과로 결정)
+- 지금은 꺼져 있음: `js/ads.js` 의 `AD_CLIENT`·`AD_SLOT` 이 비어 있으면 아무것도 안 불러옴
+- **켜는 순서**
+  1. 애드센스 가입 → 사이트 `appagames.vercel.app` 추가·승인 (vercel.app 하위 주소는 승인이 안 날 수 있음 → 그땐 도메인 필요)
+  2. 애드센스 설정에서 **아이 대상(child-directed) 처리** 켜기, 민감 광고 카테고리 막기
+  3. 디스플레이 광고 단위(가로형) 만들기 → `ca-pub-…` 와 슬롯 번호를 `js/ads.js` 에 넣기
+  4. `vercel.json` CSP 열기: `script-src` 에 `https://pagead2.googlesyndication.com https://*.adtrafficquality.google`, `img-src`·`frame-src` 에 `https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`, `connect-src` 에 `https://*.googlesyndication.com https://*.adtrafficquality.google` (애드센스가 실제로 부르는 주소를 보고 맞추기)
+  5. `ads.txt` 를 사이트 맨 위에 올리기 (애드센스가 주는 한 줄)
+- **주의 (가족 정책)**: 아이 대상 앱은 광고를 '가족 자체 인증 광고 SDK'로 보여 주라고 되어 있음. 앱 안 웹페이지의 애드센스는 이 목록에 없음 → 심사에서 걸릴 수 있음. 걸리면 ① 타깃층을 13세 이상(부모용)으로 올리거나 ② 앱에서는 광고를 끄고 웹만 광고(`inPlayApp()` 일 때 `showAds` 안 부르기)
+- 플레이 콘솔: 앱 콘텐츠 › 광고 "광고 포함", 데이터 보안에 광고 SDK가 모으는 것(기기 ID 등) 추가
+
 ## 앱 콘텐츠 답 (그대로 고르면 됨)
 
 - **개인정보 처리방침**: https://appagames.vercel.app/privacy.html
-- **광고**: 광고 없음
+- **광고**: 광고 켜기 전엔 '없음', 켜면 '광고 포함'
 - **가격**: 무료 + 인앱 상품 있음
 - **앱 액세스 권한**: 모든 기능 제한 없이 이용 가능 (로그인 없음)
 - **콘텐츠 등급(IARC 설문)**: 폭력·성적·욕설·도박·약물 모두 없음, 사용자끼리 소통 없음, 위치 공유 없음, 디지털 구매 없음 → 전체이용가 예상
