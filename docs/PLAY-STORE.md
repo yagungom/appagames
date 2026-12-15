@@ -89,12 +89,12 @@
 
 - 포털(게임 고르는 화면) 아래 하단 바에만. 게임 화면에는 안 넣음(아이가 눌러서 나가지 않게)
 - 유료판을 샀거나 무료 코드가 있으면 광고가 사라짐 (`js/ads.js`, `initStore` 결과로 결정)
-- 지금은 꺼져 있음: `js/ads.js` 의 `AD_CLIENT`·`AD_SLOT` 이 비어 있으면 아무것도 안 불러옴
+- 켜져 있음(2026-12-15): `AD_CLIENT` ca-pub-3467633173794257, `AD_SLOT` 7963707651(하단 바, 수평형). 둘 중 하나를 비우면 광고를 아예 안 불러옴. 애드센스 사이트 승인 전에는 빈칸으로 나옴
 - **켜는 순서**
   1. 애드센스 가입 → 사이트 `appagames.vercel.app` 추가·승인 (vercel.app 하위 주소는 승인이 안 날 수 있음 → 그땐 도메인 필요)
-  2. 애드센스 설정에서 **아이 대상(child-directed) 처리** 켜기, 민감 광고 카테고리 막기
+  2. (했음) 아이 대상 처리: 애드센스 화면에는 이 설정이 없어서 `js/ads.js` 광고 칸에 `data-tag-for-age-treatment="1"` 을 붙임. 민감 광고 카테고리 막기는 애드센스 › 브랜드 안전성에서 형이 직접
   3. 디스플레이 광고 단위(가로형) 만들기 → `ca-pub-…` 와 슬롯 번호를 `js/ads.js` 에 넣기
-  4. `vercel.json` CSP 열기: `script-src` 에 `https://pagead2.googlesyndication.com https://*.adtrafficquality.google`, `img-src`·`frame-src` 에 `https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`, `connect-src` 에 `https://*.googlesyndication.com https://*.adtrafficquality.google` (애드센스가 실제로 부르는 주소를 보고 맞추기)
+  4. (했음) `vercel.json` 에서 `/`·`/index.html` 만 CSP를 따로 열어 둠. 나머지 화면(관리 화면·개인정보 등)은 그대로 엄격. 처음 계획: `script-src` 에 `https://pagead2.googlesyndication.com https://*.adtrafficquality.google`, `img-src`·`frame-src` 에 `https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`, `connect-src` 에 `https://*.googlesyndication.com https://*.adtrafficquality.google` (애드센스가 실제로 부르는 주소를 보고 맞추기)
   5. `ads.txt` 를 사이트 맨 위에 올리기 (애드센스가 주는 한 줄)
 - **주의 (가족 정책)**: 아이 대상 앱은 광고를 '가족 자체 인증 광고 SDK'로 보여 주라고 되어 있음. 앱 안 웹페이지의 애드센스는 이 목록에 없음 → 심사에서 걸릴 수 있음. 걸리면 ① 타깃층을 13세 이상(부모용)으로 올리거나 ② 앱에서는 광고를 끄고 웹만 광고(`inPlayApp()` 일 때 `showAds` 안 부르기)
 - 플레이 콘솔: 앱 콘텐츠 › 광고 "광고 포함", 데이터 보안에 광고 SDK가 모으는 것(기기 ID 등) 추가
