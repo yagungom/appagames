@@ -2,19 +2,28 @@
 // 포털 앱(홈 화면에 추가)에서 게임을 열 때 주소 바가 안 뜨게, 게임을 포털과 같은 주소 아래(/play/<id>/)로 엶.
 // → vercel.json 의 rewrites 에 같은 게임이 있어야 함 (새 게임을 넣으면 두 곳 다 추가). site 를 비우면 '준비 중'.
 // tag: 학습 게임 표시 (한글·숫자·영어)
+// group: 첫 화면에서 묶이는 줄 (SECTIONS 의 id). 노는 방법으로 나눔
 // 소개 페이지: 새 게임은 tools/game-info.mjs 에 소개 글을 적고 `node tools/make-game-pages.mjs` (game/<id>.html·sitemap.xml 다시 만듦)
 // paid: 유료판 게임 (한 번 사면 열림). 새 게임도 paid: true 로 넣고, lib/paid.mjs 와 middleware.js matcher 에도 추가
 //       → 유료 게임은 vercel.json rewrites 가 아니라 middleware.js 가 통행증을 보고 열어 줌
+// 첫 화면 줄: 노는 방법으로 나눔 (과목별 아님). 순서대로 위에서 아래로
+export const SECTIONS = [
+  { id: 'body', name: '몸으로 놀기', hint: 'TV 앞에서 온몸으로' },
+  { id: 'learn', name: '배우며 놀기', hint: '글자·영어·시계' },
+  { id: 'phone', name: '폰으로 놀기', hint: '손에 들고' },
+];
 export const GAMES = [
-  { id: 'wareureu', name: '와르르 캐치', desc: '떨어지는 친구 잡기', color: 'yellow', site: 'https://wareureu.vercel.app/' },
-  { id: 'tongtong', name: '통통 테니스', desc: '둘이서 랠리', color: 'green', site: 'https://tongtennis.vercel.app/' },
-  { id: 'ppeong', name: '뻥! 승부차기', desc: '발로 슛', color: 'blue', site: 'https://ppeong.vercel.app/' },
-  { id: 'ttak', name: '딱! 홈런', desc: '던지고 치기', color: 'red', site: 'https://ttakhomerun.vercel.app/' },
-  { id: 'kkomjjak', name: '꼼짝! 무궁화', desc: '돌아보면 멈춰요', color: 'pink', site: 'https://kkomjjak.vercel.app/' },
-  { id: 'pudeok', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', site: 'https://pudeok.vercel.app/' },
-  { id: 'ganada', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
-  { id: 'kokkok', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
-  { id: 'tiktak', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
+  { id: 'wareureu', group: 'body', name: '와르르 캐치', desc: '떨어지는 친구 잡기', color: 'yellow', site: 'https://wareureu.vercel.app/' },
+  { id: 'tongtong', group: 'body', name: '통통 테니스', desc: '둘이서 랠리', color: 'green', site: 'https://tongtennis.vercel.app/' },
+  { id: 'ppeong', group: 'body', name: '뻥! 승부차기', desc: '발로 슛', color: 'blue', site: 'https://ppeong.vercel.app/' },
+  { id: 'ttak', group: 'body', name: '딱! 홈런', desc: '던지고 치기', color: 'red', site: 'https://ttakhomerun.vercel.app/' },
+  { id: 'kkomjjak', group: 'body', name: '꼼짝! 무궁화', desc: '돌아보면 멈춰요', color: 'pink', site: 'https://kkomjjak.vercel.app/' },
+  { id: 'pudeok', group: 'body', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', site: 'https://pudeok.vercel.app/' },
+  { id: 'ganada', group: 'learn', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
+  { id: 'kokkok', group: 'learn', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
+  { id: 'tiktak', group: 'learn', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
+  // 붕어빵은 배포 준비 중: site 를 넣고 vercel.json·middleware.js(유료면)에 추가하면 열림
+  { id: 'bungeo', group: 'phone', name: '맛있는 붕어빵', desc: '접고 뒤집어 굽기', color: 'brown', site: '' },
   // 숨은 게임: 목록에 안 보이고, 제목 '무브잼'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
   { id: 'mukrok', name: '묵록', desc: '아빠들을 위한 수묵 액션 RPG', color: 'ink', site: 'https://mukrok.vercel.app/', hidden: true },
 ];

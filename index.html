@@ -10,16 +10,14 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/js/app.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
-    <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
-  </div>
-
+  <!-- 움직이는 배경: 게임 무늬가 비스듬히 흘러감 -->
+  <div class="wall" aria-hidden="true"></div>
   <button type="button" class="hand-btn" id="hand-btn" aria-pressed="false">✋ 손으로 고르기</button>
 
   <main class="portal">
@@ -28,14 +26,17 @@
       <h1 class="title logo" aria-label="무브잼 MoveJam"><span class="speed" aria-hidden="true"><i></i><i></i><i></i></span><span class="ch c1" aria-hidden="true">무</span><span class="ch c2" aria-hidden="true">브</span><span class="ch c3" aria-hidden="true">잼</span></h1>
     </header>
 
-    <section class="shelf" aria-label="게임 목록">
-      <ul class="grid" id="games"></ul>
-    </section>
+    <!-- 게임 줄: 몸으로 놀기 / 배우며 놀기 / 폰으로 놀기 (js/games.js SECTIONS) -->
+    <div class="shelf" id="games"></div>
 
     <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 
     <p class="note" id="note" role="status" aria-live="polite"></p>
   </main>
+
+  <!-- 손으로 고르기 중 화면이 넘치면 위·아래 끝에 나오는 넘기기 띠. 손을 올려 두면 스르륵 넘어감 -->
+  <button type="button" class="hand-scroll up" data-dir="-1" hidden aria-label="위로 넘기기">▲ 위로</button>
+  <button type="button" class="hand-scroll down" data-dir="1" hidden aria-label="아래로 넘기기">▼ 아래로</button>
 
   <!-- 나중에 앱에서 하단 바(광고 등)를 넣을 자리. 지금은 비어 있고 높이 0 -->
   <footer class="bottom-bar" id="bottom-bar" hidden></footer>
