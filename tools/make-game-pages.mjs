@@ -32,6 +32,7 @@ function head({ title, desc, path, image }) {
   <meta property="og:image" content="${SITE}${image}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/game/game.css">
 </head>`;
 }

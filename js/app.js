@@ -6,6 +6,8 @@ import { inPlayApp } from './play-app.js';
 import { initStore, isUnlocked } from './store.js';
 import { openShop } from './shop.js';
 import { hideAds, showAds } from './ads.js';
+import { openLaunch, closeLaunch, isLaunchOpen } from './launch.js';
+import { sayName, tick } from './sound.js';
 
 const list = document.getElementById('games');
 let hand = null;
@@ -62,7 +64,10 @@ for (const s of SECTIONS) {
   h.append(nm, hi);
   const ul = document.createElement('ul');
   ul.className = 'grid';
-  sec.append(h, ul);
+  const al = document.createElement('span'); al.className = 'shelf-arrow l'; al.textContent = '◀'; al.setAttribute('aria-hidden', 'true');
+  const ar = document.createElement('span'); ar.className = 'shelf-arrow r'; ar.textContent = '▶'; ar.setAttribute('aria-hidden', 'true');
+  sec.append(h, ul, al, ar);
+  ul.addEventListener('scroll', () => updateShelfArrows(sec, ul), { passive: true });
   list.append(sec);
   gridOf.set(s.id, ul);
 }
@@ -73,6 +78,7 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
   const ready = Boolean(g.url);
   const el = document.createElement(ready ? 'a' : 'button');
   el.className = 'tile c-' + g.color + (ready ? '' : ' soon');
+  el.dataset.id = g.id;
   if (ready) {
     el.href = g.url;
     el.rel = 'noopener';
@@ -80,8 +86,7 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
       // 새 탭·가운데 클릭은 그대로. 보통 누르기는 별가루를 보여 주고 살짝 뒤에 이동
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      if (g.paid && !isUnlocked()) { openShop(g, unlockAll); return; }
-      goTo(g.url);
+      choose(g, el);
     });
   } else {
     el.type = 'button';
@@ -145,6 +150,23 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
   }
   gridOf.get(g.group).append(li);
 });
+
+// 선반이 옆으로 넘칠 때 양 끝 화살표
+function updateShelfArrows(sec, ul) {
+  const max = ul.scrollWidth - ul.clientWidth;
+  sec.classList.toggle('can-l', max > 4 && ul.scrollLeft > 4);
+  sec.classList.toggle('can-r', max > 4 && ul.scrollLeft < max - 4);
+}
+const refreshShelves = () => list.querySelectorAll('.sec').forEach((sec) => updateShelfArrows(sec, sec.querySelector('.grid')));
+window.addEventListener('resize', refreshShelves);
+setTimeout(refreshShelves, 100); setTimeout(refreshShelves, 1500);
+
+// 게임 고르기: 잠긴 게임은 사기 창, 아니면 크게 열리는 화면 → [시작!] 누르면 이동
+function choose(g, tile) {
+  if (g.paid && !isUnlocked()) { openShop(g, unlockAll); return; }
+  openLaunch(g, tile, (game) => goTo(game.url));
+}
+const GAME_OF = new Map(GAMES.map((g) => [g.id, g]));
 
 // ── 유료판: 잠금 표시와 사기 ──
 function unlockAll() {
@@ -401,12 +423,30 @@ function setHandBtn(on) {
   handBtn.textContent = on ? '✋ 손 끄기' : '✋ 손으로 고르기';
 }
 
+let hoverId = null, sayTimer = 0;
 hand = new HandPicker({
-  hover(tile, x, y) { if (!reduceMotion) { tile.classList.add('tilting'); tiltTo(tile, { clientX: x, clientY: y }); } },
-  leave(tile) { untilt(tile); },
+  hover(tile, x, y) {
+    if (tile.dataset.hand != null) { tile.classList.add('hand-over'); return; }
+    tile.classList.add('hand-focus');
+    if (!reduceMotion) { tile.classList.add('tilting'); tiltTo(tile, { clientX: x, clientY: y }); }
+    // 손을 올리면 '톡' + 잠깐 머무르면 게임 이름을 불러 줌 (글 못 읽는 아이도 고를 수 있게)
+    if (hoverId !== tile.dataset.id) {
+      hoverId = tile.dataset.id; tick();
+      // 선반 끝에 살짝 보이는 게임팩에 손을 올리면 그 게임팩이 다 보이게 선반을 밀어 줌
+      tile.closest('li')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
+      clearTimeout(sayTimer);
+      const g = GAME_OF.get(hoverId);
+      if (g && g.url) sayTimer = setTimeout(() => { if (hoverId === g.id && !isLaunchOpen()) sayName(g); }, 350);
+    }
+  },
+  leave(tile) { tile.classList.remove('hand-over'); if (tile.dataset.hand == null) { tile.classList.remove('hand-focus'); untilt(tile); hoverId = null; clearTimeout(sayTimer); } },
   select(tile, x, y) {
     burst(x, y);
-    if (tile.href) goTo(tile.href); else { tile.click(); setTimeout(() => { hand.locked = false; }, 900); }
+    const unlock = () => setTimeout(() => { hand.locked = false; }, 900);
+    if (tile.dataset.hand != null) { tile.click(); unlock(); return; }
+    const g = GAME_OF.get(tile.dataset.id);
+    if (g && g.url) choose(g, tile); else tile.click();
+    unlock();
   },
   // 넘기기 띠에 손을 올려 두면 1초에 화면 0.8장씩 스르륵
   scroll(dir, ms) { window.scrollBy(0, dir * window.innerHeight * 0.8 * (ms / 1000)); },
