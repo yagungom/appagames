@@ -42,8 +42,8 @@ const list = (items) => items.map((t) => `<li>${esc(t)}</li>`).join('\n         
 function gamePage(g) {
   const i = INFO[g.id];
   const others = games.filter((o) => o.id !== g.id);
-  const kind = g.tag ? `${g.tag} 학습 + 몸놀이` : '몸놀이';
-  const desc = `${g.name}: ${i.summary} ${i.age}, ${i.time}, ${i.players}. 폰 카메라로 온 가족이 몸으로 같이 하는 무브잼 게임.`;
+  const kind = i.kind || (g.tag ? `${g.tag} 학습 + 몸놀이` : '몸놀이');
+  const desc = `${g.name}: ${i.summary} ${i.age}, ${i.time}, ${i.players}. ${i.kind ? '무브잼 게임.' : '폰 카메라로 온 가족이 몸으로 같이 하는 무브잼 게임.'}`;
   return `${head({ title: `${g.name} – ${g.desc} | 무브잼`, desc, path: `/game/${g.id}.html`, image: `/art/icons/${g.id}.png` })}
 <body class="info-page c-${g.color}">
   <nav class="crumbs"><a href="/">← 무브잼</a> · <a href="/game/">게임 소개 모아 보기</a></nav>
@@ -61,7 +61,7 @@ function gamePage(g) {
       ${chip('🎂', i.age)}
       ${chip('⏱️', i.time)}
       ${chip('👨‍👩‍👧', i.players)}
-      ${chip('📷', '폰 카메라 또는 손가락')}
+      ${chip(i.device ? '📱' : '📷', i.device || '폰 카메라 또는 손가락')}
     </ul>
 
     <a class="play" href="${g.url}">▶ 바로 시작하기</a>
