@@ -55,13 +55,11 @@ for (const s of SECTIONS) {
   const h = document.createElement('h2');
   h.className = 'sec-head';
   h.id = 'sec-' + s.id;
-  const em = document.createElement('span');
-  em.className = 'sec-emoji'; em.textContent = s.emoji; em.setAttribute('aria-hidden', 'true');
   const nm = document.createElement('span');
   nm.className = 'sec-name'; nm.textContent = s.name;
   const hi = document.createElement('span');
   hi.className = 'sec-hint'; hi.textContent = s.hint;
-  h.append(em, nm, hi);
+  h.append(nm, hi);
   const ul = document.createElement('ul');
   ul.className = 'grid';
   sec.append(h, ul);
@@ -110,7 +108,11 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
   const glare = document.createElement('span');
   glare.className = 'glare';
 
-  el.append(icon, name, desc, glare);
+  // 게임팩 앞면에 붙은 스티커 (그림 + 이름 + 한 줄 설명)
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.append(icon, name, desc);
+  el.append(label, glare);
   if (!ready) {
     const badge = document.createElement('span');
     badge.className = 'badge';
@@ -136,7 +138,7 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
     const about = document.createElement('a');
     about.className = 'about';
     about.href = `/game/${g.id}.html`;
-    about.textContent = 'i';
+    about.textContent = '소개';
     about.setAttribute('aria-label', `${g.name} 소개 보기`);
     about.title = '게임 소개';
     li.append(about);

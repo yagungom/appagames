@@ -8,9 +8,9 @@
 //       → 유료 게임은 vercel.json rewrites 가 아니라 middleware.js 가 통행증을 보고 열어 줌
 // 첫 화면 줄: 노는 방법으로 나눔 (과목별 아님). 순서대로 위에서 아래로
 export const SECTIONS = [
-  { id: 'body', name: '몸으로 놀기', hint: 'TV 앞에서 온몸으로', emoji: '🤸' },
-  { id: 'learn', name: '배우며 놀기', hint: '글자·영어·시계', emoji: '📚' },
-  { id: 'phone', name: '폰으로 놀기', hint: '손에 들고', emoji: '📱' },
+  { id: 'body', name: '몸으로 놀기', hint: 'TV 앞에서 온몸으로' },
+  { id: 'learn', name: '배우며 놀기', hint: '글자·영어·시계' },
+  { id: 'phone', name: '폰으로 놀기', hint: '손에 들고' },
 ];
 export const GAMES = [
   { id: 'wareureu', group: 'body', name: '와르르 캐치', desc: '떨어지는 친구 잡기', color: 'yellow', site: 'https://wareureu.vercel.app/' },
