@@ -268,7 +268,7 @@ export class HandPicker {
     if (zone !== this.zone) { this.zone?.classList.remove('active'); zone?.classList.add('active'); this.zone = zone; }
     if (zone) { this.hooks.scroll?.(Number(zone.dataset.dir) || 0, Math.min(50, now - (this._lastTick || now))); }
     this._lastTick = now;
-    const tile = zone ? null : under?.closest?.('.tile') || null;
+    const tile = zone ? null : under?.closest?.('.tile, [data-hand]') || null;  // [data-hand]: 열린 화면의 시작·돌아가기 버튼
     this.hist.push({ t: now, tile, px, py });
     while (this.hist.length && now - this.hist[0].t > 700) this.hist.shift();
     if (tile !== this.target) { this._setTarget(tile); this.dwellStart = now; }

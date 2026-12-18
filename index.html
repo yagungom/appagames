@@ -34,6 +34,20 @@
     <p class="note" id="note" role="status" aria-live="polite"></p>
   </main>
 
+  <!-- 고르면 크게 열리는 화면 (js/launch.js) -->
+  <div class="launch" id="launch" hidden role="dialog" aria-modal="true" aria-labelledby="launch-name">
+    <div class="launch-rays" aria-hidden="true"></div>
+    <div class="launch-card">
+      <img class="launch-icon" alt="" width="320" height="320">
+      <p class="launch-name" id="launch-name"></p>
+      <p class="launch-desc"></p>
+    </div>
+    <div class="launch-btns">
+      <button type="button" class="launch-back" data-hand>돌아가기</button>
+      <button type="button" class="launch-go" data-hand>시작!</button>
+    </div>
+  </div>
+
   <!-- 손으로 고르기 중 화면이 넘치면 위·아래 끝에 나오는 넘기기 띠. 손을 올려 두면 스르륵 넘어감 -->
   <button type="button" class="hand-scroll up" data-dir="-1" hidden aria-label="위로 넘기기">▲ 위로</button>
   <button type="button" class="hand-scroll down" data-dir="1" hidden aria-label="아래로 넘기기">▼ 아래로</button>
