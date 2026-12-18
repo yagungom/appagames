@@ -68,6 +68,8 @@ for (const s of SECTIONS) {
   const ar = document.createElement('span'); ar.className = 'shelf-arrow r'; ar.textContent = '▶'; ar.setAttribute('aria-hidden', 'true');
   sec.append(h, ul, al, ar);
   ul.addEventListener('scroll', () => updateShelfArrows(sec, ul), { passive: true });
+  // 화살표를 눌러도 선반이 옆으로 밀림
+  for (const [a, dir] of [[al, -1], [ar, 1]]) a.addEventListener('click', () => ul.scrollBy({ left: dir * ul.clientWidth * 0.7, behavior: 'smooth' }));
   list.append(sec);
   gridOf.set(s.id, ul);
 }

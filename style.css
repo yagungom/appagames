@@ -132,7 +132,7 @@ body {
 .grid {
   list-style: none; margin: 0; padding: calc(var(--tw) * .14 + 14px) 14px 0; /* 위·옆 여백: 고른 게임팩이 올라오고 테두리가 그려질 자리 */
   display: flex; flex-wrap: nowrap; align-items: flex-end; gap: var(--gap);
-  overflow-x: auto; overflow-y: visible; scroll-snap-type: x proximity; scrollbar-width: none;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
 .grid::-webkit-scrollbar { display: none; }
@@ -144,12 +144,12 @@ body {
 /* 옆에 더 있을 때 선반 끝에 화살표 (js 가 .can-l/.can-r) */
 .shelf-arrow {
   position: absolute; top: 50%; z-index: 3; width: clamp(30px, 4vw, 52px); aspect-ratio: 1; margin-top: -1.2em;
-  display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+  display: grid; place-items: center; border-radius: 50%; pointer-events: none; cursor: pointer;
   background: var(--sun); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
   font-size: clamp(14px, 2vw, 24px); line-height: 1; opacity: 0; transition: opacity .2s;
 }
 .shelf-arrow.l { left: 0; } .shelf-arrow.r { right: 0; }
-.sec.can-l .shelf-arrow.l, .sec.can-r .shelf-arrow.r { opacity: 1; }
+.sec.can-l .shelf-arrow.l, .sec.can-r .shelf-arrow.r { opacity: 1; pointer-events: auto; }
 .sec.can-r .shelf-arrow.r { animation: nudge-r 1s ease-in-out infinite; }
 @keyframes nudge-r { 50% { transform: translateX(4px); } }
 @media (orientation: portrait) {
@@ -193,7 +193,7 @@ body {
   /* 3D 기울기는 뺌: 글자가 흐릿하게 그려져서 (형 '폰트가 뭉개진다') */
   transform: translateY(var(--lift));
   transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
-  touch-action: pan-y;
+  touch-action: manipulation; /* 선반 옆으로·화면 위아래로 모두 손가락으로 밀 수 있게 (pan-y 면 선반을 옆으로 못 밂) */
 }
 .tile.tilting { --lift: -7%; transition: transform .12s ease-out; }
 /* 지금 고르는 게임팩 (손·마우스·리모컨): 쑥 올라오고 노란 테두리 + 그림이 흔들흔들. 소파에서도 한눈에 */
