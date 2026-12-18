@@ -1,11 +1,10 @@
 /* 무브잼 포털
-   콘셉트: 거실 놀이방 벽의 타공판(파란 구멍판)에 나무 선반을 달고, 게임팩을 줄 맞춰 세워 둔 모습.
+   콘셉트: 무늬가 흘러가는 하늘색 벽에 나무 선반을 달고, 게임팩을 줄 맞춰 세워 둔 모습.
    선반 하나 = 노는 방법 하나. 게임팩은 몸통 색 + 앞면 스티커(그림·이름). 굵은 테두리와 번지지 않는 그림자로 장난감처럼 */
 :root {
   --bar-h: 0px; /* 하단 바를 켜면 JS나 CSS에서 높이만 바꾸면 됨 */
   --ink: #1b1f3b;       /* 테두리·글자 */
-  --wall: #2f5bd0;      /* 타공판 */
-  --hole: #2148a8;      /* 타공판 구멍 */
+  --wall: #36a3f2;      /* 하늘색 바탕 */
   --birch: #eec98c;     /* 선반 나무 */
   --birch-edge: #c99652;
   --cream: #fff8e7;     /* 스티커 종이 */
@@ -18,17 +17,23 @@ body { margin: 0; min-height: 100%; }
 body {
   font-family: "Jua", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   color: var(--ink);
-  background-color: var(--wall);
-  background-image: radial-gradient(circle, var(--hole) 0 3.2px, transparent 3.8px);
-  background-size: 28px 28px;
-  background-position: 14px 14px;
-  background-attachment: fixed;
+  background: var(--wall);
   overflow-x: hidden;
   padding-bottom: var(--bar-h); /* 넘쳐서 내릴 때 마지막 줄이 하단 바에 안 가리게 */
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* 움직이는 배경: 하늘색 바탕에 별·공·더하기·물결 무늬가 대각선으로 천천히 흘러감 (게임 메뉴 화면처럼)
+   transform 으로만 움직여 TV에서도 가볍게 */
+.wall {
+  position: fixed; top: -180px; left: -180px; right: 0; bottom: 0; z-index: 0; pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='%23fff' stroke-opacity='.17' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'><path d='M45 18l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z'/><circle cx='135' cy='48' r='18'/><path d='M119 40c10 4 22 4 32 0M119 56c10-4 22-4 32 0'/><path d='M30 130h28M44 116v28'/><path d='M110 140c8-14 18 14 26 0s18 14 26 0'/></g></svg>") 0 0 / 180px 180px;
+  animation: wall-move 18s linear infinite;
+  will-change: transform;
+}
+@keyframes wall-move { to { transform: translate(180px, 180px); } }
 
 .portal {
   position: relative; z-index: 1;
@@ -117,14 +122,14 @@ body {
 }
 .sec-head {
   margin: 0 0 calc(var(--sec-head) * .35); padding: 0 .1em;
-  display: flex; align-items: baseline; gap: .5em; flex-wrap: wrap;
+  display: flex; align-items: baseline; justify-content: center; gap: .5em; flex-wrap: wrap;
   color: var(--cream); font-size: var(--sec-head); font-weight: 400; line-height: 1.15;
 }
 .sec-name { font-family: var(--sign); text-shadow: 0 .08em 0 var(--ink); }
-.sec-hint { font-size: .6em; color: #c9d6ff; }
+.sec-hint { font-size: .6em; color: var(--ink); background: var(--cream); padding: .1em .5em; border-radius: 999px; border: 2px solid var(--ink); align-self: center; }
 .grid {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--gap);
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--gap);
 }
 @media (orientation: portrait) {
   /* 세로(폰): 세 개씩, 선반마다 한 칸 전부 */
@@ -333,6 +338,7 @@ body {
 .secret-close { border: 0; background: none; font: inherit; color: #555; cursor: pointer; padding: 4px 10px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .wall, .tile.hop { animation: none; }
   .logo .ch, .logo .c3::after, .logo .speed i { animation: none; }
   .grid > li, .glare::after { animation: none; }
   .tile { transform: none; }
@@ -405,4 +411,14 @@ body {
   .name { font-size: 11.5cqw; margin-top: 7%; white-space: normal; word-break: keep-all; text-align: center; line-height: 1.12; overflow: visible; }
   .desc { display: none; }
   .about { font-size: 10px; left: 7%; bottom: 3%; padding: .1em .5em; }
+}
+
+/* 아무도 안 만질 때 가끔 게임팩 하나가 폴짝 (TV에 틀어 둘 때 살아 있는 느낌) */
+.grid > li:has(.tile.hop) { animation: none; }
+.tile.hop { animation: hop-pack .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hop-pack {
+  0% { transform: none; }
+  30% { transform: translateY(-14%) rotate(-3deg); }
+  60% { transform: translateY(0) scale(1.04, .95); }
+  100% { transform: none; }
 }

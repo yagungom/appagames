@@ -240,10 +240,10 @@ if (!reduceMotion) {
     const ready = list.querySelectorAll('.tile:not(.soon)');
     if (!ready.length) return;
     const t = ready[Math.floor(Math.random() * ready.length)];
-    t.classList.remove('shine');
+    t.classList.remove('hop');
     void t.offsetWidth;
-    t.classList.add('shine');
-    setTimeout(() => t.classList.remove('shine'), 1200);
+    t.classList.add('hop');
+    setTimeout(() => t.classList.remove('hop'), 800);
   }, 2600);
 }
 
