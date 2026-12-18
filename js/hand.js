@@ -43,7 +43,7 @@ export function pickHand(lm, aspect) {
 }
 
 export class HandPicker {
-  // hooks: { hover(el, x, y), leave(el), select(el), status(text) }
+  // hooks: { hover(el, x, y), leave(el), select(el), status(text), scroll(dir, ms), started(), stopped() }
   constructor(hooks, { fake = false } = {}) {
     this.hooks = hooks;
     this.fake = fake;
@@ -98,6 +98,7 @@ export class HandPicker {
         await this._initEngine();
       }
       this._status('손을 들어 보세요 ✋');
+      this.hooks.started?.();
       this._raf = requestAnimationFrame((t) => this._tick(t));
       if (!this.fake) this._loop();
       return true;
@@ -120,6 +121,8 @@ export class HandPicker {
     this.video.srcObject = null;
     this.cursorEl.hidden = true; this.cursor.shown = false;
     this._setTarget(null);
+    this.zone?.classList.remove('active'); this.zone = null;
+    this.hooks.stopped?.();
     if (hidePreview) this.previewEl.hidden = true;
   }
 
@@ -255,7 +258,17 @@ export class HandPicker {
     this.cursorEl.hidden = true;
     const under = document.elementFromPoint(px, py);
     this.cursorEl.hidden = false;
-    const tile = under?.closest?.('.tile') || null;
+    // 넘기기 띠 위에 손이 있으면 고르지 않고 화면을 넘김 (머무는 동안 계속)
+    // 띠보다 더 바깥(화면 끝)에 손이 있어도 넘김: 아이들이 끝까지 손을 뻗어도 되게
+    let zone = under?.closest?.('.hand-scroll') || null;
+    if (!zone) for (const z of document.querySelectorAll('.hand-scroll:not([hidden])')) {
+      const r = z.getBoundingClientRect();
+      if (z.dataset.dir === '1' ? py >= r.top : py <= r.bottom) { zone = z; break; }
+    }
+    if (zone !== this.zone) { this.zone?.classList.remove('active'); zone?.classList.add('active'); this.zone = zone; }
+    if (zone) { this.hooks.scroll?.(Number(zone.dataset.dir) || 0, Math.min(50, now - (this._lastTick || now))); }
+    this._lastTick = now;
+    const tile = zone ? null : under?.closest?.('.tile') || null;
     this.hist.push({ t: now, tile, px, py });
     while (this.hist.length && now - this.hist[0].t > 700) this.hist.shift();
     if (tile !== this.target) { this._setTarget(tile); this.dwellStart = now; }

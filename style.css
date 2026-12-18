@@ -2,16 +2,17 @@
 :root {
   --bar-h: 0px; /* 하단 바를 켜면 JS나 CSS에서 높이만 바꾸면 됨 */
   --ink: #2b1a3d;
-  --cols: 5;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html { height: 100%; }
+body { margin: 0; min-height: 100%; }
 body {
   font-family: "Jua", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   color: var(--ink);
   background: linear-gradient(180deg, #6a4c93 0%, #ef7aa1 55%, #ffc971 100%);
   background-attachment: fixed;
   overflow-x: hidden;
+  padding-bottom: var(--bar-h); /* 넘쳐서 내릴 때 마지막 줄이 하단 바에 안 가리게 */
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
@@ -84,23 +85,55 @@ body {
 }
 .sub.headline .rot { -webkit-text-stroke: 0; box-shadow: 0 .08em 0 #e0a800, 0 0 0 .07em #3d1a4a; }
 
-.shelf { width: 100%; max-width: 1400px; }
+/* 게임 줄(섹션): 몸으로 놀기 / 배우며 놀기 / 폰으로 놀기
+   가로 화면(TV)은 '몸으로' 한 줄 + '배우며·폰으로' 나란히 한 줄 = 두 줄이 한 화면에 들어가게.
+   넘치면(폰 가로 등) 아래로 넘어가고, 손으로 고르기 중엔 위·아래 넘기기 띠가 나옴 */
+:root {
+  --gap: clamp(8px, min(1.6vw, 2.2vh), 20px);
+  --sec-pad: clamp(6px, min(1vw, 1.4vh), 14px);
+  --sec-head: clamp(15px, min(2.2vw, 3vh), 28px);
+  /* 카드 너비: 높이로 두 줄 + 너비로 '몸으로' 6장 중 작은 쪽 */
+  --tw: max(104px, min(
+    calc((100svh - var(--bar-h) - 150px - 2 * (var(--sec-head) * 1.5 + var(--sec-pad) * 2) - 3 * var(--gap)) / 2 * 0.86),
+    calc((100vw - 40px - 5 * var(--gap) - 2 * var(--sec-pad)) / 6),
+    250px));
+}
+.shelf {
+  width: 100%; max-width: 1800px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: var(--gap) calc(var(--gap) * 1.5);
+}
+.sec {
+  display: flex; flex-direction: column; max-width: 100%;
+  padding: var(--sec-pad); padding-top: calc(var(--sec-pad) * .6);
+  border-radius: 24px; background: rgba(255, 255, 255, .14);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22);
+}
+.sec-head {
+  margin: 0 0 calc(var(--sec-pad) * .7); padding: 0 .2em;
+  display: flex; align-items: baseline; gap: .35em; flex-wrap: wrap;
+  color: #fff; font-size: var(--sec-head); font-weight: 900; line-height: 1.2;
+  -webkit-text-stroke: .07em #3d1a4a; paint-order: stroke fill;
+  filter: drop-shadow(0 .06em 0 #3d1a4a);
+}
+.sec-emoji { -webkit-text-stroke: 0; }
+.sec-hint { font-size: .62em; opacity: .85; -webkit-text-stroke: .06em #3d1a4a; }
 .grid {
-  list-style: none; margin: 0 auto; padding: 0;
-  --gap: clamp(8px, min(1.8vw, 2.4vh), 22px);
-  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
-  /* 가로 화면(TV)에서 두 줄이 한 화면에 들어가게 */
-  width: min(100%, calc((100svh - var(--bar-h) - 160px) / 2 * var(--cols) * 0.86));
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--gap);
 }
 @media (orientation: portrait) {
-  :root { --cols: 3; }
-  .grid { width: 100%; }
+  /* 세로(폰): 세 장씩, 줄마다 한 칸 전부 */
+  :root { --tw: calc((100vw - 32px - 2 * var(--gap) - 2 * var(--sec-pad)) / 3); }
+  .sec { width: 100%; }
 }
-@media (orientation: portrait) and (max-width: 360px) { :root { --cols: 2; } }
+@media (orientation: portrait) and (max-width: 360px) {
+  :root { --tw: calc((100vw - 32px - var(--gap) - 2 * var(--sec-pad)) / 2); }
+}
 
 .grid > li {
   position: relative;
-  container-type: inline-size; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  container-type: inline-size; flex: 0 0 var(--tw); width: var(--tw);
   perspective: 700px;
   /* 통통 튀며 등장 (Bounce): 위에서 떨어져 두세 번 튐 */
   animation: bounce-in .9s linear both;
@@ -180,6 +213,7 @@ body {
 .c-yellow { --edge: #f0a500; } .c-green { --edge: #2d6a4f; } .c-blue { --edge: #0077b6; }
 .c-red { --edge: #d62828; } .c-pink { --edge: #c9184a; } .c-sky { --edge: #4895ef; }
 .c-orange { --edge: #f77f00; } .c-purple { --edge: #7b2cbf; } .c-teal { --edge: #2a9d8f; }
+.c-brown { --edge: #9c5a1c; }
 .tile.soon { --edge: #c9b6d8; }
 
 /* 준비 중 안내 */
@@ -349,3 +383,21 @@ body {
   box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
 }
 .about:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* 손으로 고르기 중 넘기기 띠 (화면이 넘칠 때만 보임) */
+.hand-scroll {
+  position: fixed; left: 50%; z-index: 6; transform: translateX(-50%);
+  width: min(58vw, 680px); height: clamp(52px, 11vh, 110px);
+  border: 3px dashed rgba(255, 255, 255, .8); border-radius: 999px; cursor: pointer;
+  background: rgba(43, 26, 61, .55); color: #fff;
+  font: inherit; font-weight: 900; font-size: clamp(16px, 3.4vh, 32px);
+  transition: background .15s, transform .15s;
+}
+.hand-scroll[hidden] { display: none; }
+.hand-scroll.up { top: max(8px, env(safe-area-inset-top)); }
+.hand-scroll.down { bottom: calc(var(--bar-h) + max(8px, env(safe-area-inset-bottom))); }
+.hand-scroll.active { background: rgba(255, 224, 102, .92); color: #3d1a4a; border-style: solid; transform: translateX(-50%) scale(1.05); }
+.hand-scroll.up.active { animation: nudge-up .6s ease-in-out infinite; }
+.hand-scroll.down.active { animation: nudge-down .6s ease-in-out infinite; }
+@keyframes nudge-up { 50% { transform: translateX(-50%) translateY(-4px) scale(1.05); } }
+@keyframes nudge-down { 50% { transform: translateX(-50%) translateY(4px) scale(1.05); } }

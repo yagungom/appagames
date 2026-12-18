@@ -1,5 +1,5 @@
 // 무브잼 포털: 게임 목록을 그리고, 누르면 게임으로 이동
-import { GAMES } from './games.js';
+import { GAMES, SECTIONS } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';
 import { inPlayApp } from './play-app.js';
@@ -43,7 +43,33 @@ function showNote(text) {
   noteTimer = setTimeout(() => note.classList.remove('on'), 2200);
 }
 
-GAMES.filter((g) => !g.hidden).forEach((g, i) => {
+// 줄(섹션)마다 제목 + 카드 목록. 게임이 하나도 없는 줄은 안 그림
+const gridOf = new Map();
+for (const s of SECTIONS) {
+  const games = GAMES.filter((g) => !g.hidden && g.group === s.id);
+  if (!games.length) continue;
+  const sec = document.createElement('section');
+  sec.className = 'sec sec-' + s.id;
+  sec.style.setProperty('--n', String(games.length));
+  sec.setAttribute('aria-labelledby', 'sec-' + s.id);
+  const h = document.createElement('h2');
+  h.className = 'sec-head';
+  h.id = 'sec-' + s.id;
+  const em = document.createElement('span');
+  em.className = 'sec-emoji'; em.textContent = s.emoji; em.setAttribute('aria-hidden', 'true');
+  const nm = document.createElement('span');
+  nm.className = 'sec-name'; nm.textContent = s.name;
+  const hi = document.createElement('span');
+  hi.className = 'sec-hint'; hi.textContent = s.hint;
+  h.append(em, nm, hi);
+  const ul = document.createElement('ul');
+  ul.className = 'grid';
+  sec.append(h, ul);
+  list.append(sec);
+  gridOf.set(s.id, ul);
+}
+
+SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forEach((g, i) => {
   const li = document.createElement('li');
   li.style.setProperty('--i', String(i)); // CSSOM 은 CSP 'unsafe-inline' 없이도 됨
   const ready = Boolean(g.url);
@@ -115,7 +141,7 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
     about.title = '게임 소개';
     li.append(about);
   }
-  list.append(li);
+  gridOf.get(g.group).append(li);
 });
 
 // ── 유료판: 잠금 표시와 사기 ──
@@ -344,6 +370,24 @@ if (rot) {
   }
 }
 
+// ── 화면 넘기기 ──
+// 손가락은 그냥 쓸어 넘기면 되고, 손으로 고르기 중에는 위·아래 띠가 나옴 (넘칠 때만)
+const scrollZones = [...document.querySelectorAll('.hand-scroll')];
+function updateScrollZones() {
+  const on = document.body.classList.contains('hand-on');
+  const el = document.scrollingElement || document.documentElement;
+  const max = el.scrollHeight - window.innerHeight;
+  for (const z of scrollZones) {
+    const dir = Number(z.dataset.dir);
+    const can = dir < 0 ? window.scrollY > 4 : window.scrollY < max - 4;
+    z.hidden = !(on && can);
+  }
+}
+window.addEventListener('scroll', updateScrollZones, { passive: true });
+window.addEventListener('resize', updateScrollZones);
+// 손가락·마우스로 띠를 눌러도 넘어감
+for (const z of scrollZones) z.addEventListener('click', () => window.scrollBy({ top: Number(z.dataset.dir) * window.innerHeight * 0.7, behavior: 'smooth' }));
+
 // ── 손으로 고르기 ──
 const handBtn = document.getElementById('hand-btn');
 const FAKE = /[?&]fakecam/.test(location.search);
@@ -362,6 +406,10 @@ hand = new HandPicker({
     burst(x, y);
     if (tile.href) goTo(tile.href); else { tile.click(); setTimeout(() => { hand.locked = false; }, 900); }
   },
+  // 넘기기 띠에 손을 올려 두면 1초에 화면 0.8장씩 스르륵
+  scroll(dir, ms) { window.scrollBy(0, dir * window.innerHeight * 0.8 * (ms / 1000)); },
+  started() { document.body.classList.add('hand-on'); updateScrollZones(); },
+  stopped() { document.body.classList.remove('hand-on'); updateScrollZones(); },
 }, { fake: FAKE });
 
 async function startHand() {
