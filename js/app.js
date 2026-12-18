@@ -105,6 +105,16 @@ GAMES.filter((g) => !g.hidden).forEach((g, i) => {
     el.append(tag);
   }
   li.append(el);
+  // 게임 소개 페이지 (/game/<id>.html): 나이·시간·하는 법. 손으로 고르기는 카드만 고르고 이건 손가락용
+  if (ready) {
+    const about = document.createElement('a');
+    about.className = 'about';
+    about.href = `/game/${g.id}.html`;
+    about.textContent = 'i';
+    about.setAttribute('aria-label', `${g.name} 소개 보기`);
+    about.title = '게임 소개';
+    li.append(about);
+  }
   list.append(li);
 });
 

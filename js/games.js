@@ -2,6 +2,7 @@
 // 포털 앱(홈 화면에 추가)에서 게임을 열 때 주소 바가 안 뜨게, 게임을 포털과 같은 주소 아래(/play/<id>/)로 엶.
 // → vercel.json 의 rewrites 에 같은 게임이 있어야 함 (새 게임을 넣으면 두 곳 다 추가). site 를 비우면 '준비 중'.
 // tag: 학습 게임 표시 (한글·숫자·영어)
+// 소개 페이지: 새 게임은 tools/game-info.mjs 에 소개 글을 적고 `node tools/make-game-pages.mjs` (game/<id>.html·sitemap.xml 다시 만듦)
 // paid: 유료판 게임 (한 번 사면 열림). 새 게임도 paid: true 로 넣고, lib/paid.mjs 와 middleware.js matcher 에도 추가
 //       → 유료 게임은 vercel.json rewrites 가 아니라 middleware.js 가 통행증을 보고 열어 줌
 export const GAMES = [
