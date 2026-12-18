@@ -103,6 +103,7 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
   icon.width = 120;
   icon.height = 120;
   icon.decoding = 'async';
+  icon.draggable = false; // 마우스로 끌 때 그림이 따로 끌려 나오지 않게
 
   const name = document.createElement('span');
   name.className = 'name';
@@ -162,6 +163,48 @@ function updateShelfArrows(sec, ul) {
 const refreshShelves = () => list.querySelectorAll('.sec').forEach((sec) => updateShelfArrows(sec, sec.querySelector('.grid')));
 window.addEventListener('resize', refreshShelves);
 setTimeout(refreshShelves, 100); setTimeout(refreshShelves, 1500);
+
+// PC 마우스로 게임팩을 잡고 옆으로 끌어 선반 밀기 (손가락은 브라우저가 알아서 밀어 줌)
+// 6px 넘게 끌었으면 놓을 때 게임이 열리지 않게 그 클릭은 버림
+let drag = null;
+list.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  const ul = e.target.closest('.grid');
+  if (!ul || ul.scrollWidth <= ul.clientWidth + 4) return;
+  drag = { ul, x: e.clientX, left: ul.scrollLeft, moved: false, id: e.pointerId };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) < 6) return;
+  if (!drag.moved) { drag.moved = true; drag.ul.classList.add('dragging'); }
+  drag.ul.scrollLeft = drag.left - dx;
+});
+const endDrag = () => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.ul.classList.remove('dragging');
+  if (d.moved) {
+    const eat = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    window.addEventListener('click', eat, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener('click', eat, { capture: true }), 50);
+  }
+};
+// 링크·그림을 브라우저가 따로 끌어 가지 않게 (그러면 끌기가 중간에 끊김)
+list.addEventListener('dragstart', (e) => e.preventDefault());
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+// 마우스 휠: 선반 위에서 위아래로 굴리면 선반이 옆으로 (끝에 닿으면 화면이 위아래로)
+list.addEventListener('wheel', (e) => {
+  const ul = e.target.closest('.grid');
+  if (!ul || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = ul.scrollWidth - ul.clientWidth;
+  if (max <= 4) return;
+  if ((e.deltaY > 0 && ul.scrollLeft < max - 1) || (e.deltaY < 0 && ul.scrollLeft > 1)) {
+    e.preventDefault();
+    ul.scrollLeft += e.deltaY;
+  }
+}, { passive: false });
 
 // 게임 고르기: 잠긴 게임은 사기 창, 아니면 크게 열리는 화면 → [시작!] 누르면 이동
 function choose(g, tile) {

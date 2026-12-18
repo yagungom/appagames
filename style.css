@@ -136,6 +136,9 @@ body {
   overscroll-behavior-x: contain;
 }
 .grid::-webkit-scrollbar { display: none; }
+/* 마우스로 끌 때: 손 모양 + 끄는 동안 칸에 딱 붙지 않게 */
+.grid.dragging { cursor: grabbing; scroll-snap-type: none; }
+.grid.dragging .tile { cursor: grabbing; }
 .grid > li { scroll-snap-align: center; }
 /* 가운데 정렬은 안 넘칠 때만 (넘칠 때 justify-content:center 면 왼쪽 끝이 잘려 안 보임) */
 .grid > li:first-child { margin-left: auto; }
