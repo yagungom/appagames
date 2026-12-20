@@ -1,0 +1,21 @@
+# 무브잼 SNS 자동 운영
+
+GPT 팀원이 쓰고 → Claude 팀장이 검수하고 → 정해진 시간에 자동으로 올라간다.
+
+| 단계 | 누가 | 언제(한국 시간) | 무엇 |
+| --- | --- | --- | --- |
+| 초안 | GPT (`sns-draft` 작업) | 일요일 19:03 | 지난 글 숫자를 보고 다음 주 글 초안을 `sns-queue` 브랜치에 넣음 |
+| 검수 | Claude 팀장 (예약 작업) | 일요일 21시쯤 | `review.md` 순서대로 고치고 승인 |
+| 발행 | `sns-publish` 작업 | 30분마다 확인 | 승인된 글을 시간 맞춰 올리고 링크 답글까지 |
+| 토큰 | `sns-token` 작업 | 월요일 12:41 | 스레드 토큰 연장 |
+
+- 규칙: `guide.md`(공통), `channels/<채널>.md`(채널별 지시문), 설정: `config.json`
+- 큐: `sns-queue` 브랜치 `queue/<채널>/<날짜>-<번호>.json`. 상태 draft → approved → published (또는 rejected·missed·failed)
+- 채널은 하나씩 연다: 스레드(지금) → 네이버 블로그(2027-01-04) → 인스타그램(2027-01-18)
+- 이번 주에 GPT 에게 알려줄 게 있으면 Actions 의 「SNS 초안 (GPT)」을 직접 실행하면서 notes 칸에 적는다
+
+## 처음 한 번 형이 할 일 (저장소 Settings → Secrets and variables → Actions)
+1. `OPENAI_API_KEY`: OpenAI API 키
+2. `THREADS_TOKEN`: Meta 개발자 앱(Threads 사용 사례)에서 형 계정을 테스터로 넣고 `threads_basic`·`threads_content_publish`·`threads_manage_insights` 권한으로 만든 장기 토큰
+3. `SECRETS_PAT`: 이 저장소 Secrets 쓰기 권한만 준 fine-grained 토큰 (토큰 자동 연장용)
+4. (선택) Variables 에 `OPENAI_MODEL` 로 모델 바꾸기, `SNS_PAUSED=true` 로 전체 멈춤

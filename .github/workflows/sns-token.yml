@@ -1,0 +1,27 @@
+# 스레드 토큰(60일짜리)을 매주 연장하고 저장소 비밀값을 새 토큰으로 바꿈
+# SECRETS_PAT: 이 저장소 Secrets 쓰기 권한만 있는 fine-grained 토큰
+name: SNS 토큰 연장
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: r
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node tools/sns/threads.mjs refresh
+      - name: 비밀값 바꾸기
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          NEW: ${{ steps.r.outputs.token }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::SECRETS_PAT 이 없어 새 토큰을 저장하지 못함"; exit 0; fi
+          printf '%s' "$NEW" | gh secret set THREADS_TOKEN -R "$GITHUB_REPOSITORY"

@@ -1,0 +1,34 @@
+# 팀장 검수를 거친 글 중 올릴 시간이 된 것을 올림 (30분마다 확인)
+name: SNS 발행
+on:
+  schedule:
+    - cron: '20,50 * * * *'
+  workflow_dispatch:
+concurrency: sns-queue
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: sns-queue, path: q }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 스레드에 올리기
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          SNS_PAUSED: ${{ vars.SNS_PAUSED }}
+          QUEUE_DIR: q/queue
+        run: node tools/sns/threads.mjs publish
+      - name: 결과 저장
+        if: always()
+        working-directory: q
+        run: |
+          git config user.name yagungom
+          git config user.email 165270616+yagungom@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "SNS 발행 결과"
+          git push

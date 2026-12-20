@@ -151,5 +151,10 @@
       "source": "/api/game",
       "destination": "https://mukrok.vercel.app/api/game"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "sns-queue": false
+    }
+  }
 }
