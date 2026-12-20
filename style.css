@@ -499,3 +499,68 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .launch-rays, .launch-icon, .launch-go { animation: none; }
 }
+
+/* 아래로 내리면 나오는 소개·게임 목록·자주 묻는 질문 (index.html seo:about, tools/seo.mjs)
+   첫 화면(선반)은 그대로 두고 그 밑에. 같은 장난감 말투: 크림색 종이 + 굵은 테두리 + 번지지 않는 그림자, 전부 가운데 정렬 */
+.intro {
+  position: relative; z-index: 1;
+  padding: clamp(28px, 6vh, 64px) max(16px, env(safe-area-inset-right)) calc(40px + var(--bar-h)) max(16px, env(safe-area-inset-left));
+  text-align: center; user-select: text; -webkit-user-select: text;
+}
+.intro-in { max-width: 880px; margin: 0 auto; }
+.intro-h {
+  display: inline-block; margin: clamp(26px, 5vh, 44px) 0 14px;
+  font-size: clamp(20px, 3.4vw, 30px); font-weight: 900; letter-spacing: -.02em;
+  background: var(--ink); color: var(--cream); padding: .18em .8em .24em; border-radius: .5em;
+  box-shadow: 0 .14em 0 rgba(15, 25, 70, .35);
+}
+.intro-h:first-child { margin-top: 0; }
+.intro-lead {
+  margin: 0 auto 18px; max-width: 40em; padding: 16px 22px;
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink);
+  font-size: clamp(16px, 2.1vw, 20px); font-weight: 700; line-height: 1.6; word-break: keep-all;
+}
+.intro-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.intro-points li {
+  flex: 1 1 220px; max-width: 280px; padding: 12px 14px;
+  background: var(--sun); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink);
+  display: flex; flex-direction: column; gap: 4px; word-break: keep-all;
+}
+.intro-points strong { font-size: 18px; font-weight: 900; }
+.intro-points span { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.intro-sec { margin: 18px 0 10px; font-size: clamp(17px, 2.4vw, 22px); font-weight: 900; color: var(--cream); text-shadow: 0 2px 0 var(--ink); }
+.intro-sec small { font-size: .7em; font-weight: 700; opacity: .9; margin-left: .3em; }
+.intro-games { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.intro-games li { flex: 0 1 260px; }
+.intro-games a {
+  display: flex; align-items: center; gap: 12px; height: 100%; padding: 10px 14px 10px 10px; text-align: left;
+  background: var(--cream); color: var(--ink); text-decoration: none;
+  border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--body, var(--ink));
+  transition: transform .15s;
+}
+.intro-games a:hover, .intro-games a:focus-visible { transform: translateY(-3px); }
+.intro-games img { width: 56px; height: 56px; border-radius: 22%; flex: none; border: 2px solid var(--ink); }
+.intro-games span { display: flex; flex-direction: column; min-width: 0; }
+.intro-games strong { font-size: 17px; font-weight: 900; line-height: 1.3; word-break: keep-all; }
+.intro-games small { font-size: 13.5px; font-weight: 700; color: #5b5f7a; line-height: 1.35; }
+.intro-more { margin: 16px 0 0; }
+.intro-more a, .intro-foot a { color: var(--cream); font-weight: 900; text-shadow: 0 2px 0 var(--ink); }
+.faq { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 0 auto; }
+.faq details {
+  background: var(--cream); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink);
+  overflow: hidden;
+}
+.faq summary {
+  cursor: pointer; list-style: none; padding: 13px 44px; position: relative;
+  font-size: clamp(16px, 2vw, 19px); font-weight: 900; word-break: keep-all;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; line-height: 21px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink);
+  font-size: 18px; transition: transform .2s;
+}
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { margin: 0; padding: 0 20px 16px; font-size: 16px; font-weight: 700; line-height: 1.65; word-break: keep-all; color: #3a3f63; }
+.intro-foot { margin: 28px 0 0; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .intro-games a, .faq summary::after { transition: none; } }
