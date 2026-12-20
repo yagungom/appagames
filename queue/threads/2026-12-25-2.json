@@ -1,0 +1,18 @@
+{
+  "channel": "threads",
+  "kind": "게임 하나 소개",
+  "publish_at": "2026-12-25T21:30:00+09:00",
+  "status": "draft",
+  "text": "크리스마스에 거실에서 새가 되어 보는 건 어떰?\n두 팔을 올렸다 내리면 날아오름.\n비행기처럼 팔을 벌려 한쪽을 내리면 그쪽으로 돌아감.\n하늘에 있는 고리를 지나가면 점수.\n푸덕! 새가 되어. 3살부터, 폰 카메라로 한두 명이 놀 수 있음.\n오늘 집에서 애들이랑 뭐 하고 놂?",
+  "reply_text": "두 팔로 날아다니는 게임은 여기. https://appagames.vercel.app/game/pudeok.html",
+  "topic_tag": "육아",
+  "image_url": "",
+  "game_id": "pudeok",
+  "writer": {
+    "by": "chatgpt-예약작업",
+    "at": "2026-12-20T23:29:25+09:00",
+    "note": "크리스마스 실내 몸놀이 맥락에 맞춰 푸덕! 새가 되어의 조작법 세 줄, 권장 연령·인원을 소개. game-info.mjs 확인. 게임 화면에서 고리를 통과하는 실제 짧은 녹화나 뒷모습 촬영 권장."
+  },
+  "review": null,
+  "result": null
+}
