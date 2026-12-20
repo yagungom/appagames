@@ -18,6 +18,8 @@
 <body>
   <!-- 움직이는 배경: 게임 무늬가 비스듬히 흘러감 -->
   <div class="wall" aria-hidden="true"></div>
+  <!-- 장난감 가게 차양: 줄무늬 천 + 물결 끝단이 바람에 살랑 (게임팩 가게 느낌) -->
+  <div class="awning" aria-hidden="true"></div>
   <button type="button" class="hand-btn" id="hand-btn" aria-pressed="false">✋ 손으로 고르기</button>
 
   <main class="portal">
@@ -51,6 +53,8 @@
   <!-- 손으로 고르기 중 화면이 넘치면 위·아래 끝에 나오는 넘기기 띠. 손을 올려 두면 스르륵 넘어감 -->
   <button type="button" class="hand-scroll up" data-dir="-1" hidden aria-label="위로 넘기기">▲ 위로</button>
   <button type="button" class="hand-scroll down" data-dir="1" hidden aria-label="아래로 넘기기">▼ 아래로</button>
+  <!-- 폰: 선반이 화면 아래로 넘치면 '아래에 더 있어요' 알림. 조금 내리면 사라짐 -->
+  <button type="button" class="more-below" id="more-below" hidden>아래에 게임이 더 있어요 ▼</button>
 
   <!-- 나중에 앱에서 하단 바(광고 등)를 넣을 자리. 지금은 비어 있고 높이 0 -->
   <footer class="bottom-bar" id="bottom-bar" hidden></footer>
