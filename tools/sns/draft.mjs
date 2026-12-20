@@ -8,7 +8,10 @@ import { INFO } from '../game-info.mjs';
 import { config, QUEUE, paused, readText, listPosts, savePost, nextMonday, ymd, slotTime } from './lib.mjs';
 
 const KEY = process.env.OPENAI_API_KEY;
-if (!KEY) throw new Error('OPENAI_API_KEY 가 없음');
+if (!KEY) {
+  console.log('::warning::OPENAI_API_KEY 가 아직 없어 건너뜀');
+  process.exit(0);
+}
 if (paused()) {
   console.log('일시정지 상태라 초안을 쓰지 않음');
   process.exit(0);

@@ -9,7 +9,10 @@ const TOKEN = process.env.THREADS_TOKEN;
 const USER = process.env.THREADS_USER_ID || 'me';
 const LATE_LIMIT = 6 * 3600 * 1000; // 6시간 넘게 늦으면 올리지 않고 missed
 
-if (!TOKEN) throw new Error('THREADS_TOKEN 이 없음');
+if (!TOKEN) {
+  console.log('::warning::THREADS_TOKEN 이 아직 없어 건너뜀');
+  process.exit(0);
+}
 
 async function call(method, path, params = {}) {
   const url = new URL(`${API}/${path}`);
