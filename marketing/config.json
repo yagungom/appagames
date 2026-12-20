@@ -2,18 +2,53 @@
   "paused": false,
   "timezone": "Asia/Seoul",
   "model": "gpt-6.3-astra",
-  "fallbackModels": ["gpt-6-astra", "gpt-6-luna"],
+  "fallbackModels": [
+    "gpt-6-astra",
+    "gpt-6-luna"
+  ],
   "channels": {
     "threads": {
       "enabled": true,
       "slots": [
-        { "weekday": 1, "time": "21:30", "kind": "만드는 이야기" },
-        { "weekday": 3, "time": "21:30", "kind": "아이와 노는 장면" },
-        { "weekday": 5, "time": "21:30", "kind": "게임 하나 소개" }
+        {
+          "weekday": 1,
+          "time": "21:30",
+          "kind": "만드는 이야기"
+        },
+        {
+          "weekday": 3,
+          "time": "21:30",
+          "kind": "아이와 노는 장면"
+        },
+        {
+          "weekday": 5,
+          "time": "21:30",
+          "kind": "게임 하나 소개"
+        }
       ],
       "topicTag": "육아"
     },
-    "naverBlog": { "enabled": false, "start": "2027-01-04" },
-    "instagram": { "enabled": false, "start": "2027-01-18" }
+    "naverBlog": {
+      "enabled": false,
+      "start": "2027-01-04"
+    },
+    "instagram": {
+      "enabled": false,
+      "start": "2027-01-18"
+    }
+  },
+  "keywords": {
+    "seeds": [
+      "아이 실내놀이",
+      "집콕놀이",
+      "한글 놀이",
+      "유아 영어 놀이",
+      "시계 보기 공부",
+      "아이 몸놀이",
+      "가족 게임",
+      "층간소음 없는 놀이",
+      "유아 교육 게임",
+      "크리스마스 가족 놀이"
+    ]
   }
 }

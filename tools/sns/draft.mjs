@@ -2,7 +2,8 @@
 // 사용: OPENAI_API_KEY=... QUEUE_DIR=queue node tools/sns/draft.mjs
 // 초안은 Claude 팀장이 검수해서 status 를 approved 로 바꿔야만 올라감.
 import { join } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { GAMES } from '../../js/games.js';
 import { INFO } from '../game-info.mjs';
 import { config, QUEUE, paused, readText, listPosts, savePost, nextMonday, ymd, slotTime } from './lib.mjs';
@@ -82,6 +83,8 @@ async function askAny(instructions, input) {
 }
 
 const monday = nextMonday();
+const kwFile = join(dirname(QUEUE), 'keywords', 'latest.json');
+const keywords = existsSync(kwFile) ? JSON.parse(readFileSync(kwFile, 'utf8')) : null;
 
 for (const [channel, ch] of Object.entries(config.channels)) {
   if (!ch.enabled || !ch.slots) continue;
@@ -98,6 +101,7 @@ for (const [channel, ch] of Object.entries(config.channels)) {
     slots,
     games,
     recent_posts_with_metrics: past,
+    naver_keywords: keywords,
     owner_notes: process.env.OWNER_NOTES || '',
   });
 

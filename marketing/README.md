@@ -4,6 +4,7 @@ GPT 팀원이 쓰고 → Claude 팀장이 검수하고 → 정해진 시간에 �
 
 | 단계 | 누가 | 언제(한국 시간) | 무엇 |
 | --- | --- | --- | --- |
+| 키워드 | `sns-draft` 작업 | 일요일 19:03 | 네이버 데이터랩 추세·검색광고 월간 검색량을 모음 (sns-queue 의 keywords/latest.json) |
 | 초안 | GPT (`sns-draft` 작업) | 일요일 19:03 | 지난 글 숫자를 보고 다음 주 글 초안을 `sns-queue` 브랜치에 넣음 |
 | 검수 | Claude 팀장 (예약 작업) | 일요일 21시쯤 | `review.md` 순서대로 고치고 승인 |
 | 발행 | `sns-publish` 작업 | 30분마다 확인 | 승인된 글을 시간 맞춰 올리고 링크 답글까지 |
@@ -18,4 +19,5 @@ GPT 팀원이 쓰고 → Claude 팀장이 검수하고 → 정해진 시간에 �
 1. `OPENAI_API_KEY`: OpenAI API 키
 2. `THREADS_TOKEN`: Meta 개발자 앱(Threads 사용 사례)에서 형 계정을 테스터로 넣고 `threads_basic`·`threads_content_publish`·`threads_manage_insights` 권한으로 만든 장기 토큰
 3. `SECRETS_PAT`: 이 저장소 Secrets 쓰기 권한만 준 fine-grained 토큰 (토큰 자동 연장용)
-4. (선택) Variables 에 `OPENAI_MODEL` 로 모델 바꾸기, `SNS_PAUSED=true` 로 전체 멈춤
+4. (선택, 블로그 전에) 키워드 조사용: `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET`(네이버 개발자센터, 데이터랩 검색어트렌드), `NAVER_AD_API_KEY`·`NAVER_AD_SECRET`·`NAVER_AD_CUSTOMER_ID`(네이버 검색광고 → 도구 → API 사용 관리). 없으면 이 단계만 건너뜀
+5. (선택) Variables 에 `OPENAI_MODEL` 로 모델 바꾸기, `SNS_PAUSED=true` 로 전체 멈춤

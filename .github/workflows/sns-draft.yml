@@ -29,6 +29,15 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           QUEUE_DIR: q/queue
         run: node tools/sns/threads.mjs metrics
+      - name: 키워드 조사 (네이버)
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          QUEUE_DIR: q/queue
+        run: node tools/sns/keywords.mjs
       - name: 초안 쓰기
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
