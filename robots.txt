@@ -1,4 +1,26 @@
+# 무브잼 MoveJam — node tools/make-game-pages.mjs 가 만듦 (AI 로봇 목록은 tools/seo.mjs)
+# 검색 로봇과 AI 검색 로봇 모두 환영해요. 게임 화면(/play/)·관리(/admin.html)·서버(/api/)만 빼고
+# 사이트 요약은 /llms.txt
+
 User-agent: *
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /play/
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Yeti
+User-agent: Daumoa
+User-agent: Bingbot
+Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /play/
