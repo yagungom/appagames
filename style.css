@@ -36,10 +36,36 @@ body {
 }
 @keyframes wall-move { to { transform: translate(180px, 180px); } }
 
+/* 장난감 가게 차양: 빨강·크림 줄무늬 천 + 아래 끝은 반달 물결. 끝단만 바람에 살랑
+   (header.design 의 KAZAN 가게 머리처럼 납작한 색 + 물결 끝단. 그라데이션·반투명 없이) */
+:root {
+  --aw: clamp(26px, 2.6vw, 50px);              /* 줄무늬 한 칸 = 반달 하나 너비 */
+  --ah: clamp(8px, 1.2vh, 16px);               /* 천 윗부분 높이 */
+  --awn: calc(var(--ah) + var(--aw) / 2 + 4px); /* 차양 전체 높이 (선반 크기 계산에도 씀) */
+  --stripes: repeating-linear-gradient(90deg, #e5484d 0 var(--aw), var(--cream) 0 calc(var(--aw) * 2));
+}
+.awning {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 1; pointer-events: none;
+  height: calc(var(--awn) + env(safe-area-inset-top));
+  filter: drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 7px 0 rgba(15, 25, 70, .22)); /* 굵은 테두리 + 번지지 않는 그림자 */
+}
+.awning::before, .awning::after { content: ""; position: absolute; left: 0; right: 0; background: var(--stripes); }
+.awning::before { top: 0; height: calc(var(--ah) + env(safe-area-inset-top)); border-top: 4px solid var(--ink); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12); }
+.awning::after {
+  top: calc(var(--ah) + env(safe-area-inset-top) + 4px - 1px); height: calc(var(--aw) / 2 + 1px);
+  -webkit-mask: radial-gradient(circle at 50% 0, #000 calc(var(--aw) / 2 - 1px), transparent calc(var(--aw) / 2)) 0 0 / var(--aw) 100% repeat-x;
+  mask: radial-gradient(circle at 50% 0, #000 calc(var(--aw) / 2 - 1px), transparent calc(var(--aw) / 2)) 0 0 / var(--aw) 100% repeat-x;
+  transform-origin: top; animation: awn-sway 3.8s ease-in-out infinite;
+}
+@keyframes awn-sway {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50% { transform: scaleY(1.14) skewX(3deg); }
+}
+
 .portal {
   position: relative; z-index: 1;
   min-height: calc(100svh - var(--bar-h));
-  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+  padding: calc(var(--awn) + max(4px, env(safe-area-inset-top))) max(16px, env(safe-area-inset-right))
            12px max(16px, env(safe-area-inset-left));
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(8px, 2.2vh, 22px);
@@ -99,7 +125,7 @@ body {
   --lip: clamp(8px, 1vw, 16px);        /* 선반이 게임팩보다 양옆으로 나온 만큼 */
   /* 게임팩 너비: 높이로 두 선반 + 너비로 '몸으로' 6개 중 작은 쪽 */
   --tw: max(100px, min(
-    calc((100svh - var(--bar-h) - 176px - 2 * (var(--sec-head) * 1.5 + var(--board) * 1.8 + 14px) - 2 * var(--gap)) / 2 * 0.72),
+    calc((100svh - var(--bar-h) - var(--awn) - 168px - 2 * (var(--sec-head) * 1.5 + var(--board) * 1.8 + 14px) - 2 * var(--gap)) / 2 * 0.72),
     calc((100vw - 64px - 5 * var(--gap) - 2 * var(--lip)) / 6),
     240px));
 }
@@ -207,6 +233,10 @@ body {
 .tile.hand-focus .icon, .tile:hover .icon, .tile:focus-visible .icon { animation: wiggle .5s ease-in-out infinite alternate; }
 @keyframes wiggle { from { transform: rotate(-4deg) scale(1.04); } to { transform: rotate(4deg) scale(1.04); } }
 .tile.soon.hand-focus, .tile.soon:hover { --lift: -3%; }
+/* 고른 게임팩 양옆은 살짝 비켜서며 기울어짐 (과자 봉지가 서로 기대 선 YUMA PACK 처럼). 바닥을 축으로 */
+.tile { transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), rotate .4s cubic-bezier(.2, 1.4, .4, 1), translate .4s cubic-bezier(.2, 1.4, .4, 1); }
+.grid > li:has(+ li > .tile:is(:hover, .hand-focus, :focus-visible)) > .tile { rotate: -5deg; translate: -5% 0; }
+.grid > li:has(> .tile:is(:hover, .hand-focus, :focus-visible)) + li > .tile { rotate: 5deg; translate: 5% 0; }
 .glare { display: none; }
 .tile:focus-visible { outline: none; }
 .tile.press, .tile:active { --lift: 0px; transition-duration: .08s; }
@@ -263,7 +293,9 @@ body {
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 4;
   height: var(--bar-h); padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(255, 255, 255, .95);
+  /* 광고가 아직 안 채워져도 흰 띠로 비어 보이지 않게: 선반과 같은 나무 계산대 */
+  background: linear-gradient(var(--birch) 0 30%, var(--birch-edge) 30% 100%);
+  border-top: 3px solid var(--ink);
 }
 
 /* 안내 */
@@ -370,7 +402,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .tile .icon { animation: none !important; }
-  .wall, .tile.hop { animation: none; }
+  .wall, .tile.hop, .awning::after, .more-below { animation: none; }
+  .tile { rotate: none !important; translate: none !important; }
   .logo .ch, .logo .c3::after, .logo .speed i { animation: none; }
   .grid > li, .glare::after { animation: none; }
   .tile { transform: none; }
@@ -427,6 +460,18 @@ body {
   transition: background .15s, transform .15s;
 }
 .hand-scroll[hidden] { display: none; }
+/* 폰: 선반이 아래로 넘칠 때 '아래에 더 있어요' (header.design 의 'Scroll to spill the snacks' 처럼) */
+.more-below {
+  position: fixed; left: 50%; bottom: calc(var(--bar-h) + max(14px, env(safe-area-inset-bottom))); z-index: 5;
+  transform: translateX(-50%);
+  padding: .5em 1.1em; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-weight: 900; font-size: clamp(13px, 3.6vw, 17px);
+  background: var(--sun); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+  animation: more-bob 1.2s ease-in-out infinite;
+}
+.more-below[hidden] { display: none; }
+@keyframes more-bob { 50% { transform: translateX(-50%) translateY(5px); } }
+.launching .more-below, .hand-on .more-below { display: none; }
 .hand-scroll.up { top: max(8px, env(safe-area-inset-top)); }
 .hand-scroll.down { bottom: calc(var(--bar-h) + max(8px, env(safe-area-inset-bottom))); }
 .hand-scroll.active { background: var(--sun); color: var(--ink); border-style: solid; transform: translateX(-50%) scale(1.05); }

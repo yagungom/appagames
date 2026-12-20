@@ -457,6 +457,24 @@ window.addEventListener('resize', updateScrollZones);
 // 손가락·마우스로 띠를 눌러도 넘어감
 for (const z of scrollZones) z.addEventListener('click', () => window.scrollBy({ top: Number(z.dataset.dir) * window.innerHeight * 0.7, behavior: 'smooth' }));
 
+// 폰: 마지막 선반이 화면 아래로 잘리면 '아래에 게임이 더 있어요'. 한 번 내려 보면 다시 안 나옴
+const moreBelow = document.getElementById('more-below');
+let moreSeen = false;
+function updateMoreBelow() {
+  const last = list.querySelector('.sec:last-of-type');
+  if (!moreBelow || !last) return;
+  if (window.scrollY > 30) moreSeen = true;
+  const cut = last.getBoundingClientRect().bottom > window.innerHeight - 10;
+  moreBelow.hidden = moreSeen || !cut;
+}
+window.addEventListener('scroll', updateMoreBelow, { passive: true });
+window.addEventListener('resize', updateMoreBelow);
+setTimeout(updateMoreBelow, 900); // 게임팩이 선반에 떨어져 자리 잡은 뒤
+moreBelow?.addEventListener('click', () => {
+  moreSeen = true; moreBelow.hidden = true;
+  list.querySelector('.sec:last-of-type')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'end' });
+});
+
 // ── 손으로 고르기 ──
 const handBtn = document.getElementById('hand-btn');
 const FAKE = /[?&]fakecam/.test(location.search);
