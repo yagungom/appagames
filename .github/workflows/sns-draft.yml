@@ -1,0 +1,47 @@
+# GPT 팀원이 다음 주 SNS 글 초안을 씀 (매주 일요일 저녁 7시, 한국 시간)
+# 초안은 sns-queue 브랜치 queue/<채널>/ 에 status: draft 로 들어가고, Claude 팀장이 검수해야 올라감
+name: SNS 초안 (GPT)
+on:
+  schedule:
+    - cron: '3 10 * * 0'
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: '이번 주 GPT 에게 알려줄 것 (새 게임, 아이가 한 말 등)'
+        required: false
+concurrency: sns-queue
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      HAS_THREADS: ${{ secrets.THREADS_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: sns-queue, path: queue }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 지난 글 숫자 모으기
+        if: env.HAS_THREADS == 'true'
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          QUEUE_DIR: queue
+        run: node tools/sns/threads.mjs metrics
+      - name: 초안 쓰기
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          SNS_PAUSED: ${{ vars.SNS_PAUSED }}
+          OWNER_NOTES: ${{ inputs.notes }}
+          QUEUE_DIR: queue
+        run: node tools/sns/draft.mjs
+      - name: 큐에 저장
+        working-directory: queue
+        run: |
+          git config user.name yagungom
+          git config user.email 165270616+yagungom@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "GPT 초안: 다음 주 SNS 글"
+          git push
