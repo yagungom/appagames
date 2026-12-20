@@ -20,14 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: sns-queue, path: queue }
+        with: { ref: sns-queue, path: q }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: 지난 글 숫자 모으기
         if: env.HAS_THREADS == 'true'
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          QUEUE_DIR: queue
+          QUEUE_DIR: q/queue
         run: node tools/sns/threads.mjs metrics
       - name: 초안 쓰기
         env:
@@ -35,10 +35,10 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           SNS_PAUSED: ${{ vars.SNS_PAUSED }}
           OWNER_NOTES: ${{ inputs.notes }}
-          QUEUE_DIR: queue
+          QUEUE_DIR: q/queue
         run: node tools/sns/draft.mjs
       - name: 큐에 저장
-        working-directory: queue
+        working-directory: q
         run: |
           git config user.name yagungom
           git config user.email 165270616+yagungom@users.noreply.github.com

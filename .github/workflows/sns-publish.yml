@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: sns-queue, path: queue }
+        with: { ref: sns-queue, path: q }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: 스레드에 올리기
@@ -21,11 +21,11 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           SNS_PAUSED: ${{ vars.SNS_PAUSED }}
-          QUEUE_DIR: queue
+          QUEUE_DIR: q/queue
         run: node tools/sns/threads.mjs publish
       - name: 결과 저장
         if: always()
-        working-directory: queue
+        working-directory: q
         run: |
           git config user.name yagungom
           git config user.email 165270616+yagungom@users.noreply.github.com
