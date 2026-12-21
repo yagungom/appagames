@@ -19,5 +19,5 @@ GPT 팀원(형 컴퓨터의 ChatGPT 앱 예약 작업)이 쓰고 → Claude 팀�
 1. ChatGPT 앱에서 appagames 폴더로 예약 작업 만들기: 매주 일요일 19:30, 프롬프트 "marketing/codex-task.md 대로 해". git push 가 되도록 네트워크 허용 권한 필요 (OpenAI API 키 방식은 안 씀. 넣으면 GitHub 작업이 대신 씀)
 2. `THREADS_TOKEN`: Meta 개발자 앱(Threads 사용 사례)에서 형 계정을 테스터로 넣고 `threads_basic`·`threads_content_publish`·`threads_manage_insights` 권한으로 만든 장기 토큰
 3. `SECRETS_PAT`: 이 저장소 Secrets 쓰기 권한만 준 fine-grained 토큰 (토큰 자동 연장용)
-4. (선택, 블로그 전에) 키워드 조사용: `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET`(네이버 개발자센터, 데이터랩 검색어트렌드), `NAVER_AD_API_KEY`·`NAVER_AD_SECRET`·`NAVER_AD_CUSTOMER_ID`(네이버 검색광고 → 도구 → API 사용 관리). 없으면 이 단계만 건너뜀
+4. (선택, 블로그 전에) 키워드 조사용: `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET`(네이버 클라우드 콘솔 → NAVER API HUB → 검색어 트렌드. 개발자센터 데이터랩은 2026-07-31부터 새 신청 막힘), `NAVER_AD_API_KEY`·`NAVER_AD_SECRET`·`NAVER_AD_CUSTOMER_ID`(네이버 검색광고 → 도구 → API 사용 관리). 없으면 이 단계만 건너뜀
 5. (선택) Variables 에 `OPENAI_MODEL` 로 모델 바꾸기, `SNS_PAUSED=true` 로 전체 멈춤
