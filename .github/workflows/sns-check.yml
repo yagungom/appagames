@@ -1,4 +1,4 @@
-# 스레드 토큰·SECRETS_PAT 이 제대로 들어갔는지 확인 (Actions → SNS 연결 확인 → Run workflow). 글은 안 올리고 비밀값도 안 바꿈
+# 스레드 토큰·SECRETS_PAT·네이버 키가 제대로 들어갔는지 확인 (Actions → SNS 연결 확인 → Run workflow). 글은 안 올리고 비밀값도 안 바꿈
 name: SNS 연결 확인
 on:
   workflow_dispatch:
@@ -27,3 +27,15 @@ jobs:
           else
             echo "::error::SECRETS_PAT 권한 부족: appagames 선택 + Secrets Read and write 인지 확인"; exit 1
           fi
+      - name: 네이버 키워드 (검색어 트렌드·검색광고)
+        if: always()
+        env:
+          QUEUE_DIR: /tmp/q/queue
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          NAVER_AD_API_KEY: ${{ secrets.NAVER_AD_API_KEY }}
+          NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+        run: |
+          node tools/sns/keywords.mjs
+          node -e "const k=require('/tmp/q/keywords/latest.json');console.log('검색어 트렌드:',k.trends?k.trends.length+'개':'없음');console.log('검색광고 검색량:',k.volumes?k.volumes.length+'개':'없음');for(const t of (k.trends||[]).slice(0,5))console.log(' ',t.keyword,t.recent,t.change)"
