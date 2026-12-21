@@ -22,6 +22,7 @@ export const GAMES = [
   { id: 'ganada', group: 'learn', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
   { id: 'kokkok', group: 'learn', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
   { id: 'tiktak', group: 'learn', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
+  { id: 'kkakkung', group: 'body', name: '까꿍! 숲속 친구', desc: '가렸다가 짠!', color: 'leaf', site: 'https://kkakkung-bice.vercel.app/', paid: true },
   { id: 'bungeo', group: 'phone', name: '맛있는 붕어빵', desc: '접고 뒤집어 굽기', color: 'brown', site: 'https://bungeosaseyo.vercel.app/', paid: true },
   // 숨은 게임: 목록에 안 보이고, 제목 '무브잼'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
   { id: 'mukrok', name: '묵록', desc: '아빠들을 위한 수묵 액션 RPG', color: 'ink', site: 'https://mukrok.vercel.app/', hidden: true },
