@@ -12,6 +12,7 @@ body.info-page {
 .c-yellow { --edge: #f0a500; } .c-green { --edge: #2d6a4f; } .c-blue { --edge: #0077b6; }
 .c-red { --edge: #d62828; } .c-pink { --edge: #c9184a; } .c-sky { --edge: #4895ef; }
 .c-orange { --edge: #f77f00; } .c-purple { --edge: #7b2cbf; } .c-teal { --edge: #2a9d8f; }
+.c-brown { --edge: #9c6630; } .c-leaf { --edge: #4f8f1f; }
 
 a { color: inherit; }
 .crumbs, .foot { max-width: 820px; margin: 0 auto; color: #fff; font-size: 15px; }
