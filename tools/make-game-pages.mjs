@@ -14,7 +14,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const games = GAMES.filter((g) => !g.hidden && g.site);
-for (const g of games) if (!INFO[g.id]) throw new Error(`tools/game-info.mjs 에 ${g.id} 소개가 없어요`);
+for (const g of games) {
+  if (!INFO[g.id]) throw new Error(`tools/game-info.mjs 에 ${g.id} 소개가 없어요`);
+  if (!INFO[g.id].play?.length) throw new Error(`tools/game-info.mjs ${g.id} 에 play(혼자·여럿)가 없어요`);
+}
 
 // 구조화 데이터(JSON-LD). 실행되는 스크립트가 아니라 검색 로봇이 읽는 글이라 CSP(script-src 'self')에 걸리지 않음
 const jsonld = (data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
@@ -61,7 +64,7 @@ function gamePage(g) {
         '@type': 'VideoGame', name: g.name, url: pageUrl(g), description: i.summary,
         image: `${SITE}/art/icons/${g.id}.png`, inLanguage: 'ko',
         genre: [kind, ...(g.tag ? [`${g.tag} 교육`] : [])], gamePlatform: ['웹 브라우저', 'Android', 'iOS'],
-        playMode: /둘|명|가족/.test(i.players) ? 'MultiPlayer' : 'SinglePlayer',
+        playMode: i.play.map((m) => (m === '혼자' ? 'https://schema.org/SinglePlayer' : 'https://schema.org/MultiPlayer')),
         audience: { '@type': 'PeopleAudience', suggestedMinAge: minAge(i.age) },
         isAccessibleForFree: !g.paid,
         ...(i.learn ? { teaches: i.learn } : {}),
@@ -193,11 +196,11 @@ mkdirSync(join(ROOT, 'game'), { recursive: true });
 for (const g of games) writeFileSync(join(ROOT, 'game', `${g.id}.html`), gamePage(g));
 writeFileSync(join(ROOT, 'game', 'index.html'), indexPage());
 
-const today = new Date().toISOString().slice(0, 10);
+// lastmod 는 넣지 않음: 실행할 때마다 오늘 날짜로 바뀌면 실제 고친 날과 달라져 검색엔진이 믿지 않음 (선택 항목)
 const urls = ['/', '/game/', ...games.map((g) => `/game/${g.id}.html`)];
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 
