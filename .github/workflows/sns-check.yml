@@ -1,4 +1,4 @@
-# 스레드 토큰이 제대로 들어갔는지 확인 (Actions → SNS 연결 확인 → Run workflow). 글은 안 올림
+# 스레드 토큰·SECRETS_PAT 이 제대로 들어갔는지 확인 (Actions → SNS 연결 확인 → Run workflow). 글은 안 올리고 비밀값도 안 바꿈
 name: SNS 연결 확인
 on:
   workflow_dispatch:
@@ -11,6 +11,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - env:
+      - name: 스레드 토큰
+        env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
         run: node tools/sns/threads.mjs check
+      - name: SECRETS_PAT (토큰 자동 연장용)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::SECRETS_PAT 이 아직 없음"; exit 1; fi
+          # 비밀값 암호화 키 읽기 = Secrets 권한 있는지 확인(아무것도 안 바꿈)
+          if gh api "repos/$GITHUB_REPOSITORY/actions/secrets/public-key" --jq .key_id >/dev/null; then
+            echo "SECRETS_PAT 정상: 이 저장소 Secrets 권한 있음"
+          else
+            echo "::error::SECRETS_PAT 권한 부족: appagames 선택 + Secrets Read and write 인지 확인"; exit 1
+          fi
