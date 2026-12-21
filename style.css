@@ -275,7 +275,7 @@ body {
 .c-yellow { --body: #ffc531; } .c-green { --body: #3fb56b; } .c-blue { --body: #2e8be6; }
 .c-red { --body: #e5484d; } .c-pink { --body: #ee5fa0; } .c-sky { --body: #5cc1f2; }
 .c-orange { --body: #ff8a3d; } .c-purple { --body: #9a63e6; } .c-teal { --body: #22b3a6; }
-.c-brown { --body: #c98a4b; }
+.c-brown { --body: #c98a4b; } .c-leaf { --body: #7fbf3f; }
 .tile.soon { --body: #b9b3c4; }
 
 /* 준비 중 안내 */
