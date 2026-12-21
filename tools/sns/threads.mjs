@@ -11,7 +11,7 @@ const LATE_LIMIT = 6 * 3600 * 1000; // 6시간 넘게 늦으면 올리지 않고
 
 if (!TOKEN) {
   console.log('::warning::THREADS_TOKEN 이 아직 없어 건너뜀');
-  process.exit(0);
+  process.exit(process.argv[2] === 'check' ? 1 : 0);
 }
 
 async function call(method, path, params = {}) {
@@ -95,8 +95,15 @@ async function refresh() {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `token=${data.access_token}\n`);
 }
 
+// 토큰이 제대로 들어갔는지만 확인 (글은 안 올림)
+async function check() {
+  const me = await call('GET', 'me', { fields: 'username' });
+  console.log(`연결됨: @${me.username}`);
+}
+
 const cmd = process.argv[2];
 if (cmd === 'publish') await publish();
 else if (cmd === 'metrics') await metrics();
 else if (cmd === 'refresh') await refresh();
-else throw new Error('publish | metrics | refresh 중 하나');
+else if (cmd === 'check') await check();
+else throw new Error('publish | metrics | refresh | check 중 하나');
