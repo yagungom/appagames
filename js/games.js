@@ -20,6 +20,7 @@ export const GAMES = [
   { id: 'kkomjjak', group: 'body', name: '꼼짝! 무궁화', desc: '돌아보면 멈춰요', color: 'pink', site: 'https://kkomjjak.vercel.app/' },
   { id: 'pongpong', group: 'body', name: '퐁퐁! 풍선 띄우기', desc: '다 같이 톡톡 띄우기', color: 'red', site: 'https://pongpongballoon.vercel.app/', paid: true },
   { id: 'wajang', group: 'body', name: '와장창! 블록 탑', desc: '다 같이 쌓고 와장창', color: 'orange', site: 'https://wajang.vercel.app/', paid: true },
+  { id: 'ting', group: 'body', name: '팅! 우주 방패', desc: '별똥별을 팔로 팅!', color: 'blue', site: 'https://tingshield.vercel.app/', paid: true },
   { id: 'pudeok', group: 'body', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', site: 'https://pudeok.vercel.app/' },
   { id: 'ganada', group: 'learn', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
   { id: 'kokkok', group: 'learn', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
