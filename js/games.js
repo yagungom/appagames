@@ -9,7 +9,7 @@
 // 첫 화면 줄: 노는 방법으로 나눔 (과목별 아님). 순서대로 위에서 아래로
 export const SECTIONS = [
   { id: 'body', name: '몸으로 놀기', hint: 'TV 앞에서 온몸으로' },
-  { id: 'learn', name: '배우며 놀기', hint: '글자·영어·시계' },
+  { id: 'learn', name: '배우며 놀기', hint: '글자·영어·시계·안전' },
   { id: 'phone', name: '폰으로 놀기', hint: '손에 들고' },
 ];
 export const GAMES = [
@@ -24,6 +24,7 @@ export const GAMES = [
   { id: 'kokkok', group: 'learn', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
   { id: 'tiktak', group: 'learn', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
   { id: 'allok', group: 'learn', name: '알록달록! 컬러링북', desc: '팔 휘둘러 색칠', color: 'pink', site: 'https://allokdallok.vercel.app/', tag: '색깔', paid: true },
+  { id: 'ppippo', group: 'learn', name: '삐뽀! 신호등 건너기', desc: '초록불에 손 번쩍', color: 'green', site: 'https://ppippo.vercel.app/', tag: '안전', paid: true },
   { id: 'kkakkung', group: 'body', name: '까꿍! 숲속 친구', desc: '가렸다가 짠!', color: 'leaf', site: 'https://kkakkung-bice.vercel.app/', paid: true },
   { id: 'bungeo', group: 'phone', name: '맛있는 붕어빵', desc: '접고 뒤집어 굽기', color: 'brown', site: 'https://bungeosaseyo.vercel.app/', paid: true },
   // 숨은 게임: 목록에 안 보이고, 제목 '무브잼'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
