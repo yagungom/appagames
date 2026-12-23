@@ -1,4 +1,5 @@
-// 잠긴 게임을 눌렀을 때 뜨는 창: 앱이면 사기, 웹이면 앱 받기 안내 + 아빠용 코드
+// 잠긴 게임을 눌렀을 때 뜨는 창: 앱이면 사기, 웹이면 앱 받기 안내. 둘 다 '코드가 있어요'(무료 코드)
+// 앱에서 코드는 공짜로 나눠 주는 것만. 코드를 팔거나 다른 데서 사라고 적으면 구글 플레이 결제 정책 위반
 import { buy, canBuy, PLAY_URL, priceText, useCode } from './store.js';
 
 let box = null;
@@ -31,21 +32,22 @@ export function openShop(game, onUnlock) {
   } else {
     const get = el('a', 'shop-buy', '플레이 스토어에서 앱 받기'); get.href = PLAY_URL; get.rel = 'noopener'; get.target = '_blank';
     const hint = el('p', 'shop-hint', '이 게임은 「무브잼」 앱에서 할 수 있어요.');
-    const more = el('button', 'shop-link', '코드가 있어요'); more.type = 'button';
-    const form = el('form', 'shop-code'); form.hidden = true;
-    const input = el('input'); input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 6; input.autocomplete = 'one-time-code'; input.placeholder = '숫자 6자리'; input.setAttribute('aria-label', '코드 숫자 6자리');
-    const go = el('button', 'shop-go', '열기'); go.type = 'submit';
-    form.append(input, go);
-    more.addEventListener('click', () => { form.hidden = false; more.hidden = true; input.focus(); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault(); msg.textContent = '';
-      const r = await useCode(input.value.trim());
-      if (r === 'ok') { close(); onUnlock(); }
-      else msg.textContent = r === 'locked' ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.'
-        : r === 'used' ? '이 코드는 3번 다 썼어요. 코드를 준 분께 새 코드를 받아 주세요.' : '코드가 맞지 않아요.';
-    });
-    card.append(get, hint, more, form);
+    card.append(get, hint);
   }
+  const more = el('button', 'shop-link', '코드가 있어요'); more.type = 'button';
+  const form = el('form', 'shop-code'); form.hidden = true;
+  const input = el('input'); input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 6; input.autocomplete = 'one-time-code'; input.placeholder = '숫자 6자리'; input.setAttribute('aria-label', '코드 숫자 6자리');
+  const go = el('button', 'shop-go', '열기'); go.type = 'submit';
+  form.append(input, go);
+  more.addEventListener('click', () => { form.hidden = false; more.hidden = true; input.focus(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); msg.textContent = '';
+    const r = await useCode(input.value.trim());
+    if (r === 'ok') { close(); onUnlock(); }
+    else msg.textContent = r === 'locked' ? '너무 많이 틀렸어요. 15분 뒤에 다시 해 주세요.'
+      : r === 'used' ? '이 코드는 3번 다 썼어요. 코드를 준 분께 새 코드를 받아 주세요.' : '코드가 맞지 않아요.';
+  });
+  card.append(more, form);
   const x = el('button', 'shop-close', '닫기'); x.type = 'button'; x.addEventListener('click', close);
   card.append(msg, x);
   box.append(card);
