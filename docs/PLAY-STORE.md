@@ -7,12 +7,12 @@
 
 | 항목 | 값 | 메모 |
 |---|---|---|
-| 앱 이름 | 무브잼 MoveJam - 거실 운동회 | 30자 이하 |
+| 앱 이름 | 무브잼 MoveJam | 30자 이하, 스토어 등록정보에서 언제든 바꿀 수 있음 (2026-12-23 이 이름으로 만듦) |
 | 패키지 이름 | `com.yagungom.appagames` | **한 번 올리면 못 바꿈** |
 | 주소(도메인) | `movejam.app` (2026-12-15 형이 Vercel에서 삼) | 앱이 이 주소에 묶임. 올린 뒤 바꾸려면 assetlinks·앱 다시 빌드 |
 | 시작 주소 | `https://movejam.app/?app=play` | `?app=play` 로 앱인 걸 알아냄 |
 | 화면 | 전체 화면(fullscreen), 가로·세로 둘 다 | |
-| 알림 | 안 씀 | |
+| 알림 | 앱 설정은 켬(Bubblewrap이 Play 결제에 필요), 실제로 보내는 알림은 없음 | |
 | 설정 파일 | `twa/twa-manifest.json` (Bubblewrap용) | |
 | 앱 연결 파일 | `.well-known/assetlinks.json` | 지문 2개를 채워야 주소 바가 사라짐 |
 | 개인정보 처리방침 | https://movejam.app/privacy.html | 연락처 이메일 채워야 함 |
@@ -39,8 +39,8 @@
 
 ## 플레이 콘솔에서 할 일 (순서대로)
 
-1. 개발자 계정 만들기 (개인, 25달러 한 번, 신분증 확인)
-2. 앱 만들기: 이름 `무브잼 MoveJam - 거실 운동회`, 게임, 무료
+1. (했음) 개발자 계정 만들기 (개인 계정 Yagungom)
+2. (했음 2026-12-23) 앱 만들기: 이름 `무브잼 MoveJam`, 패키지 `com.yagungom.appagames`, 게임, 무료, 선언 3개 체크
 3. **앱 서명**: 플레이 앱 서명 사용(기본값) → 설정 › 앱 무결성 › 앱 서명 키 인증서의 **SHA-256 지문** 복사 → `.well-known/assetlinks.json` 둘째 줄에 넣기 (Claude에게 붙여 주기)
 4. 비공개 테스트 트랙에 `.aab` 올리기 → **테스터 12명 이상이 14일 연속** 참여해야 프로덕션 신청 가능 (가족·친구 구글 계정 이메일 목록)
 5. 아래 '앱 콘텐츠' 항목 다 채우기
@@ -97,13 +97,14 @@
   3. 디스플레이 광고 단위(가로형) 만들기 → `ca-pub-…` 와 슬롯 번호를 `js/ads.js` 에 넣기
   4. (했음) `vercel.json` 에서 `/`·`/index.html` 만 CSP를 따로 열어 둠. 나머지 화면(관리 화면·개인정보 등)은 그대로 엄격. 처음 계획: `script-src` 에 `https://pagead2.googlesyndication.com https://*.adtrafficquality.google`, `img-src`·`frame-src` 에 `https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`, `connect-src` 에 `https://*.googlesyndication.com https://*.adtrafficquality.google` (애드센스가 실제로 부르는 주소를 보고 맞추기)
   5. `ads.txt` 를 사이트 맨 위에 올리기 (애드센스가 주는 한 줄)
+- **앱에서는 광고 끔 (2026-12-23)**: `js/ads.js` 가 `inPlayApp()` 이면 광고를 안 불러옴. 플레이 앱은 '광고 없음'으로 심사, 웹(크롬) 무료판만 광고
 - **주의 (가족 정책)**: 아이 대상 앱은 광고를 '가족 자체 인증 광고 SDK'로 보여 주라고 되어 있음. 앱 안 웹페이지의 애드센스는 이 목록에 없음 → 심사에서 걸릴 수 있음. 걸리면 ① 타깃층을 13세 이상(부모용)으로 올리거나 ② 앱에서는 광고를 끄고 웹만 광고(`inPlayApp()` 일 때 `showAds` 안 부르기)
 - 플레이 콘솔: 앱 콘텐츠 › 광고 "광고 포함", 데이터 보안에 광고 SDK가 모으는 것(기기 ID 등) 추가
 
 ## 앱 콘텐츠 답 (그대로 고르면 됨)
 
 - **개인정보 처리방침**: https://movejam.app/privacy.html
-- **광고**: 광고 켜기 전엔 '없음', 켜면 '광고 포함'
+- **광고**: **아니요(광고 없음)** — 앱에서는 광고를 끔(웹만 광고)
 - **가격**: 무료 + 인앱 상품 있음
 - **앱 액세스 권한**: 모든 기능 제한 없이 이용 가능 (로그인 없음)
 - **콘텐츠 등급(IARC 설문)**: 폭력·성적·욕설·도박·약물 모두 없음, 사용자끼리 소통 없음, 위치 공유 없음, 디지털 구매 없음 → 전체이용가 예상
