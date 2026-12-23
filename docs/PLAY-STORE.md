@@ -12,7 +12,7 @@
 | 주소(도메인) | `movejam.app` (2026-12-15 형이 Vercel에서 삼) | 앱이 이 주소에 묶임. 올린 뒤 바꾸려면 assetlinks·앱 다시 빌드 |
 | 시작 주소 | `https://movejam.app/?app=play` | `?app=play` 로 앱인 걸 알아냄 |
 | 화면 | 전체 화면(fullscreen), 가로·세로 둘 다 | |
-| 알림 | 안 씀 | |
+| 알림 | 앱 설정은 켬(Bubblewrap이 Play 결제에 필요), 실제로 보내는 알림은 없음 | |
 | 설정 파일 | `twa/twa-manifest.json` (Bubblewrap용) | |
 | 앱 연결 파일 | `.well-known/assetlinks.json` | 지문 2개를 채워야 주소 바가 사라짐 |
 | 개인정보 처리방침 | https://movejam.app/privacy.html | 연락처 이메일 채워야 함 |

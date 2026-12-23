@@ -11,7 +11,7 @@
   "navigationDividerColor": "#2b2d6e",
   "navigationDividerColorDark": "#2b2d6e",
   "backgroundColor": "#6a4c93",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/?app=play",
   "iconUrl": "https://movejam.app/icons/icon-512.png",
   "maskableIconUrl": "https://movejam.app/icons/icon-maskable-512.png",
@@ -21,6 +21,7 @@
     "alias": "android"
   },
   "appVersionName": "1.0.0",
+  "appVersion": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
