@@ -207,7 +207,7 @@ body {
 
 /* 게임팩 */
 .tile {
-  --rx: 0deg; --ry: 0deg; --lift: 0px; --gx: 50%; --gy: 0%; --go: 0;
+  --lift: 0px;
   --body: #bdb6c9;
   position: relative; display: flex; flex-direction: column; align-items: stretch;
   width: 100%; aspect-ratio: .8;
@@ -224,22 +224,22 @@ body {
   transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
   touch-action: manipulation; /* 선반 옆으로·화면 위아래로 모두 손가락으로 밀 수 있게 (pan-y 면 선반을 옆으로 못 밂) */
 }
-.tile.tilting { --lift: -7%; transition: transform .12s ease-out; }
-/* 지금 고르는 게임팩 (손·마우스·리모컨): 쑥 올라오고 노란 테두리 + 그림이 흔들흔들. 소파에서도 한눈에 */
-.tile.hand-focus, .tile:hover, .tile:focus-visible {
+/* 지금 고르는 게임팩 (손·마우스·리모컨): 쑥 올라오고 노란 테두리 + 그림이 흔들흔들. 소파에서도 한눈에.
+   html[data-input] = 지금 쓰는 입력(js/app.js). 손가락 뒤에 남는 :hover·초점으로는 올라오지 않게 */
+.tile.hand-focus, html[data-input="mouse"] .tile:hover, html[data-input="keys"] .tile:focus-visible {
   --lift: -9%; z-index: 2;
   box-shadow: inset 0 -.45em 0 rgba(0, 0, 0, .16), 0 0 0 5px var(--sun), 0 0 0 9px var(--ink), 0 14px 0 4px rgba(15, 25, 70, .3);
 }
-.tile.hand-focus .icon, .tile:hover .icon, .tile:focus-visible .icon { animation: wiggle .5s ease-in-out infinite alternate; }
+.tile.hand-focus .icon, html[data-input="mouse"] .tile:hover .icon, html[data-input="keys"] .tile:focus-visible .icon { animation: wiggle .5s ease-in-out infinite alternate; }
 @keyframes wiggle { from { transform: rotate(-4deg) scale(1.04); } to { transform: rotate(4deg) scale(1.04); } }
-.tile.soon.hand-focus, .tile.soon:hover { --lift: -3%; }
+.tile.soon.hand-focus, html[data-input="mouse"] .tile.soon:hover { --lift: -3%; }
 /* 고른 게임팩 양옆은 살짝 비켜서며 기울어짐 (과자 봉지가 서로 기대 선 YUMA PACK 처럼). 바닥을 축으로 */
 .tile { transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), rotate .4s cubic-bezier(.2, 1.4, .4, 1), translate .4s cubic-bezier(.2, 1.4, .4, 1); }
-.grid > li:has(+ li > .tile:is(:hover, .hand-focus, :focus-visible)) > .tile { rotate: -5deg; translate: -5% 0; }
-.grid > li:has(> .tile:is(:hover, .hand-focus, :focus-visible)) + li > .tile { rotate: 5deg; translate: 5% 0; }
-.glare { display: none; }
+.grid > li:has(+ li > .tile:is(.hand-focus, html[data-input="mouse"] :hover, html[data-input="keys"] :focus-visible)) > .tile { rotate: -5deg; translate: -5% 0; }
+.grid > li:has(> .tile:is(.hand-focus, html[data-input="mouse"] :hover, html[data-input="keys"] :focus-visible)) + li > .tile { rotate: 5deg; translate: 5% 0; }
 .tile:focus-visible { outline: none; }
-.tile.press, .tile:active { --lift: 0px; transition-duration: .08s; }
+/* .tile 을 겹쳐 쓴 것은 위의 html[data-input] 규칙보다 앞서게 하려는 것 */
+.tile.tile.tile.press, .tile.tile.tile:active { --lift: 0px; transition-duration: .08s; }
 
 /* 앞면 스티커 */
 .label { overflow: hidden;
@@ -405,7 +405,7 @@ body {
   .wall, .tile.hop, .awning::after, .more-below { animation: none; }
   .tile { rotate: none !important; translate: none !important; }
   .logo .ch, .logo .c3::after, .logo .speed i { animation: none; }
-  .grid > li, .glare::after { animation: none; }
+  .grid > li { animation: none; }
   .tile { transform: none; }
 }
 
