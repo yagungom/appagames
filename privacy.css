@@ -4,5 +4,5 @@ h1 { font-size: 1.6rem; margin: 0 0 4px; }
 h2 { font-size: 1.15rem; margin: 28px 0 6px; color: #ffd166; }
 .date { opacity: .75; margin: 0 0 20px; }
 a { color: #9ad8ff; }
-ul { padding-left: 1.2em; }
+ul, ol { padding-left: 1.2em; }
 .back { margin-top: 36px; }
