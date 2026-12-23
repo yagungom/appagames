@@ -38,6 +38,7 @@ language plpgsql security definer set search_path = '' as $$
 declare v_name text;
 begin
   perform private.ag_check(p_secret);
+  perform pg_advisory_xact_lock(hashtext('ag_tries')); -- 한꺼번에 많이 보내서 세기 전에 빠져나가지 못하게 한 줄로 세움
   delete from private.ag_tries where at < now() - interval '1 day';
   if (select count(*) from private.ag_tries where ip = p_ip and not ok and at > now() - interval '15 minutes') >= 5
      or (select count(*) from private.ag_tries where not ok and at > now() - interval '1 hour') >= 60 then
@@ -89,4 +90,28 @@ language plpgsql security definer set search_path = '' as $$
 begin
   perform private.ag_check(p_secret);
   return exists (select 1 from private.ag_codes where code = p_code);
+end $$;
+
+-- 아빠 비밀 문구(OWNER_CODE) 맞춰 보기 (2026-12-23). 비교는 서버(api/)가 하고, 여기서는 횟수만 셈.
+-- 비교하기 전에 틀린 것으로 먼저 적고 번호를 줌 → 맞으면 ag_try_ok 로 맞음으로 바꿈.
+-- 같은 IP 15분에 틀림 5번이면 null = 막힘(맞는 문구를 넣어도 안 열림).
+-- 전체 1시간 60번 제한은 여기에 안 씀: 남이 마구 틀려서 아빠까지 못 들어오게 만들 수 있어서
+create or replace function public.ag_try_begin(p_secret text, p_ip text) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare v_id bigint;
+begin
+  perform private.ag_check(p_secret);
+  perform pg_advisory_xact_lock(hashtext('ag_tries'));
+  if (select count(*) from private.ag_tries where ip = p_ip and not ok and at > now() - interval '15 minutes') >= 5 then
+    return null;
+  end if;
+  insert into private.ag_tries (ip, ok) values (p_ip, false) returning id into v_id;
+  return v_id;
+end $$;
+
+create or replace function public.ag_try_ok(p_secret text, p_id bigint) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform private.ag_check(p_secret);
+  update private.ag_tries set ok = true where id = p_id;
 end $$;
