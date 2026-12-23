@@ -97,13 +97,14 @@
   3. 디스플레이 광고 단위(가로형) 만들기 → `ca-pub-…` 와 슬롯 번호를 `js/ads.js` 에 넣기
   4. (했음) `vercel.json` 에서 `/`·`/index.html` 만 CSP를 따로 열어 둠. 나머지 화면(관리 화면·개인정보 등)은 그대로 엄격. 처음 계획: `script-src` 에 `https://pagead2.googlesyndication.com https://*.adtrafficquality.google`, `img-src`·`frame-src` 에 `https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com`, `connect-src` 에 `https://*.googlesyndication.com https://*.adtrafficquality.google` (애드센스가 실제로 부르는 주소를 보고 맞추기)
   5. `ads.txt` 를 사이트 맨 위에 올리기 (애드센스가 주는 한 줄)
+- **앱에서는 광고 끔 (2026-12-23)**: `js/ads.js` 가 `inPlayApp()` 이면 광고를 안 불러옴. 플레이 앱은 '광고 없음'으로 심사, 웹(크롬) 무료판만 광고
 - **주의 (가족 정책)**: 아이 대상 앱은 광고를 '가족 자체 인증 광고 SDK'로 보여 주라고 되어 있음. 앱 안 웹페이지의 애드센스는 이 목록에 없음 → 심사에서 걸릴 수 있음. 걸리면 ① 타깃층을 13세 이상(부모용)으로 올리거나 ② 앱에서는 광고를 끄고 웹만 광고(`inPlayApp()` 일 때 `showAds` 안 부르기)
 - 플레이 콘솔: 앱 콘텐츠 › 광고 "광고 포함", 데이터 보안에 광고 SDK가 모으는 것(기기 ID 등) 추가
 
 ## 앱 콘텐츠 답 (그대로 고르면 됨)
 
 - **개인정보 처리방침**: https://movejam.app/privacy.html
-- **광고**: 광고 켜기 전엔 '없음', 켜면 '광고 포함'
+- **광고**: **아니요(광고 없음)** — 앱에서는 광고를 끔(웹만 광고)
 - **가격**: 무료 + 인앱 상품 있음
 - **앱 액세스 권한**: 모든 기능 제한 없이 이용 가능 (로그인 없음)
 - **콘텐츠 등급(IARC 설문)**: 폭력·성적·욕설·도박·약물 모두 없음, 사용자끼리 소통 없음, 위치 공유 없음, 디지털 구매 없음 → 전체이용가 예상
