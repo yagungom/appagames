@@ -7,7 +7,7 @@ import { checkPass, clearCookie, readCookie } from './lib/pass.mjs';
 
 export const config = {
   runtime: 'nodejs',
-  matcher: ['/play/ganada/:path*', '/play/kokkok/:path*', '/play/tiktak/:path*', '/play/bungeo/:path*', '/play/kkakkung/:path*', '/play/allok/:path*', '/play/pongpong/:path*', '/play/ting/:path*', '/play/ppippo/:path*'],
+  matcher: ['/play/ganada/:path*', '/play/kokkok/:path*', '/play/tiktak/:path*', '/play/bungeo/:path*', '/play/kkakkung/:path*', '/play/allok/:path*', '/play/pongpong/:path*', '/play/ting/:path*', '/play/wajang/:path*', '/play/ppippo/:path*'],
 };
 
 const PASS_HEADERS = ['accept', 'accept-language', 'range', 'if-none-match', 'if-modified-since', 'user-agent'];
