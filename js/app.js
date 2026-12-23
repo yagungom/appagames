@@ -113,14 +113,11 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
   desc.className = 'desc';
   desc.textContent = g.desc;
 
-  const glare = document.createElement('span');
-  glare.className = 'glare';
-
   // 게임팩 앞면에 붙은 스티커 (그림 + 이름 + 한 줄 설명)
   const label = document.createElement('span');
   label.className = 'label';
   label.append(icon, name, desc);
-  el.append(label, glare);
+  el.append(label);
   if (!ready) {
     const badge = document.createElement('span');
     badge.className = 'badge';
@@ -244,60 +241,18 @@ list.addEventListener('pointerdown', (e) => {
 // 게임에서 뒤로가기로 돌아왔을 때(bfcache) 눌림 표시 지우기
 window.addEventListener('pageshow', () => list.querySelectorAll('.press').forEach((t) => t.classList.remove('press')));
 
-// ── 기울기 + 반짝임 (Tilted Card / Glare) ──
+// ── 지금 무엇으로 고르고 있나 (마우스·손가락·리모컨·카메라 손) ──
+// 게임팩은 지금 쓰는 것으로 가리킬 때만 올라옴 (style.css 의 html[data-input]).
+// 안 나누면 손가락을 뗀 뒤 남는 :hover, [돌아가기] 뒤 되돌려 준 초점 때문에 게임팩이 올라간 채 안 내려옴
+const setInput = (kind) => { if (document.documentElement.dataset.input !== kind) document.documentElement.dataset.input = kind; };
+// pointerover 는 안 씀: 가만히 있는 마우스 밑에서 화면만 바뀌어도 생겨서, 리모컨·손으로 고르는 중에 끼어듦
+for (const type of ['pointermove', 'pointerdown']) {
+  window.addEventListener(type, (e) => setInput(e.pointerType === 'mouse' ? 'mouse' : 'touch'), { capture: true, passive: true });
+}
+window.addEventListener('keydown', () => setInput('keys'), true);
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MAX_TILT = 14; // 도
-
-function tiltTo(tile, e) {
-  const r = tile.getBoundingClientRect();
-  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-  tile.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_TILT).toFixed(2) + 'deg');
-  tile.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_TILT).toFixed(2) + 'deg');
-  tile.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-  tile.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-  tile.style.setProperty('--go', '1');
-}
-function untilt(tile) {
-  tile.classList.remove('tilting');
-  tile.style.setProperty('--rx', '0deg');
-  tile.style.setProperty('--ry', '0deg');
-  tile.style.setProperty('--go', '0');
-}
-
 if (!reduceMotion) {
-  let pending = null;
-  let frame = 0;
-  list.addEventListener('pointermove', (e) => {
-    const t = e.target.closest('.tile');
-    if (!t) return;
-    // 마우스는 올리기만 해도, 손가락은 누른 채 움직일 때
-    if (e.pointerType !== 'mouse' && e.buttons === 0) return;
-    pending = { t, e };
-    if (!frame) frame = requestAnimationFrame(() => {
-      frame = 0;
-      if (!pending) return;
-      pending.t.classList.add('tilting');
-      tiltTo(pending.t, pending.e);
-      pending = null;
-    });
-  });
-  list.addEventListener('pointerdown', (e) => {
-    const t = e.target.closest('.tile');
-    if (t) { t.classList.add('tilting'); tiltTo(t, e); }
-  });
-  const reset = (e) => {
-    const t = e.target.closest && e.target.closest('.tile');
-    if (t && (e.type !== 'pointerup' || e.pointerType !== 'mouse')) untilt(t);
-  };
-  ['pointerleave', 'pointerout', 'pointercancel', 'pointerup'].forEach((type) =>
-    list.addEventListener(type, (e) => {
-      if (type === 'pointerout' && e.relatedTarget && e.target.closest('.tile')?.contains(e.relatedTarget)) return;
-      reset(e);
-    })
-  );
-  window.addEventListener('pageshow', () => list.querySelectorAll('.tile').forEach(untilt));
-
   // 아무도 안 만질 때 가끔 한 장씩 반짝 (TV 미러링 화면용)
   let lastTouch = 0;
   list.addEventListener('pointerdown', () => { lastTouch = performance.now(); });
@@ -488,10 +443,10 @@ function setHandBtn(on) {
 
 let hoverId = null, sayTimer = 0;
 hand = new HandPicker({
-  hover(tile, x, y) {
+  hover(tile) {
+    setInput('hand');
     if (tile.dataset.hand != null) { tile.classList.add('hand-over'); return; }
     tile.classList.add('hand-focus');
-    if (!reduceMotion) { tile.classList.add('tilting'); tiltTo(tile, { clientX: x, clientY: y }); }
     // 손을 올리면 '톡' + 잠깐 머무르면 게임 이름을 불러 줌 (글 못 읽는 아이도 고를 수 있게)
     if (hoverId !== tile.dataset.id) {
       hoverId = tile.dataset.id; tick();
@@ -502,7 +457,7 @@ hand = new HandPicker({
       if (g && g.url) sayTimer = setTimeout(() => { if (hoverId === g.id && !isLaunchOpen()) sayName(g); }, 350);
     }
   },
-  leave(tile) { tile.classList.remove('hand-over'); if (tile.dataset.hand == null) { tile.classList.remove('hand-focus'); untilt(tile); hoverId = null; clearTimeout(sayTimer); } },
+  leave(tile) { tile.classList.remove('hand-over'); if (tile.dataset.hand == null) { tile.classList.remove('hand-focus'); hoverId = null; clearTimeout(sayTimer); } },
   select(tile, x, y) {
     burst(x, y);
     const unlock = () => setTimeout(() => { hand.locked = false; }, 900);
