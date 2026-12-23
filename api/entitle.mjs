@@ -3,11 +3,12 @@
 //                                   아빠·무료 코드 통행증은 열 때마다 1년으로 다시 늘림(기한 없음). 지운 코드면 여기서 지움
 //  POST   /api/entitle {token}    → 구글 플레이 구매 토큰을 구글에 확인하고, 맞으면 통행증 쿠키를 줌
 //  POST   /api/entitle {code}     → 무료 코드(숫자 6자리, 아빠가 /admin.html 에서 만듦)가 맞으면 통행증.
-//                                   코드 하나로 3번(기기 3대)까지. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘. 아빠용 OWNER_CODE 도 받음
+//                                   코드 하나로 3번(기기 3대)까지. 같은 곳에서 15분에 5번 틀리면 잠깐 막힘. 아빠용 OWNER_CODE 도 받고 똑같이 셈
 //  DELETE /api/entitle            → 결제 통행증만 지움 (구매가 취소·환불됐을 때). 무료 코드·아빠 통행증은 그대로
 // 환경 변수: ENTITLE_SECRET, GOOGLE_SERVICE_ACCOUNT(서비스 계정 JSON 통째로), OWNER_CODE(선택)
 import { PACKAGE, SKU } from '../lib/paid.mjs';
 import { codeAlive, redeem } from '../lib/codes.mjs';
+import { checkOwner } from '../lib/owner.mjs';
 import { checkPass, clearCookie, makePass, passCookie, readCookie } from '../lib/pass.mjs';
 
 const json = (body, status = 200, extra = {}) =>
@@ -48,17 +49,21 @@ export async function POST(request) {
 
   if (typeof body.code === 'string') {
     const code = body.code.replace(/\s/g, '');
-    const owner = process.env.OWNER_CODE || '';
-    let kind = owner.length >= 8 && await sameText(code, owner) ? 'o' : '';
-    if (!kind && /^[0-9]{6}$/.test(code)) {
-      let who;
-      try { who = await redeem(request, code); } catch (e) {
-        console.error('코드 확인 실패', e?.message);
-        return json({ paid: false, error: 'verify_failed' }, 502);
+    let kind = '';
+    try {
+      if (/^[0-9]{6}$/.test(code)) {
+        const who = await redeem(request, code);
+        if (who === '!locked') return json({ paid: false, error: 'locked' }, 429);
+        if (who === '!used') return json({ paid: false, error: 'used' }, 409);
+        if (who) kind = 'c' + code;
+      } else if (code) {
+        const who = await checkOwner(request, code);
+        if (who === 'locked') return json({ paid: false, error: 'locked' }, 429);
+        if (who === 'ok') kind = 'o';
       }
-      if (who === '!locked') return json({ paid: false, error: 'locked' }, 429);
-      if (who === '!used') return json({ paid: false, error: 'used' }, 409);
-      if (who) kind = 'c' + code;
+    } catch (e) {
+      console.error('코드 확인 실패', e?.message);
+      return json({ paid: false, error: 'verify_failed' }, 502);
     }
     if (!kind) return json({ paid: false, error: 'bad_code' }, 403);
     return json({ paid: true, kind: kindName(kind) }, 200, { 'set-cookie': passCookie(await makePass(secret, kind)) });
@@ -73,14 +78,6 @@ export async function POST(request) {
   }
   if (!state.paid) return json({ paid: false, error: 'not_purchased' }, 402, { 'set-cookie': clearCookie });
   return json({ paid: true, kind: 'buy' }, 200, { 'set-cookie': passCookie(await makePass(secret, 'b')) });
-}
-
-// 길이 차이 말고는 시간이 같게 비교
-async function sameText(a, b) {
-  const h = async (t) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
-  const [x, y] = await Promise.all([h(a), h(b)]);
-  let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
-  return d === 0;
 }
 
 // ── 구글 플레이 개발자 API ──
