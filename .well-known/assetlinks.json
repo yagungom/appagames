@@ -1,12 +1,16 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.yagungom.appagames",
       "sha256_cert_fingerprints": [
         "C9:BC:6D:0D:A7:4B:17:D3:9A:C7:BC:9E:F5:81:A8:69:05:39:50:53:29:30:F1:F4:4E:BE:BE:47:56:DA:41:95",
-        "6C:49:80:A0:52:6F:1F:BF:10:79:34:F8:6B:38:C1:38:F8:FA:CC:18:EC:56:6A:72:96:B0:92:F5:86:F4:24:60"
+        "6C:49:80:A0:52:6F:1F:BF:10:79:34:F8:6B:38:C1:38:F8:FA:CC:18:EC:56:6A:72:96:B0:92:F5:86:F4:24:60",
+        "AB:07:76:71:7F:E0:50:D2:A1:EF:AA:F3:E6:7E:E8:42:62:E6:42:82:D8:34:30:3D:46:C2:50:C5:05:EF:EB:1B",
+        "A7:9E:9A:1C:5F:0A:0E:4D:12:6F:1A:C3:1B:68:6D:72:7A:AD:90:BD:8A:A6:BE:BD:11:10:FC:FE:6B:9E:DD:3C"
       ]
     }
   }
