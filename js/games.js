@@ -22,6 +22,7 @@ export const GAMES = [
   { id: 'pudeok', group: 'body', name: '푸덕! 새가 되어', desc: '팔을 펄럭펄럭', color: 'sky', site: 'https://pudeok.vercel.app/' },
   { id: 'ganada', group: 'learn', name: '가나다 글자 잡기', desc: '한글 낱말 잡기', color: 'orange', site: 'https://ganada-tau.vercel.app/', tag: '한글', paid: true },
   { id: 'kokkok', group: 'learn', name: '콕콕! 영어 몸짚기', desc: '말하는 곳을 콕', color: 'purple', site: 'https://kokkok-gamma-seven.vercel.app/', tag: '영어', paid: true },
+  { id: 'ppodeuk', group: 'learn', name: '뽀득뽀득! 동물 목욕탕', desc: '문질러 씻기고 영어', color: 'green', site: 'https://ppodeukbath.vercel.app/', tag: '영어', paid: true },
   { id: 'tiktak', group: 'learn', name: '틱탁! 시계탑', desc: '팔로 시계 바늘', color: 'teal', site: 'https://tiktaktower.vercel.app/', tag: '숫자', paid: true },
   { id: 'allok', group: 'learn', name: '알록달록! 컬러링북', desc: '팔 휘둘러 색칠', color: 'pink', site: 'https://allokdallok.vercel.app/', tag: '색깔', paid: true },
   { id: 'kkakkung', group: 'body', name: '까꿍! 숲속 친구', desc: '가렸다가 짠!', color: 'leaf', site: 'https://kkakkung-bice.vercel.app/', paid: true },
