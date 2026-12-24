@@ -7,6 +7,7 @@ const card = el.querySelector('.launch-card');
 const icon = el.querySelector('.launch-icon');
 const nameEl = el.querySelector('.launch-name');
 const descEl = el.querySelector('.launch-desc');
+const warnEl = el.querySelector('.launch-warn');
 const goBtn = el.querySelector('.launch-go');
 const backBtn = el.querySelector('.launch-back');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,6 +24,8 @@ export function openLaunch(g, tile, go) {
   icon.src = '/icons/' + g.id + '.webp';
   nameEl.textContent = g.name;
   descEl.textContent = g.desc;
+  warnEl.textContent = g.warn || '';
+  warnEl.hidden = !g.warn;
   el.hidden = false;
   document.body.classList.add('launching');
   // 누른 게임팩 자리에서 가운데로 커지는 것처럼 (FLIP)

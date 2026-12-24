@@ -132,16 +132,16 @@ ${i.learn ? `
     <section class="tip">
       <h2>부모님께</h2>
       <p>${esc(i.tip)}</p>
-      <p>카메라 화면은 이 기기 안에서만 보고, 저장하거나 보내지 않아요. 랭킹에는 실명 대신 별명만 적어요.</p>
+      <p>${i.device ? '' : '카메라 화면은 이 기기 안에서만 보고, 저장하거나 보내지 않아요. '}랭킹에는 실명 대신 별명만 적어요.</p>
     </section>
 
     <section>
       <h2>준비물</h2>
       <ul class="ready">
-        <li>폰 하나 (가로로 세워 두기)</li>
+${i.ready ? `          ${list(i.ready)}\n` : `        <li>폰 하나 (가로로 세워 두기)</li>
         <li>있으면 더 좋아요: TV에 폰 화면 띄우기(미러링)</li>
         <li>화면에서 두세 걸음 떨어질 공간</li>
-      </ul>
+`}      </ul>
     </section>
 
     <section>
