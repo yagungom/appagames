@@ -1,5 +1,5 @@
 // 포털 소리: 게임 이름 목소리 + 열릴 때 짧은 음악
-// 이름 목소리는 /voice/<id>.mp3 (MeloTTS 로 미리 만든 것). 없으면 기기 음성으로
+// 이름 목소리는 /voice/<id>.mp3 (타입캐스트로 미리 만든 것). 없으면 기기 음성으로
 let ctx = null;
 function audio() {
   if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } }
