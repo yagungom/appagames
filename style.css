@@ -531,6 +531,9 @@ body {
 @keyframes icon-bob { 50% { transform: translateY(-5%) rotate(-2deg); } }
 .launch-name { margin: .5em 0 0; font-weight: 900; letter-spacing: -.03em; font-size: clamp(24px, min(5vh, 8vw), 52px); line-height: 1.1; text-align: center; word-break: keep-all; }
 .launch-desc { margin: .3em 0 0; font-size: clamp(14px, min(2.4vh, 4vw), 24px); color: #5b5f7a; }
+.launch-warn { margin: .7em 0 0; padding: .5em .9em; border: 3px solid var(--ink); border-radius: .7em; background: var(--sun); font-weight: 800; font-size: clamp(13px, min(2.2vh, 3.6vw), 22px); line-height: 1.4; text-align: center; word-break: keep-all; }
+.shop-warn { margin: 0; padding: .5em .9em; border: 3px solid var(--ink); border-radius: .7em; background: var(--sun); font-weight: 800; line-height: 1.4; word-break: keep-all; }
+.launch-warn[hidden] { display: none; }
 .launch-btns { position: relative; display: flex; gap: clamp(12px, 3vw, 40px); align-items: center; }
 .launch-btns button {
   font: inherit; font-weight: 900; cursor: pointer; color: var(--ink);

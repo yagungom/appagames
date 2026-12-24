@@ -1,7 +1,8 @@
 // 게임 목록. site = 게임이 실제로 올라가 있는 주소, play = 포털 안에서 여는 주소.
 // 포털 앱(홈 화면에 추가)에서 게임을 열 때 주소 바가 안 뜨게, 게임을 포털과 같은 주소 아래(/play/<id>/)로 엶.
 // → vercel.json 의 rewrites 에 같은 게임이 있어야 함 (새 게임을 넣으면 두 곳 다 추가). site 를 비우면 '준비 중'.
-// tag: 학습 게임 표시 (한글·숫자·영어)
+// tag: 학습 게임 표시 (한글·숫자·영어) 또는 꼭 필요한 폰 (폴드폰 전용)
+// warn: 고르면 크게 열리는 화면에 보여 줄 주의 문구 (없으면 안 보임)
 // group: 첫 화면에서 묶이는 줄 (SECTIONS 의 id). 노는 방법으로 나눔
 // 소개 페이지: 새 게임은 tools/game-info.mjs 에 소개 글을 적고 `node tools/make-game-pages.mjs` (game/<id>.html·sitemap.xml 다시 만듦)
 // paid: 유료판 게임 (한 번 사면 열림). 새 게임도 paid: true 로 넣고, lib/paid.mjs 와 middleware.js matcher 에도 추가
@@ -29,7 +30,7 @@ export const GAMES = [
   { id: 'allok', group: 'learn', name: '알록달록! 컬러링북', desc: '팔 휘둘러 색칠', color: 'pink', site: 'https://allokdallok.vercel.app/', tag: '색깔', paid: true },
   { id: 'ppippo', group: 'learn', name: '삐뽀! 신호등 건너기', desc: '초록불에 손 번쩍', color: 'green', site: 'https://ppippo.vercel.app/', tag: '안전', paid: true },
   { id: 'kkakkung', group: 'body', name: '까꿍! 숲속 친구', desc: '가렸다가 짠!', color: 'leaf', site: 'https://kkakkung-bice.vercel.app/', paid: true },
-  { id: 'bungeo', group: 'phone', name: '맛있는 붕어빵', desc: '접고 뒤집어 굽기', color: 'brown', site: 'https://bungeosaseyo.vercel.app/', paid: true },
+  { id: 'bungeo', group: 'phone', name: '맛있는 붕어빵', desc: '접고 뒤집어 굽기', color: 'brown', site: 'https://bungeosaseyo.vercel.app/', tag: '폴드폰 전용', warn: '폴드폰 전용 게임이에요. 접히지 않는 폰에서는 접는 재미를 느낄 수 없어요.', paid: true },
   // 숨은 게임: 목록에 안 보이고, 제목 '무브잼'을 길게 누르거나 5번 연달아 누르면 나옴 (어른용)
   { id: 'mukrok', name: '묵록', desc: '아빠들을 위한 수묵 액션 RPG', color: 'ink', site: 'https://mukrok.vercel.app/', hidden: true },
 ];

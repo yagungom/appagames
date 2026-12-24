@@ -15,6 +15,8 @@ export function openShop(game, onUnlock) {
   const text = el('p', 'shop-text', '한 번만 사면 배움 게임(한글·영어·숫자)과 앞으로 나올 새 게임까지 모두 할 수 있어요.');
   const msg = el('p', 'shop-msg'); msg.setAttribute('role', 'status');
   card.append(img, head, text);
+  // 사기 전에 꼭 알아야 할 것 (폴드폰 전용 같은 것)
+  if (game.warn) card.append(el('p', 'shop-warn', game.warn));
   const close = () => { box?.remove(); box = null; };
 
   if (canBuy()) {
