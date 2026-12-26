@@ -1,5 +1,5 @@
 // 무브잼 포털: 게임 목록을 그리고, 누르면 게임으로 이동
-import { GAMES, SECTIONS } from './games.js';
+import { GAMES, SECTIONS, isNew } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';
 import { inPlayApp } from './play-app.js';
@@ -59,6 +59,13 @@ for (const s of SECTIONS) {
   h.id = 'sec-' + s.id;
   const nm = document.createElement('span');
   nm.className = 'sec-name'; nm.textContent = s.name;
+  // 새 게임이 선반 옆으로 밀려 안 보일 수 있어서, 넘치는 선반은 제목에도 몇 개인지 붙임 (style.css 의 .can-l/.can-r)
+  const fresh = games.filter((g) => isNew(g)).length;
+  if (fresh) {
+    const sn = document.createElement('span');
+    sn.className = 'sec-new'; sn.textContent = `새 게임 ${fresh}`;
+    nm.append(sn);
+  }
   const hi = document.createElement('span');
   hi.className = 'sec-hint'; hi.textContent = s.hint;
   h.append(nm, hi);
@@ -136,6 +143,12 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
     tag.className = 'tag';
     tag.textContent = g.tag;
     el.append(tag);
+  }
+  if (isNew(g)) {
+    const fresh = document.createElement('span');
+    fresh.className = 'new';
+    fresh.textContent = '새 게임';
+    el.append(fresh);
   }
   li.append(el);
   // 게임 소개 페이지 (/game/<id>.html): 나이·시간·하는 법. 손으로 고르기는 카드만 고르고 이건 손가락용
