@@ -540,19 +540,62 @@ body {
   animation: rays 24s linear infinite; pointer-events: auto;
 }
 @keyframes rays { to { transform: rotate(360deg); } }
+/* 왼쪽: 움직이는 설명, 오른쪽: 게임 소개 (폰 세로는 소개가 위) */
 .launch-card {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  width: min(46vh, 80vw); padding: clamp(18px, 4vh, 44px) clamp(18px, 3.5vh, 40px) clamp(16px, 3vh, 34px);
-  background: var(--cream); border: 5px solid var(--ink); border-radius: 9%/7%;
-  box-shadow: 0 12px 0 var(--ink);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(14px, 2.4vw, 48px); width: min(94vw, 156vh, 1760px); padding: clamp(12px, 2.6vh, 36px) clamp(14px, 2.2vw, 44px);
+  background: var(--cream); border: 5px solid var(--ink); border-radius: clamp(24px, 4vh, 48px);
+  box-shadow: 0 12px 0 var(--ink); text-align: center;
 }
-.launch-icon { width: 78%; height: auto; aspect-ratio: 1; border-radius: 20%; border: 3px solid var(--ink); animation: icon-bob 1.6s ease-in-out infinite .5s; }
+.launch-info { order: 2; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.launch-icon { width: clamp(64px, min(17vh, 12vw), 190px); height: auto; aspect-ratio: 1; border-radius: 22%; border: 3px solid var(--ink); animation: icon-bob 1.6s ease-in-out infinite .5s; }
 @keyframes icon-bob { 50% { transform: translateY(-5%) rotate(-2deg); } }
-.launch-name { margin: .5em 0 0; font-weight: 900; letter-spacing: -.03em; font-size: clamp(24px, min(5vh, 8vw), 52px); line-height: 1.1; text-align: center; word-break: keep-all; }
-.launch-desc { margin: .3em 0 0; font-size: clamp(14px, min(2.4vh, 4vw), 24px); color: #5b5f7a; }
-.launch-warn { margin: .7em 0 0; padding: .5em .9em; border: 3px solid var(--ink); border-radius: .7em; background: var(--sun); font-weight: 800; font-size: clamp(13px, min(2.2vh, 3.6vw), 22px); line-height: 1.4; text-align: center; word-break: keep-all; }
+.launch-name { margin: .4em 0 0; font-weight: 900; letter-spacing: -.03em; font-size: clamp(22px, min(4.8vh, 2.9vw), 54px); line-height: 1.12; word-break: keep-all; }
+.launch-desc { margin: .6em 0 0; font-size: clamp(13px, min(2.7vh, 1.6vw), 30px); font-weight: 700; line-height: 1.5; color: #4a4f6d; word-break: keep-all; text-wrap: balance; }
+.launch-chips { list-style: none; margin: .9em 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .45em; font-size: clamp(12px, min(2.3vh, 1.35vw), 25px); }
+.launch-chips li { padding: .28em .75em; border-radius: 999px; background: #fff; border: 3px solid var(--ink); font-weight: 800; white-space: nowrap; }
+.launch-chips b { margin-right: .4em; font-weight: 800; color: #8a6a1f; }
+.launch-warn { margin: .8em 0 0; padding: .5em .9em; border: 3px solid var(--ink); border-radius: .7em; background: var(--sun); font-weight: 800; font-size: clamp(12px, min(2vh, 1.2vw), 21px); line-height: 1.4; word-break: keep-all; }
 .shop-warn { margin: 0; padding: .5em .9em; border: 3px solid var(--ink); border-radius: .7em; background: var(--sun); font-weight: 800; line-height: 1.4; word-break: keep-all; }
 .launch-warn[hidden] { display: none; }
+.guide { min-width: 0; }
+.guide-stage { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: 5px solid var(--ink); border-radius: clamp(16px, 2.6vh, 32px); background: #8fd0ff; cursor: pointer; }
+.guide-text { margin: .45em 0 0; min-height: 1.25em; font-weight: 900; letter-spacing: -.03em; font-size: clamp(19px, min(4.6vh, 2.9vw), 52px); line-height: 1.25; word-break: keep-all; }
+.guide-dots { display: flex; justify-content: center; margin-top: .2em; }
+.guide-dots button { width: 40px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.guide-dots button::before { content: ""; width: 14px; height: 14px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; transition: width .2s; box-sizing: border-box; }
+.guide-dots button[aria-current="true"]::before { width: 34px; background: var(--sun); }
+.guide-dots button:focus-visible { outline: 3px solid var(--ink); border-radius: 8px; }
+.no-guide .guide { display: none; }
+.no-guide { grid-template-columns: 1fr; width: min(56vh, 84vw); }
+/* 폰 세로: 이름·소개가 위, 움직이는 설명이 아래 */
+@media (max-aspect-ratio: 1/1) {
+  .launch { align-content: safe center; }
+  .launch-card { grid-template-columns: minmax(0, 1fr); width: min(94vw, 60vh); gap: clamp(8px, 1.6vh, 20px); padding: clamp(12px, 3.4vw, 32px); }
+  .launch-icon { display: none; }
+  .launch-info { order: 0; }
+  .launch-name { margin: 0; font-size: clamp(24px, min(7vw, 4.6vh), 60px); }
+  .launch-desc { font-size: clamp(14px, min(3.7vw, 2vh), 30px); line-height: 1.45; margin-top: .4em; }
+  .launch-chips { font-size: clamp(12px, min(3.2vw, 1.8vh), 26px); margin-top: .7em; }
+  .launch-warn { font-size: clamp(12px, min(3.3vw, 1.8vh), 24px); }
+  .guide-text { font-size: clamp(19px, min(5.4vw, 3.4vh), 48px); min-height: 2.5em; display: grid; place-items: center; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) { .guide-text { min-height: 1.25em; } }
+/* 폰 가로: 높이가 낮아서 소개 글을 줄이고 단추를 작게 */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .launch { gap: clamp(8px, 3vh, 14px); }
+  .launch-card { width: min(94vw, 134vh); border-width: 4px; box-shadow: 0 7px 0 var(--ink); padding: clamp(6px, 2.4vh, 10px) 14px; }
+  .launch-icon { width: clamp(38px, 13vh, 52px); }
+  .launch-desc { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+  .launch-chips { font-size: 11px; gap: .3em; margin-top: .6em; }
+  .launch-chips li { border-width: 2px; }
+  .launch-warn { font-size: 11px; margin-top: .5em; padding: .3em .6em; border-width: 2px; }
+  .guide-stage { border-width: 4px; }
+  .guide-dots button { height: 16px; }
+  .guide-dots button::before { height: 10px; width: 10px; border-width: 2px; }
+  .guide-dots button[aria-current="true"]::before { width: 24px; }
+}
+@media (max-height: 380px) and (min-aspect-ratio: 1/1) { .launch-desc { -webkit-line-clamp: 3; } }
 .launch-btns { position: relative; display: flex; gap: clamp(12px, 3vw, 40px); align-items: center; }
 .launch-btns button {
   font: inherit; font-weight: 900; cursor: pointer; color: var(--ink);
@@ -560,6 +603,8 @@ body {
   transition: transform .12s, box-shadow .12s;
 }
 .launch-btns .launch-go { font-size: clamp(26px, min(5.5vh, 8vw), 56px); padding: .3em 1.4em; background: var(--sun); animation: go-pulse 1.2s ease-in-out infinite; }
+/* 아직 안 산 게임: [전체 게임 열기] */
+.launch.locked .launch-go { font-size: clamp(20px, min(4.2vh, 6vw), 42px); }
 .launch-btns .launch-back { font-size: clamp(16px, min(3vh, 4.5vw), 30px); padding: .45em 1.1em; background: var(--cream); }
 @keyframes go-pulse { 50% { transform: scale(1.06); } }
 .launch-btns button:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); animation: none; }

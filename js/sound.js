@@ -39,19 +39,35 @@ export function tick() {
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.1);
 }
 
-let voiceList = null;   // 있는 mp3 목록 (/voice/index.json)
-fetch('/voice/index.json').then((r) => (r.ok ? r.json() : [])).then((l) => { voiceList = new Set(l); }).catch(() => { voiceList = new Set(); });
-let playing = null;
-export function sayName(g) {
-  if (!soundOn()) return;
-  try { playing?.pause(); speechSynthesis?.cancel(); } catch { /* noop */ }
-  if (voiceList?.has(g.id)) {
-    playing = new Audio('/voice/' + g.id + '.mp3');
-    playing.play().catch(() => {});
-    return;
-  }
-  if (!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(g.say || g.name);
-  u.lang = 'ko-KR'; u.rate = 1.05; u.pitch = 1.15;
-  speechSynthesis.speak(u);
+let voiceList = null;   // 있는 mp3 목록 (/voice/index.json). 소개 장면은 'guide/<게임>-<번호>'
+const listReady = fetch('/voice/index.json').then((r) => (r.ok ? r.json() : [])).then((l) => { voiceList = new Set(l); }).catch(() => { voiceList = new Set(); });
+let playing = null, turn = 0;
+export function stopSay() { turn++; try { playing?.pause(); playing = null; window.speechSynthesis?.cancel(); } catch { /* noop */ } }
+
+// 읽기. 끝나면(또는 못 읽으면) 풀리는 약속을 돌려줌
+function read(file, text) {
+  stopSay();
+  if (!soundOn()) return Promise.resolve();
+  return new Promise((done) => {
+    if (voiceList?.has(file)) {
+      playing = new Audio('/voice/' + file + '.mp3');
+      playing.onended = playing.onerror = done;
+      playing.play().catch(done);
+      return;
+    }
+    if (!('speechSynthesis' in window)) { done(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 1.05; u.pitch = 1.15; u.onend = u.onerror = done;
+    speechSynthesis.speak(u);
+  });
+}
+export const sayName = (g) => read(g.id, g.say || g.name);
+
+// 소개 장면 읽기. 녹음 길이(초)를 돌려줘서 말이 끝난 뒤 다음 장면으로 넘어가게 함
+export async function sayGuide(id, i, text) {
+  const my = ++turn; await listReady; if (my !== turn) return 0;
+  read(`guide/${id}-${i + 1}`, text);
+  const a = playing; if (!a) return 0;
+  if (!Number.isFinite(a.duration)) await new Promise((r) => { a.addEventListener('loadedmetadata', r, { once: true }); a.addEventListener('error', r, { once: true }); });
+  return Number.isFinite(a.duration) ? a.duration : 0;
 }
