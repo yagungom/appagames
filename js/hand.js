@@ -42,6 +42,8 @@ export function pickHand(lm, aspect) {
   return best;
 }
 
+const FACING_KEY = 'appa.hand.facing.v2';   // v1 은 뒤쪽이 기본이던 때 저장된 값이라 안 씀
+
 export class HandPicker {
   // hooks: { hover(el, x, y), leave(el), select(el), status(text), scroll(dir, ms), started(), stopped() }
   constructor(hooks, { fake = false } = {}) {
@@ -53,7 +55,7 @@ export class HandPicker {
     this.hist = [];                         // 최근 커서 아래 아이콘 (주먹 쥐는 동안 손이 움직여도 쥐기 전 것을 고르게)
     this.grip = { n: 0, armed: true, at: 0, fist: false };
     this.lastHand = null; this.fno = 0; this.hasHands = false;
-    this.facing = localStorage.getItem('appa.hand.facing') || 'environment';
+    this.facing = localStorage.getItem(FACING_KEY) || 'user';     // 앞쪽 카메라 먼저, 🔄로 바꾸면 기억
     this._buildDom();
   }
 
@@ -128,7 +130,7 @@ export class HandPicker {
 
   async flip() {
     this.facing = this.facing === 'environment' ? 'user' : 'environment';
-    localStorage.setItem('appa.hand.facing', this.facing);
+    localStorage.setItem(FACING_KEY, this.facing);
     if (!this.on || this.fake) return;
     if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
     try { await this._startCamera(); this._loop(); } catch (e) { this._status('카메라를 바꿀 수 없어요'); }
