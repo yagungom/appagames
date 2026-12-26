@@ -216,9 +216,9 @@ list.addEventListener('wheel', (e) => {
   }
 }, { passive: false });
 
-// 게임 고르기: 잠긴 게임은 사기 창, 아니면 크게 열리는 화면 → [시작!] 누르면 이동
+// 게임 고르기: 크게 열리는 화면(소개 + 이렇게 놀아요) → [시작!] 누르면 이동. 잠긴 게임은 소개를 보고 나서 사기 창
 function choose(g, tile) {
-  if (g.paid && !isUnlocked()) { openShop(g, unlockAll); return; }
+  if (g.paid && !isUnlocked()) { openLaunch(g, tile, (game) => { closeLaunch(); openShop(game, unlockAll); }, { locked: true }); return; }
   openLaunch(g, tile, (game) => goTo(game.url));
 }
 const GAME_OF = new Map(GAMES.map((g) => [g.id, g]));

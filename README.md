@@ -31,6 +31,22 @@
 - 준비 중 → 공개: 그 게임의 `site` 에 주소를 넣고, `vercel.json` rewrites 에 `/play/<id>/:path*` 줄을 추가하면 '준비 중'이 풀려요
 - `released` 에 포털에 나온 날(`'2026-12-23'`)을 적으면 일주일 동안 '새 게임' 딱지가 붙었다가 저절로 떨어져요
 - `tag` 에 '한글'·'숫자'·'영어'를 넣으면 학습 게임 표시가 붙어요
+- 소개와 '이렇게 놀아요'도 함께 만들기 (아래)
+
+## 게임을 고르면 나오는 소개와 '이렇게 놀아요'
+
+게임팩을 고르면 짧은 소개(나이·사람 수·시간)와 함께, 어린이 캐릭터가 몸을 어떻게 움직이는지 보여 주고 목소리로 읽어 줘요. 잠긴 게임도 소개는 똑같이 나와요.
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `js/guide-scenes.js` | 게임마다 4~5장면. `say`(읽는 글)·`show`(화면 글이 다를 때만)·`sec`(길이)·`draw`(그림) |
+| `js/guide-kid.js` | 움직이는 어린이·손가락·폰 같은 그림 도구. 팅!(yagungom/ting)도 똑같은 파일을 씀 |
+| `js/guide.js`, `js/launch.js` | 장면 넘기기·읽어 주기, 소개 화면 |
+| `guide/<id>.webp` | 게임 그림에서 뽑은 배경과 그림 조각 → `python3 tools/guide-art.py ../ [id]` |
+| `js/guide-info.js` | 소개 글. `tools/game-info.mjs` 를 고치고 `node tools/make-game-pages.mjs` |
+| `voice/guide/<id>-<번호>.mp3` | 읽어 주는 목소리(MeloTTS) → `python3 tools/guide-voice.py [id]`. `say` 를 고치면 꼭 다시 만들기 |
+
+게임의 조작이 바뀌면 여기 장면도 같이 고쳐요.
 
 ## 만든 방식
 
