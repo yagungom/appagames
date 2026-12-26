@@ -152,7 +152,7 @@ body {
   display: flex; align-items: baseline; justify-content: center; gap: .5em; flex-wrap: wrap;
   color: var(--cream); font-size: var(--sec-head); line-height: 1.2; align-items: center;
 }
-.sec-name { font-weight: 900; letter-spacing: -.02em; background: var(--ink); color: var(--cream); padding: .1em .6em .16em; border-radius: .45em; box-shadow: 0 .12em 0 rgba(15, 25, 70, .35); }
+.sec-name { position: relative; font-weight: 900; letter-spacing: -.02em; background: var(--ink); color: var(--cream); padding: .1em .6em .16em; border-radius: .45em; box-shadow: 0 .12em 0 rgba(15, 25, 70, .35); }
 .sec-hint { font-size: .58em; font-weight: 700; color: var(--ink); background: var(--cream); padding: .1em .5em; border-radius: 999px; border: 2px solid var(--ink); align-self: center; }
 /* 선반 한 줄: 넘치면 옆으로 밀어 봄. 끝의 게임팩이 살짝 잘려 보여 '옆에 더 있다'를 알려 줌 */
 .grid {
@@ -270,6 +270,25 @@ body {
   background: var(--ink); color: var(--cream);
   font-size: clamp(9px, 7cqw, 15px);
 }
+
+/* 새 게임: 게임팩 왼쪽 위 모서리에 붙인 뾰족뾰족 딱지 (js/games.js released 부터 일주일) */
+.new {
+  position: absolute; top: -7%; left: -5%; z-index: 1;
+  width: 38%; aspect-ratio: 1; display: grid; place-items: center;
+  padding: 0 7%; text-align: center; word-break: keep-all;
+  color: #fff; font-weight: 900; font-size: clamp(11px, 9cqw, 21px); line-height: 1.05; letter-spacing: -.03em;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50.0 3.0L59.8 13.3L73.5 9.3L76.9 23.1L90.7 26.5L86.7 40.2L97.0 50.0L86.7 59.8L90.7 73.5L76.9 76.9L73.5 90.7L59.8 86.7L50.0 97.0L40.2 86.7L26.5 90.7L23.1 76.9L9.3 73.5L13.3 59.8L3.0 50.0L13.3 40.2L9.3 26.5L23.1 23.1L26.5 9.3L40.2 13.3z' fill='%23e5484d' stroke='%231b1f3b' stroke-width='5' stroke-linejoin='round'/></svg>") 50% / contain no-repeat;
+  animation: new-pop 1.8s ease-in-out infinite;
+}
+@keyframes new-pop { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-6deg) scale(1.07); } }
+/* 선반 제목에 붙는 '새 게임 5': 선반이 옆으로 넘쳐 딱지가 안 보일 수 있을 때만 */
+.sec-new {
+  display: none; position: absolute; right: calc(100% - .7em); top: -.75em; transform: rotate(-8deg);
+  padding: .1em .5em .14em; border-radius: 999px; white-space: nowrap;
+  background: #e5484d; color: #fff; border: 2px solid var(--ink);
+  font-size: max(12px, .62em); line-height: 1.2;
+}
+.sec.can-l .sec-new, .sec.can-r .sec-new { display: block; }
 
 /* 게임팩 몸통 색 */
 .c-yellow { --body: #ffc531; } .c-green { --body: #3fb56b; } .c-blue { --body: #2e8be6; }
@@ -402,7 +421,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .tile .icon { animation: none !important; }
-  .wall, .tile.hop, .awning::after, .more-below { animation: none; }
+  .wall, .tile.hop, .awning::after, .more-below, .new { animation: none; }
   .tile { rotate: none !important; translate: none !important; }
   .logo .ch, .logo .c3::after, .logo .speed i { animation: none; }
   .grid > li { animation: none; }
