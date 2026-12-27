@@ -1,4 +1,4 @@
-// 유료판: 한 번 사면 배움 게임(한글·영어·숫자)과 앞으로 나올 새 게임을 모두 열어 줌.
+// 유료판: 한 번 사면 잠긴 게임(paid: true)과 앞으로 나올 새 게임을 모두 열어 줌.
 // 앱(플레이 스토어)에서는 구글 플레이 결제(Digital Goods API + Payment Request)로 사고,
 // 서버(/api/entitle)가 구글에 구매를 확인한 뒤 통행증 쿠키를 줌. 웹에서는 살 수 없고 앱을 안내함.
 import { inPlayApp } from './play-app.js';
