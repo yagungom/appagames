@@ -111,10 +111,19 @@
   <div class="launch" id="launch" hidden role="dialog" aria-modal="true" aria-labelledby="launch-name">
     <div class="launch-rays" aria-hidden="true"></div>
     <div class="launch-card">
-      <img class="launch-icon" alt="" width="320" height="320">
-      <p class="launch-name" id="launch-name"></p>
-      <p class="launch-desc"></p>
-      <p class="launch-warn" hidden></p>
+      <div class="launch-info">
+        <img class="launch-icon" alt="" width="320" height="320">
+        <p class="launch-name" id="launch-name"></p>
+        <p class="launch-desc"></p>
+        <ul class="launch-chips"></ul>
+        <p class="launch-warn" hidden></p>
+      </div>
+      <!-- 이렇게 놀아요: 몸을 어떻게 움직이는지 캐릭터가 보여 줌 (js/guide.js). 누르면 다음 장면 -->
+      <div class="guide" role="group" aria-label="이렇게 놀아요">
+        <canvas class="guide-stage" width="800" height="500" aria-hidden="true"></canvas>
+        <p class="guide-text"></p>
+        <div class="guide-dots"></div>
+      </div>
     </div>
     <div class="launch-btns">
       <button type="button" class="launch-back" data-hand>돌아가기</button>

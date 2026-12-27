@@ -1,6 +1,6 @@
 // 게임 소개 페이지 만들기: node tools/make-game-pages.mjs
 // js/games.js(이름·아이콘·유료) + tools/game-info.mjs(소개 글) + tools/seo.mjs(첫 화면 소개·자주 묻는 질문)
-//   → game/<id>.html, game/index.html, sitemap.xml, llms.txt, index.html 의 seo 자리(머리글·소개)
+//   → game/<id>.html, game/index.html, sitemap.xml, llms.txt, index.html 의 seo 자리(머리글·소개), js/guide-info.js(고르면 열리는 화면 소개)
 // 검색 로봇이 바로 읽을 수 있게 스크립트 없는 그냥 HTML 로 만듦 (CSP 그대로, 인라인 스크립트·스타일 없음)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -279,6 +279,12 @@ let main = readFileSync(indexPath, 'utf8');
 main = fill(main, 'head', mainHead);
 main = fill(main, 'about', mainAbout);
 writeFileSync(indexPath, main);
+
+// ── 고르면 크게 열리는 화면(js/launch.js)의 짧은 소개. 괄호 안 덧말은 뺌 ──
+const short = (x) => x.replace(/\s*\([^)]*\)/g, '');
+writeFileSync(join(ROOT, 'js/guide-info.js'), `// node tools/make-game-pages.mjs 가 만듦 (고치려면 tools/game-info.mjs)
+export const GUIDE_INFO = ${JSON.stringify(Object.fromEntries(games.map((g) => { const i = INFO[g.id]; return [g.id, { summary: i.summary, age: i.age, players: short(i.players), time: short(i.time) }]; })), null, 2)};
+`);
 
 // ── llms.txt: AI가 사이트를 한 번에 이해하도록 쓴 요약 (https://llmstxt.org 형식) ──
 writeFileSync(join(ROOT, 'llms.txt'), `# ${NAME}
