@@ -1,0 +1,257 @@
+{
+  "at": "2026-12-27T12:14:06.936Z",
+  "trends": [
+    {
+      "keyword": "아이 실내놀이",
+      "recent": 0,
+      "change": null
+    },
+    {
+      "keyword": "집콕놀이",
+      "recent": 94.2,
+      "change": 63
+    },
+    {
+      "keyword": "한글 놀이",
+      "recent": 44.5,
+      "change": -18
+    },
+    {
+      "keyword": "유아 영어 놀이",
+      "recent": 3.1,
+      "change": null
+    },
+    {
+      "keyword": "시계 보기 공부",
+      "recent": 0,
+      "change": null
+    },
+    {
+      "keyword": "아이 몸놀이",
+      "recent": 0,
+      "change": null
+    },
+    {
+      "keyword": "가족 게임",
+      "recent": 75,
+      "change": 95
+    },
+    {
+      "keyword": "층간소음 없는 놀이",
+      "recent": 0,
+      "change": null
+    },
+    {
+      "keyword": "유아 교육 게임",
+      "recent": 0,
+      "change": null
+    },
+    {
+      "keyword": "크리스마스 가족 놀이",
+      "recent": 0,
+      "change": null
+    }
+  ],
+  "volumes": [
+    {
+      "keyword": "보드게임",
+      "monthly": 66900,
+      "competition": "중간"
+    },
+    {
+      "keyword": "장난감",
+      "monthly": 31140,
+      "competition": "중간"
+    },
+    {
+      "keyword": "크리스마스소품",
+      "monthly": 23830,
+      "competition": "중간"
+    },
+    {
+      "keyword": "크리스마스카드만들기",
+      "monthly": 15670,
+      "competition": "높음"
+    },
+    {
+      "keyword": "한글맞춤법",
+      "monthly": 13870,
+      "competition": "높음"
+    },
+    {
+      "keyword": "자음모음",
+      "monthly": 12820,
+      "competition": "높음"
+    },
+    {
+      "keyword": "할리갈리",
+      "monthly": 11730,
+      "competition": "높음"
+    },
+    {
+      "keyword": "돌아기장난감",
+      "monthly": 11210,
+      "competition": "중간"
+    },
+    {
+      "keyword": "돌아기선물",
+      "monthly": 10930,
+      "competition": "높음"
+    },
+    {
+      "keyword": "만들기도안",
+      "monthly": 10000,
+      "competition": "높음"
+    },
+    {
+      "keyword": "국어",
+      "monthly": 9620,
+      "competition": "높음"
+    },
+    {
+      "keyword": "파닉스",
+      "monthly": 8800,
+      "competition": "높음"
+    },
+    {
+      "keyword": "아기백일선물",
+      "monthly": 8690,
+      "competition": "높음"
+    },
+    {
+      "keyword": "아기돌선물",
+      "monthly": 8340,
+      "competition": "높음"
+    },
+    {
+      "keyword": "DIY키트",
+      "monthly": 8100,
+      "competition": "높음"
+    },
+    {
+      "keyword": "우봉고",
+      "monthly": 7970,
+      "competition": "중간"
+    },
+    {
+      "keyword": "DIY",
+      "monthly": 7860,
+      "competition": "중간"
+    },
+    {
+      "keyword": "스플랜더",
+      "monthly": 7620,
+      "competition": "높음"
+    },
+    {
+      "keyword": "크리스마스만들기",
+      "monthly": 7330,
+      "competition": "높음"
+    },
+    {
+      "keyword": "돌선물",
+      "monthly": 7290,
+      "competition": "높음"
+    },
+    {
+      "keyword": "키링만들기",
+      "monthly": 7270,
+      "competition": "높음"
+    },
+    {
+      "keyword": "영어학습지",
+      "monthly": 6930,
+      "competition": "높음"
+    },
+    {
+      "keyword": "유치원문방구",
+      "monthly": 6770,
+      "competition": "높음"
+    },
+    {
+      "keyword": "보드게임추천",
+      "monthly": 6510,
+      "competition": "높음"
+    },
+    {
+      "keyword": "다빈치코드보드게임",
+      "monthly": 5820,
+      "competition": "중간"
+    },
+    {
+      "keyword": "돌잔치선물",
+      "monthly": 5350,
+      "competition": "높음"
+    },
+    {
+      "keyword": "개구쟁이특공대",
+      "monthly": 5160,
+      "competition": "높음"
+    },
+    {
+      "keyword": "동화책",
+      "monthly": 5120,
+      "competition": "높음"
+    },
+    {
+      "keyword": "아기선물",
+      "monthly": 4550,
+      "competition": "높음"
+    },
+    {
+      "keyword": "한글자음모음",
+      "monthly": 4220,
+      "competition": "높음"
+    },
+    {
+      "keyword": "크리스마스만들기키트",
+      "monthly": 4050,
+      "competition": "높음"
+    },
+    {
+      "keyword": "만들기키트",
+      "monthly": 3990,
+      "competition": "높음"
+    },
+    {
+      "keyword": "6세여아선물",
+      "monthly": 3990,
+      "competition": "높음"
+    },
+    {
+      "keyword": "5살여아선물",
+      "monthly": 3980,
+      "competition": "높음"
+    },
+    {
+      "keyword": "두돌아기선물",
+      "monthly": 3960,
+      "competition": "높음"
+    },
+    {
+      "keyword": "쿼리도",
+      "monthly": 3910,
+      "competition": "높음"
+    },
+    {
+      "keyword": "낱말카드",
+      "monthly": 3770,
+      "competition": "중간"
+    },
+    {
+      "keyword": "스마트파닉스",
+      "monthly": 3730,
+      "competition": "높음"
+    },
+    {
+      "keyword": "엄마표영어",
+      "monthly": 3720,
+      "competition": "높음"
+    },
+    {
+      "keyword": "6살여아선물",
+      "monthly": 3490,
+      "competition": "높음"
+    }
+  ]
+}
