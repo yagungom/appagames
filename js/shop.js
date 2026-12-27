@@ -1,7 +1,9 @@
 // 잠긴 게임을 눌렀을 때 뜨는 창: 앱이면 사기, 웹이면 앱 받기 안내. 둘 다 '코드가 있어요'(무료 코드)
 // 앱에서 코드는 공짜로 나눠 주는 것만. 코드를 팔거나 다른 데서 사라고 적으면 구글 플레이 결제 정책 위반
 import { buy, canBuy, PLAY_URL, priceText, useCode } from './store.js';
+import { GAMES } from './games.js';
 
+const PAID = GAMES.filter((g) => g.paid && g.url).length;   // 지금 잠겨 있는 게임 수
 let box = null;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -12,7 +14,7 @@ export function openShop(game, onUnlock) {
   const card = el('div', 'shop-card');
   const img = el('img', 'shop-icon'); img.src = '/icons/' + game.id + '.webp'; img.alt = ''; img.width = 96; img.height = 96;
   const head = el('p', 'shop-head', `🔒 ${game.name}`);
-  const text = el('p', 'shop-text', '한 번만 사면 배움 게임(한글·영어·숫자)과 앞으로 나올 새 게임까지 모두 할 수 있어요.');
+  const text = el('p', 'shop-text', `한 번만 사면 잠긴 게임 ${PAID}개와 앞으로 나올 새 게임까지 모두 할 수 있어요.`);
   const msg = el('p', 'shop-msg'); msg.setAttribute('role', 'status');
   card.append(img, head, text);
   // 사기 전에 꼭 알아야 할 것 (폴드폰 전용 같은 것)
