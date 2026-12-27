@@ -281,6 +281,13 @@ body {
   animation: new-pop 1.8s ease-in-out infinite;
 }
 @keyframes new-pop { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-6deg) scale(1.07); } }
+/* 업데이트: 같은 자리에 납작한 연두 딱지. '새 게임'(빨간 뾰족 딱지)이 먼저 눈에 띄게 작고 안 움직임 (js/games.js updated) */
+.upd {
+  position: absolute; top: -3%; left: -5%; z-index: 1; transform: rotate(-7deg);
+  padding: .16em .5em .2em; border-radius: .4em; white-space: nowrap;
+  background: #b4ec3f; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 0 .14em 0 var(--ink);
+  font-weight: 900; font-size: clamp(12px, 9cqw, 20px); line-height: 1.15; letter-spacing: -.03em;
+}
 /* 선반 제목에 붙는 '새 게임 5': 선반이 옆으로 넘쳐 딱지가 안 보일 수 있을 때만 */
 .sec-new {
   display: none; position: absolute; right: calc(100% - .7em); top: -.75em; transform: rotate(-8deg);
