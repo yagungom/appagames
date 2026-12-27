@@ -64,3 +64,11 @@
 - 인식: MediaPipe 자세 인식(lite)을 이 사이트에 같이 넣어 기기 안에서만 처리 (`vendor/mediapipe`, `models/`, 라이선스 파일 포함). 영상 저장·전송 없음
 - 손이 움직이는 범위·멈추는 시간은 `js/hand.js` 의 `BOX`, `DWELL_MS`, `FIST_FRAMES` / 주먹 기준은 `js/pose-engine.js` 의 `handShape`
 - PC 확인용: `?fakecam` → 콘솔에서 `__hand.to(0.5, 0.3)` 로 가짜 손 이동, `__hand.fist(true)` 주먹
+
+## 게임 안 따라 하기 (`tools/coach/`)
+
+게임을 처음 하면 한 번 나오는 따라 하기의 원본. 포털과 게임 저장소를 나란히 받아 놓고 쓴다. (팅!은 먼저 만든 자기 것을 쓴다)
+
+- `coach.js`·`coach.css`: 공통 틀. 고친 뒤 `node tools/coach/sync.mjs` 로 모든 게임에 복사한다
+- `voice.py`: 각 게임 `js/learn.js` 의 말을 읽어 `assets/voice/coach/` 에 소리를 만든다
+- 새 게임: `js/learn.js` 를 만들고 `sync.mjs` 의 GAMES 에 이름을 넣는다. 기억하는 이름(KEY)은 게임마다 달라야 한다 (포털 안에서는 저장소를 같이 쓴다)
