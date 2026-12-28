@@ -1,5 +1,5 @@
 // 무브잼 포털: 게임 목록을 그리고, 누르면 게임으로 이동
-import { GAMES, SECTIONS, isNew } from './games.js';
+import { GAMES, SECTIONS, isNew, isUpdated } from './games.js';
 import { HandPicker } from './hand.js';
 import { setupSecret } from './secret.js';
 import { inPlayApp } from './play-app.js';
@@ -144,10 +144,10 @@ SECTIONS.flatMap((s) => GAMES.filter((g) => !g.hidden && g.group === s.id)).forE
     tag.textContent = g.tag;
     el.append(tag);
   }
-  if (isNew(g)) {
+  if (isNew(g) || isUpdated(g)) {
     const fresh = document.createElement('span');
-    fresh.className = 'new';
-    fresh.textContent = '새 게임';
+    fresh.className = isNew(g) ? 'new' : 'upd';
+    fresh.textContent = isNew(g) ? '새 게임' : '업데이트';
     el.append(fresh);
   }
   li.append(el);
