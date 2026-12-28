@@ -32,6 +32,22 @@
 - `released` 에 포털에 나온 날(`'2026-12-23'`)을 적으면 일주일 동안 '새 게임' 딱지가 붙었다가 저절로 떨어져요
 - `updated` 에 눈에 띄게 바뀐 날을 적으면 3일 동안 '업데이트' 딱지가 붙어요. 게임 저장소를 고쳐 올릴 때 같이 고쳐 주세요
 - `tag` 에 '한글'·'숫자'·'영어'를 넣으면 학습 게임 표시가 붙어요
+- 소개와 '이렇게 놀아요'도 함께 만들기 (아래)
+
+## 게임을 고르면 나오는 소개와 '이렇게 놀아요'
+
+게임팩을 고르면 짧은 소개(나이·사람 수·시간)와 함께, 어린이 캐릭터가 몸을 어떻게 움직이는지 보여 주고 목소리로 읽어 줘요. 잠긴 게임도 소개는 똑같이 나와요.
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `js/guide-scenes.js` | 게임마다 4~5장면. `say`(읽는 글)·`show`(화면 글이 다를 때만)·`sec`(길이)·`draw`(그림) |
+| `js/guide-kid.js` | 움직이는 어린이·손가락·폰 같은 그림 도구. 팅!(yagungom/ting)도 똑같은 파일을 씀 |
+| `js/guide.js`, `js/launch.js` | 장면 넘기기·읽어 주기, 소개 화면 |
+| `guide/<id>.webp` | 게임 그림에서 뽑은 배경과 그림 조각 → `python3 tools/guide-art.py ../ [id]` |
+| `js/guide-info.js` | 소개 글. `tools/game-info.mjs` 를 고치고 `node tools/make-game-pages.mjs` |
+| `voice/guide/<id>-<번호>.mp3` | 읽어 주는 목소리(MeloTTS) → `python3 tools/guide-voice.py [id]`. `say` 를 고치면 꼭 다시 만들기 |
+
+게임의 조작이 바뀌면 여기 장면도 같이 고쳐요.
 
 ## 만든 방식
 
@@ -49,3 +65,11 @@
 - 인식: MediaPipe 자세 인식(lite)을 이 사이트에 같이 넣어 기기 안에서만 처리 (`vendor/mediapipe`, `models/`, 라이선스 파일 포함). 영상 저장·전송 없음
 - 손이 움직이는 범위·멈추는 시간은 `js/hand.js` 의 `BOX`, `DWELL_MS`, `FIST_FRAMES` / 주먹 기준은 `js/pose-engine.js` 의 `handShape`
 - PC 확인용: `?fakecam` → 콘솔에서 `__hand.to(0.5, 0.3)` 로 가짜 손 이동, `__hand.fist(true)` 주먹
+
+## 게임 안 따라 하기 (`tools/coach/`)
+
+게임을 처음 하면 한 번 나오는 따라 하기의 원본. 포털과 게임 저장소를 나란히 받아 놓고 쓴다. (팅!은 먼저 만든 자기 것을 쓴다)
+
+- `coach.js`·`coach.css`: 공통 틀. 고친 뒤 `node tools/coach/sync.mjs` 로 모든 게임에 복사한다
+- `voice.py`: 각 게임 `js/learn.js` 의 말을 읽어 `assets/voice/coach/` 에 소리를 만든다
+- 새 게임: `js/learn.js` 를 만들고 `sync.mjs` 의 GAMES 에 이름을 넣는다. 기억하는 이름(KEY)은 게임마다 달라야 한다 (포털 안에서는 저장소를 같이 쓴다)

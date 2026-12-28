@@ -19,7 +19,7 @@
 {
   "channel": "threads",
   "kind": "만드는 이야기",
-  "publish_at": "2026-12-28T21:30:00+09:00",
+  "publish_at": "2026-12-28T12:00:00+09:00",
   "status": "draft",
   "text": "본글 (스레드는 500자 안쪽, 링크 없음)",
   "reply_text": "바로 다는 답글, 링크 포함. 없으면 빈 문자열",
@@ -31,5 +31,5 @@
   "result": null
 }
 ```
-- status 는 반드시 "draft". 승인(approved)은 Claude 팀장만 한다. review 는 비워 둔다
+- status 는 반드시 "draft". 승인(approved)은 형이 글을 보고 OK한 뒤 Claude 팀장만 적는다. review 는 비워 둔다
 - publish_at 은 config.json 의 요일·시간 그대로, +09:00 붙여서

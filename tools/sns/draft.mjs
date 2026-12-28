@@ -23,7 +23,7 @@ const games = GAMES.filter((g) => !g.hidden).map((g) => ({
   name: g.name,
   desc: g.desc,
   paid: !!g.paid,
-  page: `https://appagames.vercel.app/game/${g.id}.html`,
+  page: `https://movejam.app/game/${g.id}.html`,
   info: INFO[g.id] || null,
 }));
 

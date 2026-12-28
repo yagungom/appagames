@@ -6,8 +6,9 @@ GPT 팀원(형 컴퓨터의 ChatGPT 앱 예약 작업)이 쓰고 → Claude 팀�
 | --- | --- | --- | --- |
 | 키워드 | `sns-draft` 작업 | 일요일 19:03 | 네이버 데이터랩 추세·검색광고 월간 검색량을 모음 (sns-queue 의 keywords/latest.json) |
 | 초안 | GPT (ChatGPT 앱 예약 작업, `codex-task.md`) | 일요일 19:30 | 지난 글 숫자·키워드를 보고 다음 주 글 초안을 `sns-queue` 브랜치에 넣음. 형 컴퓨터와 ChatGPT 앱이 켜져 있어야 함. OPENAI_API_KEY 를 넣으면 `sns-draft` 작업이 대신 씀 |
-| 검수 | Claude 팀장 (예약 작업) | 일요일 21시쯤 | `review.md` 순서대로 고치고 승인 |
-| 발행 | `sns-publish` 작업 | 30분마다 확인 | 승인된 글을 시간 맞춰 올리고 링크 답글까지 |
+| 검수 | Claude 팀장 (예약 작업) | 일요일 21시쯤 | `review.md` 순서대로 고치고 글 전문을 형에게 보여 줌. **형이 OK한 글만 승인** |
+| 시간 맞추기 | `sns-timer` 작업 | 하루 종일 틈틈이 켜짐 | 올릴 시간까지 기다렸다가 `sns-publish` 를 깨움 (GitHub 예약이 몇 시간씩 늦어서) |
+| 발행 | `sns-publish` 작업 | 위 작업이 깨울 때 + 틈틈이 | 승인된 글을 올리고 링크 답글까지. 6시간 넘게 늦으면 안 올림 |
 | 토큰 | `sns-token` 작업 | 월요일 12:41 | 스레드 토큰 연장 |
 
 - 규칙: `guide.md`(공통), `channels/<채널>.md`(채널별 지시문), 설정: `config.json`

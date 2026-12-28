@@ -1,0 +1,35 @@
+# 승인된 글을 제시간에 올리려고 미리 켜져 기다리다가 「SNS 발행」을 깨움.
+# GitHub 예약은 몇 시간씩 늦으므로 하루 종일 켜 두고 가까운 글을 기다림. 기다린 뒤 새 작업을 깨우니
+# 그 사이 바뀐 글·SNS_PAUSED 도 발행 때 다시 확인됨
+name: SNS 시간 맞추기
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+# 새로 켜진 작업이 최신 큐로 다시 기다림
+concurrency:
+  group: sns-timer
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: write
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: sns-queue, path: q }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: due
+        env:
+          SNS_PAUSED: ${{ vars.SNS_PAUSED }}
+          QUEUE_DIR: q/queue
+        run: node tools/sns/due.mjs
+      - name: 발행 작업 깨우기
+        if: steps.due.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sns-publish.yml -R "$GITHUB_REPOSITORY" --ref main
