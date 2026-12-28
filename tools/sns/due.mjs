@@ -10,7 +10,7 @@ const LATE = 6 * 3600 * 1000;    // threads.mjs 의 LATE_LIMIT 과 같음
 const now = Date.now();
 const times = paused() ? [] : Object.keys(config.channels)
   .flatMap((ch) => listPosts(ch))
-  .filter(({ post: p }) => p.status === 'approved' && p.review?.by)
+  .filter(({ post: p }) => p.status === 'approved' && p.review?.by && p.review?.owner_ok)
   .map(({ post: p }) => Date.parse(p.publish_at))
   .filter((at) => at > now - LATE && at <= now + AHEAD)
   .sort((a, b) => a - b);

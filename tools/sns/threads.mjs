@@ -1,6 +1,6 @@
 // 스레드 발행·숫자 모으기·토큰 연장.
 // 사용: THREADS_TOKEN=... QUEUE_DIR=queue node tools/sns/threads.mjs publish|metrics|refresh
-// publish: 팀장 검수를 거친(status approved + review.by) 글 중 올릴 시간이 된 것만 올림
+// publish: 팀장 검수와 형 확인을 거친(status approved + review.by + review.owner_ok) 글 중 올릴 시간이 된 것만 올림
 import { appendFileSync } from 'node:fs';
 import { paused, listPosts, savePost, sleep } from './lib.mjs';
 
@@ -40,7 +40,7 @@ async function publish() {
   if (paused()) return console.log('일시정지 상태라 올리지 않음');
   const now = Date.now();
   for (const { file, post: p } of listPosts('threads')) {
-    if (p.status !== 'approved' || !p.review?.by) continue;
+    if (p.status !== 'approved' || !p.review?.by || !p.review?.owner_ok) continue;
     const at = Date.parse(p.publish_at);
     if (at > now) continue;
     if (now - at > LATE_LIMIT) {
