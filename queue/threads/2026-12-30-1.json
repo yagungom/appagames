@@ -2,7 +2,7 @@
   "channel": "threads",
   "kind": "아이와 노는 장면",
   "publish_at": "2026-12-30T21:30:00+09:00",
-  "status": "approved",
+  "status": "draft",
   "text": "애랑 게임할 때 일부러 져주는 거 은근 힘듦\n\n그래서 통통 테니스는 규칙을 다르게 만들었음\n어른은 공이 한 번 튈 때까지, 애는 두 번 튈 때까지 받아치면 됨\n손이 라켓이라 준비물도 없음. 둘이 나란히 서서 치면 됨\n\n이러면 아빠가 진심으로 쳐도 할 만함\n다들 애랑 게임하면 봐줌? 아니면 진심으로 함?",
   "reply_text": "손으로 치는 거실 테니스 https://movejam.app/game/tongtong.html",
   "topic_tag": "육아",
@@ -16,7 +16,8 @@
   "review": {
     "by": "claude-팀장",
     "at": "2026-12-27T12:16:14.634Z",
-    "changes": "날짜 12-23→12-30, 첫 줄을 아빠 사정으로 바꾸고 훈계하는 문장 뺌, 링크 movejam.app"
+    "changes": "날짜 12-23→12-30, 첫 줄을 아빠 사정으로 바꾸고 훈계하는 문장 뺌, 링크 movejam.app",
+    "hold": "형 컨펌 기다림(12-28)"
   },
   "result": null
 }
