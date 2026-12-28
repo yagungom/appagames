@@ -17,7 +17,7 @@ export const SECTIONS = [
   { id: 'phone', name: '폰으로 놀기', hint: '손에 들고' },
 ];
 export const GAMES = [
-  { id: 'wareureu', group: 'body', name: '와르르 캐치', desc: '떨어지는 친구 잡기', color: 'yellow', site: 'https://wareureu.vercel.app/', updated: '2026-12-23' },
+  { id: 'wareureu', group: 'body', name: '와르르 캐치', desc: '떨어지는 친구 잡기', color: 'yellow', site: 'https://wareureu.vercel.app/', updated: '2026-12-28' },
   { id: 'tongtong', group: 'body', name: '통통 테니스', desc: '둘이서 랠리', color: 'green', site: 'https://tongtennis.vercel.app/', updated: '2026-12-26' },
   { id: 'ppeong', group: 'body', name: '뻥! 승부차기', desc: '발로 슛', color: 'blue', site: 'https://ppeong.vercel.app/', updated: '2026-12-27' },
   { id: 'ttak', group: 'body', name: '딱! 홈런', desc: '던지고 치기', color: 'red', site: 'https://ttakhomerun.vercel.app/', updated: '2026-12-27' },
