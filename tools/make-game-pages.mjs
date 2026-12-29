@@ -2,7 +2,7 @@
 // js/games.js(이름·아이콘·유료) + tools/game-info.mjs(소개 글) + tools/seo.mjs(첫 화면 소개·자주 묻는 질문)
 //   → game/<id>.html, game/index.html, sitemap.xml, llms.txt, index.html 의 seo 자리(머리글·소개), js/guide-info.js(고르면 열리는 화면 소개)
 // 검색 로봇이 바로 읽을 수 있게 스크립트 없는 그냥 HTML 로 만듦 (CSP 그대로, 인라인 스크립트·스타일 없음)
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { GAMES } from '../js/games.js';
@@ -17,6 +17,8 @@ const games = GAMES.filter((g) => !g.hidden && g.site);
 for (const g of games) {
   if (!INFO[g.id]) throw new Error(`tools/game-info.mjs 에 ${g.id} 소개가 없어요`);
   if (!INFO[g.id].play?.length) throw new Error(`tools/game-info.mjs ${g.id} 에 play(혼자·여럿)가 없어요`);
+  // 공유 카드·검색 그림으로 쓰는 큰 아이콘. 없으면 구글이 404 를 받음 (2026-12-24 allok 에서 실제로 있었음)
+  if (!existsSync(join(ROOT, 'art/icons', `${g.id}.png`))) throw new Error(`art/icons/${g.id}.png (1024×1024) 가 없어요`);
 }
 
 // 구조화 데이터(JSON-LD). 실행되는 스크립트가 아니라 검색 로봇이 읽는 글이라 CSP(script-src 'self')에 걸리지 않음
@@ -192,17 +194,23 @@ ${games.map((g) => {
 `;
 }
 
-mkdirSync(join(ROOT, 'game'), { recursive: true });
-for (const g of games) writeFileSync(join(ROOT, 'game', `${g.id}.html`), gamePage(g));
-writeFileSync(join(ROOT, 'game', 'index.html'), indexPage());
+// sitemap 의 lastmod = 그 페이지 글이 진짜로 바뀐 날(한국 날짜). 구글은 날짜가 실제와 맞을 때만 믿으므로,
+// 만들기 전 파일과 견줘서 글이 그대로면 예전 날짜를 두고, 달라졌을 때만 오늘로 바꿈.
+// 새 게임이 나올 때마다 모든 페이지가 바뀐 것처럼 되지 않게 '다른 게임' 목록은 빼고 견줌
+const read = (f) => (existsSync(join(ROOT, f)) ? readFileSync(join(ROOT, f), 'utf8') : '');
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const oldDates = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const body = (html) => html.replace(/<h2>다른 게임<\/h2>[\s\S]*?<\/ul>/, '');
+const lastmod = {};
+const write = (file, html, path) => {
+  const loc = SITE + path;
+  lastmod[loc] = (body(read(file)) === body(html) && oldDates[loc]) || today;
+  writeFileSync(join(ROOT, file), html);
+};
 
-// lastmod 는 넣지 않음: 실행할 때마다 오늘 날짜로 바뀌면 실제 고친 날과 달라져 검색엔진이 믿지 않음 (선택 항목)
-const urls = ['/', '/game/', ...games.map((g) => `/game/${g.id}.html`)];
-writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
-</urlset>
-`);
+mkdirSync(join(ROOT, 'game'), { recursive: true });
+for (const g of games) write(`game/${g.id}.html`, gamePage(g), `/game/${g.id}.html`);
+write('game/index.html', indexPage(), '/game/');
 
 // ── 첫 화면(index.html): 머리글(제목·설명·공유 카드·구조화 데이터)과 아래쪽 소개·게임 목록·자주 묻는 질문 ──
 const QA = faq(games, INFO);
@@ -278,7 +286,14 @@ const indexPath = join(ROOT, 'index.html');
 let main = readFileSync(indexPath, 'utf8');
 main = fill(main, 'head', mainHead);
 main = fill(main, 'about', mainAbout);
-writeFileSync(indexPath, main);
+write('index.html', main, '/');
+
+const urls = ['/', '/game/', ...games.map((g) => `/game/${g.id}.html`)].map((u) => SITE + u);
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod[u]}</lastmod></url>`).join('\n')}
+</urlset>
+`);
 
 // ── 고르면 크게 열리는 화면(js/launch.js)의 짧은 소개. 괄호 안 덧말은 뺌 ──
 const short = (x) => x.replace(/\s*\([^)]*\)/g, '');
